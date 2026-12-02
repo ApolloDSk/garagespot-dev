@@ -344,7 +344,10 @@ html.font-large{zoom:1.13}
 .pin-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
 .pin-key{padding:13px;font-size:18px;font-weight:700;border:1.5px solid #ddd;border-radius:9px;background:#fff;color:#111;cursor:pointer;font-family:inherit;text-align:center;line-height:1}
 .pin-key:active{background:#f0efea}
-.pin-key.del{font-size:13px;color:#A32D2D;border-color:#FCEBEB}
+.pin-key.del{font-size:13px;color:#5B6573;border-color:#ddd;display:flex;align-items:center;justify-content:center}
+.pin-key.del .gi{width:22px;height:22px}
+.pin-key-vazio{display:block}
+.pin-cancelar{margin-top:4px !important}
 .pin-key.ok{background:var(--cp-lt);color:var(--cp);border-color:var(--cp);font-size:13px}
 .gestao-menu-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid #eee;border-radius:8px;margin-bottom:6px;cursor:pointer;background:#fafafa;font-size:13px;font-weight:600;color:#333}
 .gestao-menu-item:active{background:#f0efea}
@@ -930,6 +933,82 @@ td.pulse-novo{animation:pulse-vaga 2s ease-out 1}
 .li .co-atr-ic{position:static;display:inline-flex}
 .li .co-atr-ic .gi{width:11px;height:11px}
 #gtable td.vv.ocup,#gtable td.corr.ocup{padding-top:calc(clamp(6px,.72vw,11px) + 4px)}
+/* H — rodapé só com as ações: Fechar/Voltar do rodapé ficam ocultos (o X e a seta do cabeçalho os acionam) */
+.gs-nav-oculto{display:none !important}
+/* I — menu da Gestão em grade de 3 colunas */
+.gm-quem{font-size:12px;color:#5B6573;margin:-6px 0 2px 6px}
+.gm-quem strong{color:var(--gs-texto)}
+.gm-grupo{font-size:11px;color:#7B8794;margin:10px 2px 5px;font-weight:500}
+.gm-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.gestao-menu-item.gm-it{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;margin:0;padding:8px 4px;border:1px solid #E3E8EF;border-radius:11px;background:#fff;color:#1A1A1A;font-size:11.5px;font-weight:500;line-height:1.2;text-align:center;cursor:pointer;font-family:inherit;width:auto}
+.gestao-menu-item.gm-it .gi{width:21px;height:21px;color:var(--cp)}
+.gestao-menu-item.gm-it#gestao-checkout-total .gi{color:#C53030}
+.gestao-menu-item.gm-it[aria-disabled="true"]{opacity:.5}
+.gestao-menu-item.gm-it:active{background:#F1F3F6}
+/* H — lista de usuários */
+.usr-aviso-pin{display:flex;align-items:center;background:#FDF1DC;border:1px solid #EBD3A4;border-radius:9px;padding:8px 10px;font-size:12px;color:#7A5200;margin-bottom:8px}
+.usr-aviso-pin.ok{background:#EAF7F1;border-color:#A8D5C2;color:#0F6E56}
+.usr-lista{max-height:46vh;overflow-y:auto}
+.usr-pessoa{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:none;border-bottom:1px solid #EEF0F3;padding:9px 2px;cursor:pointer;font-family:inherit;text-align:left}
+.usr-pessoa:active{background:#F5F7FA}
+.usr-ini{width:34px;height:34px;border-radius:50%;background:#E8EFF7;color:var(--gs-primaria);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.usr-pessoa.inativo .usr-ini{background:#EEF0F3;color:#9AA3AD}
+.usr-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.usr-l1{font-size:13.5px;font-weight:600;color:var(--gs-texto);display:flex;align-items:center;gap:6px}
+.usr-pessoa.inativo .usr-l1{color:#9AA3AD}
+.usr-l2{font-size:11.5px;color:#7B8794;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usr-sempin{font-size:9.5px;font-weight:600;color:#7A5200;background:#FDF1DC;border-radius:4px;padding:1px 5px}
+.usr-inativo{font-size:9.5px;font-weight:600;color:#5B6573;background:#EEF0F3;border-radius:4px;padding:1px 5px}
+.usr-chev{color:#B9C1CB;width:16px;height:16px}
+.usr-inativos{margin-top:6px}
+.usr-inativos>summary{font-size:12px;color:#5B6573;cursor:pointer;padding:8px 2px;list-style:none}
+.usr-inativos>summary::-webkit-details-marker{display:none}
+.usr-inativos>summary::after{content:' \203A'}
+.usr-inativos[open]>summary::after{content:' \2039'}
+.usr-form-acoes{display:flex;gap:7px;margin:2px 0 10px}
+.usr-form-acoes .b2c{min-height:40px;padding:8px 10px;font-size:12.5px;justify-content:center;text-align:center}
+.usr-form-acoes .b2c::after{content:none}
+/* J — aba Recarga */
+.rcp-header{background:var(--cp) !important;padding:13px 14px 14px !important}
+.rcp-titulo .gi{width:20px;height:20px;color:#fff}
+.rc2{padding:11px 12px !important;background:#fff !important}
+.rc2.ativo{border-left:4px solid #2BB673 !important;border-color:#E1E5EB}
+.rc2.concluido{border-left:4px solid #1F9A5F !important;border-color:#E1E5EB}
+.rc2-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.rc2-ponto{font-size:11px;color:#7B8794;line-height:1.35}
+.rc2-tipo{color:#9AA3AD}
+.rc2 .rcp-status{flex-shrink:0;font-size:10.5px;font-weight:600;padding:2px 8px}
+.rc2 .rcp-status.ativo{background:#E6F4EA;color:#1F7A45}
+.rc2 .rcp-status.concluido{background:#1F9A5F;color:#fff}
+.rc2-mid{display:flex;align-items:center;gap:11px;margin:9px 0 8px}
+.rc2-ic.vaga-bateria{width:34px;height:16px;cursor:default;flex-shrink:0}
+.rc2-ic.vaga-bateria::after{width:3px;height:7px;right:-4px}
+.rc2-carro{font-size:15px;font-weight:700;color:var(--gs-primaria);line-height:1.3;min-width:0}
+.rc2-semgs{font-size:9px;background:#FFF3E0;color:#BF360C;border-radius:3px;padding:1px 4px;font-weight:700;margin-left:6px;vertical-align:middle}
+.rc2-barra{height:5px;background:#ECF1F7;border-radius:3px;overflow:hidden}
+.rc2-barra-n{height:100%;background:#2BB673;border-radius:3px}
+.rc2-tempos{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:5px;font-size:11px;color:#7B8794;white-space:nowrap}
+.rc2-tempos strong{color:#1F7A45;font-size:11.5px}
+.rc2-bts{display:flex;gap:6px;margin-top:9px}
+.rc2-bts .rcp-btn{margin-top:0;flex:1;padding:8px 4px;font-size:12px;font-weight:600;min-width:0}
+.rcp-btn.sair{background:#fff;color:#A33030;border:1.5px solid #E8B4B4}
+.rcp-btn.sair.forte{background:#1F9A5F;color:#fff;border-color:#1F9A5F}
+.rc2-livre{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.rc2-raio.vaga-raio{width:28px;height:28px;font-size:15px;box-shadow:0 0 0 4px rgba(242,182,50,.18),0 2px 6px rgba(230,138,46,.3)}
+.rc2-iniciar{margin-top:0 !important;width:auto !important;padding:9px 14px !important;flex-shrink:0}
+.rcp-hist{gap:10px}
+.rcp-hist-txt{min-width:0;flex:1}
+.rcp-hist-titulo{font-size:13px !important;color:var(--gs-primaria) !important}
+.rcp-hist-sub{font-size:11px !important;line-height:1.35}
+.rcp-hist-valor{white-space:nowrap;flex-shrink:0}
+/* L — Check-out total */
+.cot-conta{font-size:15px;color:var(--gs-texto);margin:2px 0 8px}
+.cot-conta strong{font-size:22px;color:#A33030}
+.cot-lista{background:#FBF7F7;border:1px solid #F0D6D6;border-radius:9px;padding:6px 10px}
+.cot-item{font-size:12px;color:#5B6573;padding:2px 0}
+.cot-pdf{display:flex;align-items:center;font-size:12px;color:#5B6573;background:#F5F7FA;border-radius:9px;padding:9px 11px;margin:8px 0 10px}
+.cot-pdf.ok{background:#EAF7F1;color:#0F6E56}
+.cot-pdf.erro{background:#FDECEC;color:#A32D2D}
 /* Sobre (Gestão) */
 .gs-sobre-topo{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .gs-sobre-topo img{width:52px;height:52px;border-radius:13px;box-shadow:0 0 0 1px #E3E8EF}
@@ -951,7 +1030,7 @@ td.pulse-novo{animation:pulse-vaga 2s ease-out 1}
 </div>
 <!-- v2.5.1.0: ÍCONES DE TRAÇO — Tabler Icons (MIT, https://tabler.io/icons), só os usados, embutidos (funciona sem
      internet). Gerado por `tests/tools/sprite-icones.js` (lê os nomes usados no próprio HTML) — não editar à mão. -->
-<svg id="gs-icones" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><!--ICONES-INICIO--><symbol id="i-alarm" viewBox="0 0 24 24"><path d="M12 13m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M12 10l0 3l2 0"/><path d="M7 4l-2.75 2"/><path d="M17 4l2.75 2"/></symbol><symbol id="i-alert-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol><symbol id="i-alert-octagon" viewBox="0 0 24 24"><path d="M12.802 2.165l5.575 2.389c.48 .206 .863 .589 1.07 1.07l2.388 5.574c.22 .512 .22 1.092 0 1.604l-2.389 5.575c-.206 .48 -.589 .863 -1.07 1.07l-5.574 2.388c-.512 .22 -1.092 .22 -1.604 0l-5.575 -2.389a2.036 2.036 0 0 1 -1.07 -1.07l-2.388 -5.574a2.036 2.036 0 0 1 0 -1.604l2.389 -5.575c.206 -.48 .589 -.863 1.07 -1.07l5.574 -2.388a2.036 2.036 0 0 1 1.604 0z"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol><symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></symbol><symbol id="i-arrows-exchange" viewBox="0 0 24 24"><path d="M7 10h14l-4 -4"/><path d="M17 14h-14l4 4"/></symbol><symbol id="i-arrows-left-right" viewBox="0 0 24 24"><path d="M21 17l-18 0"/><path d="M6 10l-3 -3l3 -3"/><path d="M3 7l18 0"/><path d="M18 20l3 -3l-3 -3"/></symbol><symbol id="i-backspace" viewBox="0 0 24 24"><path d="M20 6a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-11l-5 -5a1.5 1.5 0 0 1 0 -2l5 -5z"/><path d="M12 10l4 4m0 -4l-4 4"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M5.7 5.7l12.6 12.6"/></symbol><symbol id="i-battery-charging" viewBox="0 0 24 24"><path d="M16 7h1a2 2 0 0 1 2 2v.5a.5 .5 0 0 0 .5 .5a.5 .5 0 0 1 .5 .5v3a.5 .5 0 0 1 -.5 .5a.5 .5 0 0 0 -.5 .5v.5a2 2 0 0 1 -2 2h-2"/><path d="M8 7h-2a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h1"/><path d="M12 8l-2 4h3l-2 4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></symbol><symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M9.346 5.353c.21 -.129 .428 -.246 .654 -.353a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3m-1 3h-13a4 4 0 0 0 2 -3v-3a6.996 6.996 0 0 1 1.273 -3.707"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/><path d="M3 3l18 18"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></symbol><symbol id="i-broadcast" viewBox="0 0 24 24"><path d="M18.364 19.364a9 9 0 1 0 -12.728 0"/><path d="M15.536 16.536a5 5 0 1 0 -7.072 0"/><path d="M12 13m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></symbol><symbol id="i-bug" viewBox="0 0 24 24"><path d="M9 9v-1a3 3 0 0 1 6 0v1"/><path d="M8 9h8a6 6 0 0 1 1 3v3a5 5 0 0 1 -10 0v-3a6 6 0 0 1 1 -3"/><path d="M3 13l4 0"/><path d="M17 13l4 0"/><path d="M12 20l0 -6"/><path d="M4 19l3.35 -2"/><path d="M20 19l-3.35 -2"/><path d="M4 7l3.75 2.4"/><path d="M20 7l-3.75 2.4"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21l18 0"/><path d="M9 8l1 0"/><path d="M9 12l1 0"/><path d="M9 16l1 0"/><path d="M14 8l1 0"/><path d="M14 12l1 0"/><path d="M14 16l1 0"/><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M11 15h1"/><path d="M12 15v3"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2"/><path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></symbol><symbol id="i-car-suv" viewBox="0 0 24 24"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M5 9l2 -4h7.438a2 2 0 0 1 1.94 1.515l.622 2.485h3a2 2 0 0 1 2 2v3"/><path d="M10 9v-4"/><path d="M2 7v4"/><path d="M22.001 14.001a4.992 4.992 0 0 0 -4.001 -2.001a4.992 4.992 0 0 0 -4 2h-3a4.998 4.998 0 0 0 -8.003 .003"/><path d="M5 12v-3h13"/></symbol><symbol id="i-carro-entrando" viewBox="0 0 24 24"><g transform="translate(0 4) scale(.82)"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></g><path d="M22 4h-7m2.5 -2.5l-2.5 2.5l2.5 2.5"/></symbol><symbol id="i-carro-saindo" viewBox="0 0 24 24"><g transform="translate(0 4) scale(.82)"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></g><path d="M15 4h7m-2.5 -2.5l2.5 2.5l-2.5 2.5"/></symbol><symbol id="i-chart-bar" viewBox="0 0 24 24"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M4 20h14"/></symbol><symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M4 19l16 0"/><path d="M4 15l4 -6l4 2l4 -5l4 4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 14l2 2l4 -4"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 12l.01 0"/><path d="M13 12l2 0"/><path d="M9 16l.01 0"/><path d="M13 16l2 0"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol><symbol id="i-clock-plus" viewBox="0 0 24 24"><path d="M20.984 12.535a9 9 0 1 0 -8.468 8.45"/><path d="M16 19h6"/><path d="M19 16v6"/><path d="M12 7v5l3 3"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></symbol><symbol id="i-device-floppy" viewBox="0 0 24 24"><path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"/><path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M14 4l0 4l-6 0l0 -4"/></symbol><symbol id="i-device-mobile" viewBox="0 0 24 24"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14z"/><path d="M11 4h2"/><path d="M12 17v.01"/></symbol><symbol id="i-door-exit" viewBox="0 0 24 24"><path d="M13 12v.01"/><path d="M3 21h18"/><path d="M5 21v-16a2 2 0 0 1 2 -2h7.5m2.5 10.5v7.5"/><path d="M14 7h7m-3 -3l3 3l-3 3"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3"/><path d="M18 13.3l-6.3 -6.3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3l6 0"/><path d="M10 9l4 0"/><path d="M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z"/><path d="M12 8l0 13"/><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></symbol><symbol id="i-hand-stop" viewBox="0 0 24 24"><path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5"/><path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 17l0 .01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M12 8l0 4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6.5 7h11"/><path d="M6.5 17h11"/><path d="M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z"/><path d="M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z"/></symbol><symbol id="i-info-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/><path d="M15 9h.01"/></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1"/><path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1"/><path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1"/><path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></symbol><symbol id="i-lock-open" viewBox="0 0 24 24"><path d="M5 11m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M12 16m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M8 11v-5a4 4 0 0 1 8 0"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/><path d="M3 7l9 6l9 -6"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13"/><path d="M9 4v13"/><path d="M15 7v13"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M13 20l7 -7"/><path d="M13 20v-6a1 1 0 0 1 1 -1h6v-7a2 2 0 0 0 -2 -2h-12a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12l0 9"/><path d="M12 12l-8 -4.5"/><path d="M16 5.25l-8 4.5"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M8.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></symbol><symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3l6.5 -6.5a3 3 0 0 0 -6 -6l-6.5 6.5a4.5 4.5 0 0 0 9 9l6.5 -6.5"/></symbol><symbol id="i-parking" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14z"/><path d="M10 16v-8h2.667c.736 0 1.333 .895 1.333 2s-.597 2 -1.333 2h-2.667"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M15 8h.01"/><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"/><path d="M9 15l-4.5 4.5"/><path d="M14.5 4l5.5 5.5"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054z"/><path d="M4 20l3.5 -3.5"/><path d="M15 4l-3.5 3.5"/><path d="M20 9l-3.5 3.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></symbol><symbol id="i-point" viewBox="0 0 24 24"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2"/><path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4"/><path d="M7 13m0 2a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"/></symbol><symbol id="i-recycle" viewBox="0 0 24 24"><path d="M12 17l-2 2l2 2"/><path d="M10 19h9a2 2 0 0 0 1.75 -2.75l-.55 -1"/><path d="M8.536 11l-.732 -2.732l-2.732 .732"/><path d="M7.804 8.268l-4.5 7.794a2 2 0 0 0 1.506 2.89l1.141 .024"/><path d="M15.464 11l2.732 .732l.732 -2.732"/><path d="M18.196 11.732l-4.5 -7.794a2 2 0 0 0 -3.256 -.14l-.591 .976"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M7 8l0 .01"/><path d="M7 16l0 .01"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/></symbol><symbol id="i-signature" viewBox="0 0 24 24"><path d="M3 17c3.333 -3.333 5 -6 5 -8c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 4.877 2.5 6c1.5 2 2.5 2.5 3.5 1l2 -3c.333 2.667 1.333 4 3 4c.53 0 2.639 -2 3 -2c.517 0 1.517 .667 3 2"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></symbol><symbol id="i-text-size" viewBox="0 0 24 24"><path d="M3 7v-2h13v2"/><path d="M10 5v14"/><path d="M12 19h-4"/><path d="M15 13v-1h6v1"/><path d="M18 12v7"/><path d="M17 19h2"/></symbol><symbol id="i-tool" viewBox="0 0 24 24"><path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 9l5 -5l5 5"/><path d="M12 4l0 12"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></symbol><!--ICONES-FIM--></svg>
+<svg id="gs-icones" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><!--ICONES-INICIO--><symbol id="i-alarm" viewBox="0 0 24 24"><path d="M12 13m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M12 10l0 3l2 0"/><path d="M7 4l-2.75 2"/><path d="M17 4l2.75 2"/></symbol><symbol id="i-alert-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol><symbol id="i-alert-octagon" viewBox="0 0 24 24"><path d="M12.802 2.165l5.575 2.389c.48 .206 .863 .589 1.07 1.07l2.388 5.574c.22 .512 .22 1.092 0 1.604l-2.389 5.575c-.206 .48 -.589 .863 -1.07 1.07l-5.574 2.388c-.512 .22 -1.092 .22 -1.604 0l-5.575 -2.389a2.036 2.036 0 0 1 -1.07 -1.07l-2.388 -5.574a2.036 2.036 0 0 1 0 -1.604l2.389 -5.575c.206 -.48 .589 -.863 1.07 -1.07l5.574 -2.388a2.036 2.036 0 0 1 1.604 0z"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol><symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></symbol><symbol id="i-arrows-exchange" viewBox="0 0 24 24"><path d="M7 10h14l-4 -4"/><path d="M17 14h-14l4 4"/></symbol><symbol id="i-arrows-left-right" viewBox="0 0 24 24"><path d="M21 17l-18 0"/><path d="M6 10l-3 -3l3 -3"/><path d="M3 7l18 0"/><path d="M18 20l3 -3l-3 -3"/></symbol><symbol id="i-backspace" viewBox="0 0 24 24"><path d="M20 6a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-11l-5 -5a1.5 1.5 0 0 1 0 -2l5 -5z"/><path d="M12 10l4 4m0 -4l-4 4"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M5.7 5.7l12.6 12.6"/></symbol><symbol id="i-battery-charging" viewBox="0 0 24 24"><path d="M16 7h1a2 2 0 0 1 2 2v.5a.5 .5 0 0 0 .5 .5a.5 .5 0 0 1 .5 .5v3a.5 .5 0 0 1 -.5 .5a.5 .5 0 0 0 -.5 .5v.5a2 2 0 0 1 -2 2h-2"/><path d="M8 7h-2a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h1"/><path d="M12 8l-2 4h3l-2 4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></symbol><symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M9.346 5.353c.21 -.129 .428 -.246 .654 -.353a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3m-1 3h-13a4 4 0 0 0 2 -3v-3a6.996 6.996 0 0 1 1.273 -3.707"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/><path d="M3 3l18 18"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></symbol><symbol id="i-broadcast" viewBox="0 0 24 24"><path d="M18.364 19.364a9 9 0 1 0 -12.728 0"/><path d="M15.536 16.536a5 5 0 1 0 -7.072 0"/><path d="M12 13m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></symbol><symbol id="i-bug" viewBox="0 0 24 24"><path d="M9 9v-1a3 3 0 0 1 6 0v1"/><path d="M8 9h8a6 6 0 0 1 1 3v3a5 5 0 0 1 -10 0v-3a6 6 0 0 1 1 -3"/><path d="M3 13l4 0"/><path d="M17 13l4 0"/><path d="M12 20l0 -6"/><path d="M4 19l3.35 -2"/><path d="M20 19l-3.35 -2"/><path d="M4 7l3.75 2.4"/><path d="M20 7l-3.75 2.4"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21l18 0"/><path d="M9 8l1 0"/><path d="M9 12l1 0"/><path d="M9 16l1 0"/><path d="M14 8l1 0"/><path d="M14 12l1 0"/><path d="M14 16l1 0"/><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M11 15h1"/><path d="M12 15v3"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2"/><path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></symbol><symbol id="i-car-suv" viewBox="0 0 24 24"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M5 9l2 -4h7.438a2 2 0 0 1 1.94 1.515l.622 2.485h3a2 2 0 0 1 2 2v3"/><path d="M10 9v-4"/><path d="M2 7v4"/><path d="M22.001 14.001a4.992 4.992 0 0 0 -4.001 -2.001a4.992 4.992 0 0 0 -4 2h-3a4.998 4.998 0 0 0 -8.003 .003"/><path d="M5 12v-3h13"/></symbol><symbol id="i-carro-entrando" viewBox="0 0 24 24"><g transform="translate(0 4) scale(.82)"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></g><path d="M22 4h-7m2.5 -2.5l-2.5 2.5l2.5 2.5"/></symbol><symbol id="i-carro-saindo" viewBox="0 0 24 24"><g transform="translate(0 4) scale(.82)"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></g><path d="M15 4h7m-2.5 -2.5l2.5 2.5l-2.5 2.5"/></symbol><symbol id="i-chart-bar" viewBox="0 0 24 24"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M4 20h14"/></symbol><symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M4 19l16 0"/><path d="M4 15l4 -6l4 2l4 -5l4 4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 14l2 2l4 -4"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 12l.01 0"/><path d="M13 12l2 0"/><path d="M9 16l.01 0"/><path d="M13 16l2 0"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol><symbol id="i-clock-plus" viewBox="0 0 24 24"><path d="M20.984 12.535a9 9 0 1 0 -8.468 8.45"/><path d="M16 19h6"/><path d="M19 16v6"/><path d="M12 7v5l3 3"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></symbol><symbol id="i-device-floppy" viewBox="0 0 24 24"><path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"/><path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M14 4l0 4l-6 0l0 -4"/></symbol><symbol id="i-device-mobile" viewBox="0 0 24 24"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14z"/><path d="M11 4h2"/><path d="M12 17v.01"/></symbol><symbol id="i-door-exit" viewBox="0 0 24 24"><path d="M13 12v.01"/><path d="M3 21h18"/><path d="M5 21v-16a2 2 0 0 1 2 -2h7.5m2.5 10.5v7.5"/><path d="M14 7h7m-3 -3l3 3l-3 3"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3"/><path d="M18 13.3l-6.3 -6.3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3l6 0"/><path d="M10 9l4 0"/><path d="M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z"/><path d="M12 8l0 13"/><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></symbol><symbol id="i-hand-stop" viewBox="0 0 24 24"><path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5"/><path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 17l0 .01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M12 8l0 4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6.5 7h11"/><path d="M6.5 17h11"/><path d="M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z"/><path d="M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z"/></symbol><symbol id="i-info-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/><path d="M15 9h.01"/></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1"/><path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1"/><path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1"/><path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></symbol><symbol id="i-lock-open" viewBox="0 0 24 24"><path d="M5 11m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M12 16m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M8 11v-5a4 4 0 0 1 8 0"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/><path d="M3 7l9 6l9 -6"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13"/><path d="M9 4v13"/><path d="M15 7v13"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M13 20l7 -7"/><path d="M13 20v-6a1 1 0 0 1 1 -1h6v-7a2 2 0 0 0 -2 -2h-12a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12l0 9"/><path d="M12 12l-8 -4.5"/><path d="M16 5.25l-8 4.5"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M8.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></symbol><symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3l6.5 -6.5a3 3 0 0 0 -6 -6l-6.5 6.5a4.5 4.5 0 0 0 9 9l6.5 -6.5"/></symbol><symbol id="i-parking" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14z"/><path d="M10 16v-8h2.667c.736 0 1.333 .895 1.333 2s-.597 2 -1.333 2h-2.667"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M15 8h.01"/><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"/><path d="M9 15l-4.5 4.5"/><path d="M14.5 4l5.5 5.5"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054z"/><path d="M4 20l3.5 -3.5"/><path d="M15 4l-3.5 3.5"/><path d="M20 9l-3.5 3.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></symbol><symbol id="i-point" viewBox="0 0 24 24"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2"/><path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4"/><path d="M7 13m0 2a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"/></symbol><symbol id="i-recycle" viewBox="0 0 24 24"><path d="M12 17l-2 2l2 2"/><path d="M10 19h9a2 2 0 0 0 1.75 -2.75l-.55 -1"/><path d="M8.536 11l-.732 -2.732l-2.732 .732"/><path d="M7.804 8.268l-4.5 7.794a2 2 0 0 0 1.506 2.89l1.141 .024"/><path d="M15.464 11l2.732 .732l.732 -2.732"/><path d="M18.196 11.732l-4.5 -7.794a2 2 0 0 0 -3.256 -.14l-.591 .976"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M7 8l0 .01"/><path d="M7 16l0 .01"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/></symbol><symbol id="i-signature" viewBox="0 0 24 24"><path d="M3 17c3.333 -3.333 5 -6 5 -8c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 4.877 2.5 6c1.5 2 2.5 2.5 3.5 1l2 -3c.333 2.667 1.333 4 3 4c.53 0 2.639 -2 3 -2c.517 0 1.517 .667 3 2"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></symbol><symbol id="i-text-size" viewBox="0 0 24 24"><path d="M3 7v-2h13v2"/><path d="M10 5v14"/><path d="M12 19h-4"/><path d="M15 13v-1h6v1"/><path d="M18 12v7"/><path d="M17 19h2"/></symbol><symbol id="i-tool" viewBox="0 0 24 24"><path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 9l5 -5l5 5"/><path d="M12 4l0 12"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></symbol><!--ICONES-FIM--></svg>
 <script>
 // ═══════════════════════════════════════════════════════════════════════════════════════════
 // v2.5.1.0 — BASE DA IDENTIDADE VISUAL (roda antes de tudo, logo após a tela de abertura)
@@ -1641,7 +1720,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.5.1.0';
+const GS_VERSION = 'v2.5.1.1';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -3768,7 +3847,7 @@ function _clkVRotear(id, apt, usuario){
       <div style="background:#EEF6FF;border:1px solid #378ADD;border-radius:9px;padding:10px 12px;margin-bottom:10px">
         <div style="font-size:13px;font-weight:700">${_vtEsc(h.numero||gsPend)} · Apt. ${_vtEsc(apt)}</div>
         <div style="font-size:12px;color:#555;margin-top:2px">${_vtEsc(info)}</div>
-        <div style="font-size:11px;color:#888;margin-top:2px">Check-in às ${hrChk} · ${_vtEsc(h.usuario_checkin||'—')}</div>
+        <div style="font-size:11px;color:#888;margin-top:2px">Check-in às ${hrChk} · ${_vtEsc(gsJunta(h.usuario_checkin)||'—')}</div>
       </div>
       <div class="ms">Confirma designar este carro para a vaga <strong>${id}</strong>?</div>
       <div class="b2-acoes">
@@ -5183,6 +5262,182 @@ function _gsHospedagensAtivas(){
   }catch(e){ return []; }
 }
 
+// ════════════════════════════════════════════════════════════════════════════
+// v2.5.1.1 (L) — CHECK-OUT TOTAL (substitui "Limpar mapa") — último dos últimos casos
+// ════════════════════════════════════════════════════════════════════════════
+// O que "Limpar / Restaurar mapa" fazia até a v2.5.1.0: sem servidor, PIN do gestor e — só com ZERO hospedagens
+// ativas — duas confirmações e o mapa esvaziado (vagas e passeio), guardando uma cópia em BACKUP_KEY_TUDO; com o
+// servidor ligado ficava bloqueado. "Restaurar" é OUTRA função (confirmRestore/executarRestore): devolve vagas e
+// passeio daquela cópia. O botão ↺ dela morava num "#reset-btns" que já não existia no HTML — agora é o
+// "Restaurar mapa" da Zona de risco (aparece quando há cópia; bloqueado com o servidor, como sempre foi).
+//
+// O Check-out total funciona com e sem servidor (com servidor vale para todos os dispositivos, pela sincronização
+// de sempre): PIN do gestor + motivo obrigatório → confirmação com a contagem → o mapa é limpo NA HORA e cada
+// hospedagem ativa é ENCERRADA como check-out do tipo "check-out total" (nada é apagado: segue no histórico, nos
+// relatórios e na trilha) → o PDF "Check-out total" é gerado e segue a regra padrão dos PDFs (salvo no dispositivo,
+// levado ao Drive pelo responsável na pasta de fechamentos, fila de reenvio se falhar, nunca apagado do Drive) —
+// sem travar a operação esperando o Drive. Recarga ATIVA não é encerrada aqui (regra inegociável: o app nunca
+// decide quanto cobrar) — o Check-out total pede para encerrá-la antes, na aba Recarga.
+function showCheckoutTotal(){
+  if(gsBloqueadoAteCarregar('Check-out total')) return;
+  showEntrarPIN(function(quem){ _coTotalMotivo(quem || {}); });
+}
+function _coTotalQuem(q){ return gsJunta(q && q.nome, q && q.cargo) || 'PIN da gestão'; }
+function _coTotalMotivo(quem, motivoAnt){
+  showM(gsJanelaCab(['Gestão', 'Check-out total'], '_gestaoVoltarMenu()') +
+    '<div class="b2-alerta" id="cot-aviso">' + gi('alert-triangle','gi-l') + '<strong>Último recurso.</strong> Encerra TODAS as hospedagens ativas' +
+      (gsSrvAtivo() ? ', em todos os dispositivos' : '') + ', e limpa o mapa. Nada é apagado: as hospedagens ficam no histórico, nos relatórios e na trilha.</div>' +
+    '<label class="fl" for="cot-motivo">Motivo <span class="req">*</span></label>' +
+    '<textarea class="fi" id="cot-motivo" rows="3" placeholder="Por que o check-out total é necessário?" style="resize:vertical">' + _vtEsc(motivoAnt || '') + '</textarea>' +
+    '<div id="cot-err" style="min-height:16px;font-size:11px;color:#A32D2D;margin:-4px 0 6px"></div>' +
+    '<div class="b2-lado"><button class="b2t" onclick="closeOv()">Cancelar</button><button class="b2s verm" id="cot-continuar">Continuar</button></div>');
+  document.getElementById('cot-continuar').onclick = function(){
+    const m = String(document.getElementById('cot-motivo').value || '').trim();
+    if(m.length < 5){ document.getElementById('cot-err').textContent = 'Escreva o motivo (pelo menos 5 letras).'; document.getElementById('cot-motivo').classList.add('err'); return; }
+    _coTotalConfirmar(quem, m);
+  };
+}
+function _coTotalConfirmar(quem, motivo){
+  const ativas = _gsHospedagensAtivas();
+  const rcAtivas = Object.keys(RECARGAS || {}).filter(function(v){ return RECARGAS[v] && RECARGAS[v].ativo; });
+  if(rcAtivas.length){
+    showM(gsJanelaCab(['Gestão', 'Check-out total'], '_gestaoVoltarMenu()') +
+      '<div class="b2-alerta" id="cot-recarga">' + gi('bolt','gi-l') + 'Há <strong>' + rcAtivas.length + ' recarga' + (rcAtivas.length === 1 ? '' : 's') + ' ativa' + (rcAtivas.length === 1 ? '' : 's') +
+      '</strong> (vaga ' + _vtEsc(rcAtivas.join(', ')) + '). Encerre na aba Recarga antes do check-out total — a recarga mede tempo que vira dinheiro, e o app nunca decide sozinho quanto cobrar.</div>' +
+      '<div class="b2-lado"><button class="b2t" onclick="closeOv()">Fechar</button><button class="b2s prim" onclick="closeOv();navTo(\'recarga\')">Ir para a Recarga</button></div>');
+    return;
+  }
+  const ocupadas = Object.keys(S).filter(function(id){ return S[id] && S[id].status === 'occupied'; }).length + Object.keys(PASSEIO || {}).length;
+  const amostra = ativas.slice(0, 6).map(function(gs){ const h = HOSPEDAGENS[gs] || {}; return '<div class="cot-item">' + _vtEsc(gs) + ' · Apto ' + _vtEsc(String(h.apt || '—')) + '</div>'; }).join('');
+  showM(gsJanelaCab(['Gestão', 'Check-out total'], '_coTotalMotivo(_coTotalEstado.quem,_coTotalEstado.motivo)') +
+    '<div class="cot-conta" id="cot-conta"><strong>' + ativas.length + '</strong> ' + (ativas.length === 1 ? 'hospedagem será encerrada' : 'hospedagens serão encerradas') + '</div>' +
+    (amostra ? '<div class="cot-lista">' + amostra + (ativas.length > 6 ? '<div class="cot-item">… e mais ' + (ativas.length - 6) + '</div>' : '') + '</div>' : '') +
+    '<div class="ms" style="margin:8px 0 10px">O mapa fica limpo na hora' + (ocupadas ? ' (' + ocupadas + ' carro' + (ocupadas === 1 ? '' : 's') + ' entre vagas e passeio)' : '') +
+      '. O PDF "Check-out total" é gerado e salvo no dispositivo; o envio ao Drive não trava nada.<br>Motivo: <em>' + _vtEsc(motivo) + '</em></div>' +
+    '<div class="b2-acoes"><button class="b2s verm" id="cot-ok">' + gi('door-exit') + 'Encerrar ' + ativas.length + ' ' + (ativas.length === 1 ? 'hospedagem' : 'hospedagens') + '</button>' +
+    '<button class="b2t" onclick="closeOv()">Cancelar</button></div>');
+  _coTotalEstado = { quem:quem, motivo:motivo };
+  document.getElementById('cot-ok').onclick = function(){ this.disabled = true; gsCheckoutTotalExecutar(quem, motivo); };
+}
+let _coTotalEstado = null;
+function _coTotalLinha(gs, ts){
+  const h = HOSPEDAGENS[gs] || {};
+  const vaga = (typeof _vagaIdDoGs === 'function' ? _vagaIdDoGs(gs) : '') || '';
+  const p = (PASSEIO && PASSEIO[gs]) || null;
+  const d = (vaga && S[vaga]) || p || h;
+  const ondeBase = vaga ? 'Na garagem' : (p ? 'A passeio' : 'Sem vaga');
+  const atrasado = (function(){ try{ return gsCheckoutEstado(h) === 'atrasado'; }catch(e){ return false; } })();
+  const todos = ((vaga && ANEXOS['v_' + vaga]) || []).concat(ANEXOS['h_' + gs] || []);
+  const fotos = todos.filter(function(a){ return a && (a.tipo === 'foto' || (a.isImg === true && a.tipo !== 'vistoria' && !a.tipo)); }).length;
+  const vist = Object.keys(VISTORIAS || {}).filter(function(k){ const v = VISTORIAS[k]; return v && v.hospedagem === gs; }).length;
+  return { gs:gs, apt:String(h.apt || d.apt || ''), carro:[d.model || h.model, d.color || h.color].filter(Boolean).join(' / '), placa:d.plate || h.plate || '',
+    vaga:vaga || (p ? 'passeio' : '—'), checkin:h.checkin_ts || 0, prevista:h.saida_prevista || '',
+    status:atrasado ? ondeBase + ' · check-out atrasado' : ondeBase, fotos:fotos, vistorias:vist, ts:ts };
+}
+// A execução: tudo de uma vez, sem esperar rede. Devolve o resumo (as specs leem).
+function gsCheckoutTotalExecutar(quem, motivo){
+  const ts = Date.now();
+  const usuarioStr = _coTotalQuem(quem);
+  const ativas = _gsHospedagensAtivas();
+  const linhas = ativas.map(function(gs){ return _coTotalLinha(gs, ts); });
+  // 1) cada hospedagem ativa é ENCERRADA como "check-out total" (nada é apagado)
+  ativas.forEach(function(gs){
+    const h = HOSPEDAGENS[gs]; if(!h) return;
+    const vaga = (typeof _vagaIdDoGs === 'function' ? _vagaIdDoGs(gs) : '') || '';
+    try{ addHistorico(String(h.apt || ''), 'checkout_total', vaga, 'Check-out total · motivo: ' + motivo, usuarioStr, gs); }catch(e){}
+    h.checkout_ts = ts; h.usuario_checkout = usuarioStr; h.checkout_tipo = 'checkout_total'; h.checkout_motivo = motivo;
+    try{ _hhjRetirar(gs); }catch(e){}
+  });
+  // 2) o mapa limpo NA HORA (vagas e passeio) — sem a cópia do "Limpar": não há o que restaurar de hospedagens encerradas
+  Object.keys(S).forEach(function(id){
+    const d = S[id]; if(!d) return;
+    if(d.status !== 'occupied' && !d.hospedagem && !d.apt) return;
+    d.status = 'free'; d.apt = ''; d.model = ''; d.color = ''; d.plate = ''; d.guest = ''; d.obs = ''; d.size = 'small';
+    d.mergedMaster = false; d.mergedSlave = false; d.hospedagem = ''; if(d.hmergeWith) d.hmergeWith = null;
+    try{ if(id.endsWith('B')){ const td = getTd(id); if(td) td.rowSpan = 1; } }catch(e){}
+    try{ ref(id); }catch(e){}
+  });
+  Object.keys(PASSEIO).forEach(function(k){ delete PASSEIO[k]; });
+  try{ _rcFilaDescartarEncerrados('check-out total'); }catch(e){}
+  try{ saveHospedagens(); }catch(e){}
+  try{ saveHistorico(); }catch(e){}
+  try{ upd(); saveData(); renderP(); }catch(e){}
+  try{ setTimeout(positionPilares, 150); }catch(e){}
+  try{ addLogSistema('Check-out total: ' + ativas.length + ' hospedagem(ns) encerrada(s) — motivo: ' + motivo,
+    { aud:true, acao:'checkout_total', alvo:String(ativas.length), quem:usuarioStr, origem:'usuario' }); }catch(e){}
+  try{ _gsSyncAcao('checkout_total', null); }catch(e){}   // com servidor: vale para todos os dispositivos
+  try{ _gsBackupAuto('check-out total', { completo:true }); }catch(e){}
+  const meta = { ts:ts, quem:usuarioStr, motivo:motivo, disp:(function(){ try{ return gsJunta(gsDispRotulo(), gsDispNome()); }catch(e){ return ''; } })(), empresa:gsEmpresaNome() };
+  window.__gsCheckoutTotal = { n:ativas.length, linhas:linhas, meta:meta, pdf:null };
+  // 3) a tela de concluído na hora; o PDF segue atrás, sem travar a operação
+  showM(gsJanelaCab('Check-out total', '') +
+    '<div class="b2-aviso" id="cot-feito"><strong>' + ativas.length + '</strong> ' + (ativas.length === 1 ? 'hospedagem encerrada' : 'hospedagens encerradas') + '. O mapa está limpo.</div>' +
+    '<div id="cot-pdf" class="cot-pdf">' + gi('file-text','gi-l') + 'Gerando o PDF "Check-out total"…</div>' +
+    '<div class="b2-acoes"><button class="bsv" onclick="closeOv()">OK</button></div>');
+  _coTotalPdf(linhas, meta);
+  return window.__gsCheckoutTotal;
+}
+function _coTotalNome(ts){ const d = new Date(ts); return 'CHECKOUT-TOTAL_' + _localISO(d) + '_' + _hLocal(d).replace(':', 'h'); }
+async function _coTotalPdf(linhas, meta){
+  const st = function(t, ok){ const el = document.getElementById('cot-pdf'); if(el){ el.innerHTML = gi(ok === false ? 'alert-triangle' : 'file-text', 'gi-l') + _vtEsc(t); el.classList.toggle('ok', ok === true); el.classList.toggle('erro', ok === false); } };
+  let salvo = null;
+  try{
+    await new Promise(function(r){ setTimeout(r, 0); });
+    const doc = buildCheckoutTotalDoc(linhas, meta);
+    if(!doc) throw new Error('gerador de PDF indisponível');
+    const nome = _coTotalNome(meta.ts);
+    salvo = await salvarPDFNoDispositivo('Check-out total', doc, nome);
+    if(salvo && salvo.sucesso){
+      try{ _gsRegistrarPDFLocal(salvo.nome, 'fechamento'); }catch(e){}
+      try{ _gdEspelharPDFFechamento(salvo.nome, doc.output('datauristring').split(',')[1], GS_CO_TOTAL_APT, meta.ts); }catch(e){ console.warn('[CHECKOUT TOTAL] envio ao Drive não agendado:', e && e.message); }
+      st('PDF salvo · ' + salvo.nome + (_gdConectado() || gsSrvAtivo() ? ' · indo para o Drive' : ' · na fila para o Drive'), true);
+      try{ addLogSistema('Check-out total: PDF salvo — ' + salvo.nome); }catch(e){}
+    } else st('O PDF não foi salvo automaticamente.', false);
+  }catch(e){
+    console.error('[CHECKOUT TOTAL] PDF falhou:', e);
+    st('O PDF não foi gerado: ' + ((e && e.message) || 'erro'), false);
+    try{ addLogSistema('Check-out total: PDF NÃO gerado — ' + ((e && e.message) || 'erro'), { aud:true, acao:'checkout_total_pdf_falhou' }); }catch(x){}
+  }
+  if(window.__gsCheckoutTotal) window.__gsCheckoutTotal.pdf = salvo;
+  return salvo;
+}
+function buildCheckoutTotalDoc(linhas, meta){
+  if(!window.jspdf) return null;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation:'l', unit:'mm', format:'a4' });
+  const W = 277, L = 10;
+  doc.setFillColor.apply(doc, PDF_COR.marinho); doc.rect(0, 0, 297, 16, 'F');
+  try{ if(GS_ICONE_APP) doc.addImage(GS_ICONE_APP, 'PNG', L, 3, 10, 10, 'gsicone', 'FAST'); }catch(e){}
+  doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text('Check-out total', L + 13, 10.5);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.text(_pdfTxt(meta.empresa || 'GarageSpot'), L + W, 10.5, { align:'right' });
+  doc.setTextColor.apply(doc, PDF_COR.texto);
+  const refs = [['Data e hora', fmtDt(meta.ts)], ['Quem fez', meta.quem || '—'], ['Dispositivo', meta.disp || '—'], ['Hospedagens encerradas', String(linhas.length)]];
+  let y = 23;
+  doc.setFontSize(8);
+  refs.forEach(function(r, i){ const x = L + i * (W / 4); doc.setTextColor.apply(doc, PDF_COR.rotulo); doc.text(_pdfTxt(r[0]), x, y); doc.setTextColor.apply(doc, PDF_COR.texto); doc.setFont('helvetica', 'bold'); doc.text(_pdfTxt(r[1]), x, y + 4.5); doc.setFont('helvetica', 'normal'); });
+  y += 10;
+  doc.setTextColor.apply(doc, PDF_COR.rotulo); doc.text('Motivo', L, y); doc.setTextColor.apply(doc, PDF_COR.texto);
+  const mot = doc.splitTextToSize(_pdfTxt(meta.motivo || ''), W); doc.setFont('helvetica', 'bold'); doc.text(mot, L, y + 4.5); doc.setFont('helvetica', 'normal');
+  y += 6 + mot.length * 4;
+  doc.autoTable({
+    startY:y,
+    head:[['Apto', 'Modelo / cor', 'Placa', 'Vaga', 'GS', 'Check-in', 'Check-out previsto', 'Status', 'Fotos', 'Vistorias']],
+    body:linhas.map(function(l){ return [_pdfTxt(l.apt || '—'), _pdfTxt(l.carro || '—'), _pdfTxt(l.placa || '—'), _pdfTxt(l.vaga || '—'), _pdfTxt(l.gs),
+      l.checkin ? fmtDt(l.checkin) : '—', l.prevista ? _fmtDataExibicao(l.prevista) : '—', _pdfTxt(l.status), String(l.fotos), String(l.vistorias)]; }),
+    theme:'plain',
+    headStyles:{ fillColor:PDF_COR.marinho, textColor:255, fontSize:7.5, fontStyle:'bold' },
+    styles:{ fontSize:8, valign:'middle', cellPadding:{ top:2.2, bottom:2.2, left:2, right:2 }, textColor:PDF_COR.texto, lineColor:PDF_COR.linha, lineWidth:{ bottom:0.1 } },
+    alternateRowStyles:{ fillColor:[250, 251, 253] },
+    columnStyles:{ 0:{ cellWidth:16, fontStyle:'bold' }, 1:{ cellWidth:40 }, 2:{ cellWidth:22 }, 3:{ cellWidth:18, halign:'center' }, 4:{ cellWidth:20, fontStyle:'bold' },
+      5:{ cellWidth:30 }, 6:{ cellWidth:28 }, 7:{ cellWidth:63 }, 8:{ cellWidth:18, halign:'center' }, 9:{ cellWidth:22, halign:'center' } },
+    margin:{ left:L, right:L, bottom:16 },
+  });
+  if(!linhas.length){ doc.setFontSize(10); doc.text('Nenhuma hospedagem ativa no momento do check-out total.', L, ((doc.lastAutoTable && doc.lastAutoTable.finalY) || y) + 10); }
+  // rodapé padrão (M) — no A4 deitado a linha de base é outra: carimba à mão, com o mesmo desenho
+  _pdfFooterEm(doc, 297, 210);
+  return doc;
+}
+
 window.confirmReset = function(){
   if(gsSrvBloqueia('Limpar mapa')) return;   // v2.2.0.0 (Bloco I)
   // PIN primeiro: nada é mostrado nem calculado antes dele.
@@ -5283,6 +5538,7 @@ function atualizarBotoesRestore(){
 }
 
 window.confirmRestore = function(ts){
+  if(ts == null){ try{ ts = (JSON.parse(localStorage.getItem(BACKUP_KEY_TUDO) || 'null') || {}).ts; }catch(e){} }   // v2.5.1.1 (L)
   showM(`<div class="mt">Restaurar</div>
     <div class="ms">Isso vai restaurar todas as vagas e passeio.<br><br>
     Backup de: <strong>${fmtTs(ts)}</strong><br><br>
@@ -5324,94 +5580,95 @@ window.closeOv=function(){document.getElementById('ov').classList.remove('on');d
 
 // Parte 4 v1.9.4.6: botão flutuante "← Gestão" persistente (sobrevive a re-renders do #mc)
 // mostrado enquanto uma opção de Gestão está aberta; retorna ao menu principal de Gestão.
+// ════════════════════════════════════════════════════════════════════════
+// v2.5.1.1 (H) — PADRÃO DAS JANELAS DA GESTÃO
+// ════════════════════════════════════════════════════════════════════════
+// No lugar do selo flutuante "← Gestão" (cobria o logo) e do "← Voltar" injetado ao lado do "Fechar" (o par
+// "Voltar / Fechar" se repetia em todas as telas): TODA tela aberta pela Gestão ganha o cabeçalho padrão —
+// seta de voltar à esquerda, o caminho no título ("Gestão › Usuários") e o X de fechar à direita. No rodapé
+// ficam só as AÇÕES (Salvar, Cancelar…). Sem editar tela por tela: o cabeçalho é aplicado a cada desenho do #mc
+// (MutationObserver), e os "Fechar"/"Voltar" do rodapé ficam OCULTOS — não apagados: o X e a seta acionam
+// esses mesmos botões quando existem, então o destino de cada tela continua o dela (nenhuma função se perde).
+const GESTAO_NOMES = {
+  showModalUsuarios:'Usuários', showModalTurnos:'Turnos', showRelatorios:'Relatórios', showGestaoVistorias:'Vistorias',
+  showConfiguracoesSistema:'Sistema', showConexoes:'Backup e conexões', showServidor:'Servidor', showMeuPin:'Meu PIN',
+  alterarPIN:'PIN da empresa', showExibicao:'Tamanho da fonte', showLogSistema:'Log do sistema', showAuditoria:'Trilha de auditoria',
+  showSobre:'Sobre', showCheckoutTotal:'Check-out total', confirmRestore:'Restaurar mapa', showTema:'Cor do tema',
+};
+let _gestaoAtual = null;   // {fn, nome, tit0, voltarBtn, fecharBtn}
 function _gestaoAbrir(fnName){
   const fn = window[fnName];
   if(typeof fn !== 'function'){ console.warn('[gestao] opção inexistente:', fnName); return; }
+  _gestaoAtual = { fn:fnName, nome:GESTAO_NOMES[fnName] || '', tit0:null };
   try { fn(); } catch(e){ console.error('[gestao] erro abrindo', fnName, e); }
-  _gestaoMostrarBack();
   _gestaoVoltarNoModal();
 }
-
-// ════════════════════════════════════════════════════════════════════════
-// v1.9.4.16 — "← Voltar" DENTRO dos sub-modais de Gestão
-// ════════════════════════════════════════════════════════════════════════
-// A v1.9.4.6 trouxe o FAB flutuante "← Gestão", mas dentro do modal só havia
-// "Fechar" — que sai de tudo. Aqui um "← Voltar" é INJETADO ao lado do
-// "Fechar" de qualquer sub-modal aberto pela Gestão, sem precisar editar cada
-// tela (eram 6+, e cada edição seria mais uma cópia divergente).
-// Um MutationObserver reinjeta quando o sub-modal se re-renderiza (a lista de
-// usuários, por exemplo, redesenha o #mc inteiro). Tudo fail-safe.
 let _gestaoObs = null;
 function _gestaoVoltarNoModal(){
   try{
-    _gestaoInjetarVoltar();
+    _gestaoPadronizar();
     if(_gestaoObs) return;
     const mc=document.getElementById('mc');
     if(!mc || typeof MutationObserver!=='function') return;
-    _gestaoObs=new MutationObserver(function(){
-      try{ _gestaoInjetarVoltar(); }catch(e){}
-    });
+    _gestaoObs=new MutationObserver(function(){ try{ _gestaoPadronizar(); }catch(e){} });
     _gestaoObs.observe(mc,{childList:true});
-  }catch(e){ console.warn('[gestao] voltar no modal falhou:',e&&e.message); }
+  }catch(e){ console.warn('[gestao] cabeçalho padrão falhou:',e&&e.message); }
 }
 function _gestaoPararVoltar(){
   try{ if(_gestaoObs){ _gestaoObs.disconnect(); _gestaoObs=null; } }catch(e){}
+  _gestaoAtual = null;
 }
-function _gestaoInjetarVoltar(){
+function _gestaoInjetarVoltar(){ _gestaoPadronizar(); }   // nome antigo (v1.9.4.16), mesmo ponto de entrada
+function _gestaoTxt(b){ return String((b && b.textContent) || '').replace(/\s+/g, ' ').trim(); }
+function _gestaoPadronizar(){
   try{
-    const mc=document.getElementById('mc');
-    if(!mc) return;
+    const mc = document.getElementById('mc'), ov = document.getElementById('ov');
+    if(!mc || !_gestaoAtual) return;
     _gestaoVoltarSoltoTirar();
-    if(mc.querySelector('#gestao-voltar-modal')) return;          // já tem
-    if(mc.querySelector('#gestao-menu-raiz') || /⚙ Gestão/.test(mc.innerHTML)) return;   // é o próprio menu (v2.5.1.0: o ⚙ virou ícone — marca por id)
-    // v2.5.0.2: telas de ENTRADA (quem está entrando / PIN) não são sub-telas da Gestão — o Voltar
-    // ali levaria ao menu sem PIN. E era a lista "Quem está entrando?" (Cancelar solto no #mc) que
-    // fazia o Voltar cair FORA do #mc, ao lado dele, dentro do #ov (flex em linha).
-    if(mc.querySelector('[id^="ge-usr-"], #pin-err, .pin-display, .pin-keypad')) return;
-    // Já existe um "← Voltar" próprio da tela (ex.: histórico do funcionário volta
-    // para a lista dele)? Então não se intromete — aquele destino é o certo ali.
-    const btns=Array.prototype.slice.call(mc.querySelectorAll('button'));
-    if(btns.some(function(b){ return /^(←\s*)?voltar$/i.test(String(b.textContent||'').trim()); })) return;   // v2.5.1.0: o ← pode ter virado ícone
-
-    // Âncora: "Fechar" (telas de consulta) ou "Cancelar" (telas de formulário).
-    // "Fechar", "✕ Fechar", "Cancelar"… — casa pelo fim do rótulo, sem exigir
-    // que o texto seja exatamente a palavra (vários modais trazem um ícone antes).
-    const rotuloEh=function(b, palavra){
-      const t=String(b.textContent||'').trim();
-      return t.length<=14 && new RegExp(palavra+'\\s*$','i').test(t);
-    };
-    const fechar=btns.filter(function(b){ return rotuloEh(b,'fechar'); }).pop();
-    const cancelar=fechar?null:btns.filter(function(b){ return rotuloEh(b,'cancelar'); }).pop();
-    const ancora=fechar||cancelar;
-    if(!ancora || !ancora.parentNode) return;
-
-    const voltar=document.createElement('button');
-    voltar.id='gestao-voltar-modal';
-    voltar.className='bcx';
-    voltar.textContent='← Voltar';
-    voltar.onclick=function(){ if(typeof _mostrarMenuGestao==='function') _mostrarMenuGestao(); };
-
-    if(fechar){
-      // consulta: lado a lado com o Fechar
-      voltar.style.cssText=(fechar.getAttribute('style')||'')+';color:#185FA5;border-color:#185FA5';
-      const linha=document.createElement('div');
-      linha.style.cssText='display:flex;gap:7px;width:100%';
-      fechar.parentNode.insertBefore(linha,fechar);
-      linha.appendChild(voltar);
-      linha.appendChild(fechar);
-      voltar.style.flex='1'; fechar.style.flex='1';
-      voltar.style.width='auto'; fechar.style.width='auto';
-    } else {
-      // formulário (Cancelar + Salvar): um terceiro botão na mesma linha ficaria
-      // apertado no tablet — vai largura cheia ACIMA da linha de ações.
-      voltar.style.cssText='width:100%;margin-top:8px;color:#185FA5;border-color:#185FA5';
-      const linhaAcoes=cancelar.parentNode;
-      // v2.5.0.2: SEMPRE dentro do #mc. Com o Cancelar solto no #mc, `linhaAcoes` ERA o #mc e o
-      // Voltar ia para o #ov — sobrevivia ao closeOv e espremia todas as janelas seguintes.
-      if(linhaAcoes && linhaAcoes!==mc && mc.contains(linhaAcoes) && linhaAcoes.parentNode) linhaAcoes.parentNode.insertBefore(voltar, linhaAcoes.nextSibling);
-      else cancelar.parentNode.insertBefore(voltar, cancelar.nextSibling);
-    }
-  }catch(e){ console.warn('[gestao] injeção do Voltar falhou:',e&&e.message); }
+    if(mc.querySelector('#gestao-menu-raiz')) return;                   // o próprio menu tem o cabeçalho dele
+    // telas de ENTRADA (quem está entrando / PIN da gestão antes do menu) não são sub-telas da Gestão
+    if(mc.querySelector('[id^="ge-usr-"]')) return;
+    if(!mc.firstElementChild) return;
+    const btns = Array.prototype.slice.call(mc.querySelectorAll('button')).filter(function(b){ return !b.closest('.gs-jan-cab'); });
+    const voltar = btns.filter(function(b){ return /^(←\s*)?voltar$/i.test(_gestaoTxt(b)); });
+    const fechar = btns.filter(function(b){ return /^(✕\s*)?fechar$/i.test(_gestaoTxt(b)); });
+    [].concat(voltar, fechar).forEach(function(b){
+      b.classList.add('gs-nav-oculto');
+      // a linha que ficou só com botões ocultos some junto (não deixa um vão no rodapé)
+      const p = b.parentNode;
+      if(p && p !== mc && Array.prototype.every.call(p.children, function(c){ return c.classList.contains('gs-nav-oculto'); })) p.classList.add('gs-nav-oculto');
+    });
+    _gestaoAtual.voltarBtn = voltar[0] || null;
+    _gestaoAtual.fecharBtn = fechar[0] || null;
+    if(mc.querySelector(':scope > .gs-jan-cab')) return;                // a tela já desenhou o cabeçalho padrão
+    const mt = mc.querySelector('.mt');
+    const titulo = mt ? _gestaoTxt(mt).replace(_GS_EMOJI_RE, '').replace(/^[+＋]\s*/, '') : '';
+    if(_gestaoAtual.tit0 == null) _gestaoAtual.tit0 = titulo;
+    const base = _gestaoAtual.nome || _gestaoAtual.tit0 || titulo;
+    const profundo = !!titulo && titulo !== _gestaoAtual.tit0 && titulo !== base;
+    const caminho = ['Gestão', base].concat(profundo ? [titulo] : []);
+    const voltarJs = _gestaoAtual.voltarBtn ? '_gestaoCabVoltar()' : (profundo ? '_gestaoCabVoltarBase()' : '_gestaoVoltarMenu()');
+    const tmp = document.createElement('div');
+    tmp.innerHTML = gsJanelaCab(caminho, voltarJs, { fecharJs:'_gestaoCabFechar()' });
+    const cab = tmp.firstChild;
+    if(mt) mt.classList.add('gs-nav-oculto');                            // o título antigo vira o caminho do cabeçalho
+    mc.insertBefore(cab, mc.firstChild);
+  }catch(e){ console.warn('[gestao] cabeçalho padrão falhou:', e && e.message); }
+}
+function _gestaoCabVoltar(){
+  const b = _gestaoAtual && _gestaoAtual.voltarBtn;
+  if(b && document.getElementById('mc').contains(b)){ b.click(); return; }
+  _gestaoVoltarMenu();
+}
+function _gestaoCabVoltarBase(){
+  const fn = _gestaoAtual && window[_gestaoAtual.fn];
+  if(typeof fn === 'function'){ _gestaoAtual.tit0 = null; try{ fn(); }catch(e){ _gestaoVoltarMenu(); } return; }
+  _gestaoVoltarMenu();
+}
+function _gestaoCabFechar(){
+  const b = _gestaoAtual && _gestaoAtual.fecharBtn;
+  if(b && document.getElementById('mc').contains(b)){ b.click(); if(document.getElementById('ov').classList.contains('on') && document.getElementById('mc').contains(b)) closeOv(); return; }
+  closeOv();
 }
 // v2.5.0.2: nada além do #mc mora no #ov — tira qualquer sobra (Voltar injetado fora, de versões antigas).
 function _gestaoVoltarSoltoTirar(){
@@ -5420,18 +5677,7 @@ function _gestaoVoltarSoltoTirar(){
     Array.prototype.slice.call(ov.children).forEach(function(el){ if(el.id!=='mc'){ try{ el.remove(); }catch(e){} } });
   }catch(e){}
 }
-function _gestaoMostrarBack(){
-  let b=document.getElementById('gestao-back-fab');
-  if(!b){
-    b=document.createElement('button');
-    b.id='gestao-back-fab';
-    b.textContent='← Gestão';
-    b.style.cssText='position:fixed;top:10px;left:10px;z-index:600;background:#185FA5;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.25)';
-    b.onclick=function(){ if(typeof _mostrarMenuGestao==='function') _mostrarMenuGestao(); };
-    document.body.appendChild(b);
-  }
-  b.style.display='block';
-}
+function _gestaoMostrarBack(){ /* v2.5.1.1 (H): o selo flutuante "← Gestão" saiu — o caminho fica no título da janela */ }
 function _gestaoEsconderBack(){
   const b=document.getElementById('gestao-back-fab'); if(b) b.style.display='none';
 }
@@ -5661,11 +5907,15 @@ function gsUsrPinExigido(u){ try{ return (gsPermAtivas() || (gsSrvAtivo() && Arr
 function gsUsrPinLen(u){ return (u && Number(u.pin_len) === 6) ? 6 : 4; }   // PIN antigo (sem `pin_len`) é de 4
 function gsUsrPrecisaTrocarPin(u){ return _usrTemPin(u) && gsUsrPinLen(u) < gsUsrPinExigido(u); }
 function _gsPinDots(n){ let h = '<div class="pin-display">'; for(let i = 0; i < n; i++) h += '<div class="pin-dot" id="pd-' + i + '"></div>'; return h + '</div>'; }
-function _gsPinTecladoHTML(comFechar){
+// v2.5.1.1 (K): layout de teclado de TELEFONE — última linha [vazio] [0] [apagar]. O "✕" que ocupava o canto
+// virou o "Cancelar" embaixo do teclado (comFechar). Um teclado só para todas as telas de PIN.
+function _gsPinTecladoHTML(comFechar, cancelarJs){
   let h = '<div class="pin-keypad">';
   for(let n = 1; n <= 9; n++) h += '<button class="pin-key" onclick="pinKey(\'' + n + '\')">' + n + '</button>';
-  h += comFechar ? '<button class="pin-key" onclick="closeOv()" style="font-size:11px;color:#888">✕</button>' : '';
-  return h + '<button class="pin-key" onclick="pinKey(\'0\')">0</button><button class="pin-key del" onclick="pinDel()">⌫</button></div>';
+  h += '<span class="pin-key-vazio" aria-hidden="true"></span><button class="pin-key" onclick="pinKey(\'0\')">0</button>' +
+       '<button class="pin-key del" onclick="pinDel()" title="Apagar" aria-label="Apagar">' + gi('backspace') + '</button></div>';
+  if(comFechar) h += '<button type="button" class="b2t pin-cancelar" onclick="' + (cancelarJs || 'closeOv()') + '">Cancelar</button>';
+  return h;
 }
 // permissão negada: diz o MOTIVO (área, função) e quem resolve; fica na trilha
 function _gsPermNegadaHTML(u, area, acao){
@@ -5724,7 +5974,7 @@ function _gsEntrarGestao(callback){
   const quem = function(u, via){ return { nome:u.nome, id:u.id, cargo:u.cargo || '', via:via }; };
   function listar(aviso){
     _gestaoVoltarSoltoTirar();   // v2.5.0.2
-    mc.innerHTML = '<div class="mt">🔑 Gestão</div><div class="ms">Quem está entrando? Só aparece quem tem a área Gestão.</div>' +
+    mc.innerHTML = '<div class="mt">Gestão</div><div class="ms">Quem está entrando? Só aparece quem tem a área Gestão.</div>' +
       (aviso ? '<div class="b2-alerta" id="ge-aviso">' + _vtEsc(aviso) + '</div>' : '') +
       '<div class="usr-list">' + lista.map(function(u){
         return '<div class="usr-item" id="ge-usr-' + _vtEsc(u.id) + '"><div><div><span class="usr-nome">' + _vtEsc(u.nome || '') + '</span></div>' +
@@ -5740,7 +5990,7 @@ function _gsEntrarGestao(callback){
     const pn = _vtEsc(String(u.nome || '').split(' ')[0]);
     if(!_usrTemPin(u)){
       // sem PIN ainda: o PIN da EMPRESA (o de antes) libera uma vez, e ele cadastra o dele (6 dígitos) na hora
-      mc.innerHTML = '<div class="mt">🔑 ' + pn + ' ainda não tem PIN</div><div class="ms">Para cadastrar o PIN de 6 dígitos de ' + pn + ', digite o PIN da gestão (o da empresa, usado até agora).</div>' +
+      mc.innerHTML = '<div class="mt">' + pn + ' ainda não tem PIN</div><div class="ms">Para cadastrar o PIN de 6 dígitos de ' + pn + ', digite o PIN da gestão (o da empresa, usado até agora).</div>' +
         _gsPinDots(4) + '<div id="pin-err" style="min-height:16px;text-align:center;font-size:11px;color:#A32D2D;margin-bottom:4px"></div>' +
         _gsPinTecladoHTML(false) + '<button class="b2t" id="ge-voltar">← Voltar</button>';
       document.getElementById('ge-voltar').onclick = function(){ listar(); };
@@ -5753,7 +6003,7 @@ function _gsEntrarGestao(callback){
     }
     if(gsUsrPrecisaTrocarPin(u)){ _gsPinTrocaObrigatoria(u, function(u2){ callback(quem(u2, 'pin')); }, function(){ listar(); }); return; }
     const n = gsUsrPinLen(u);
-    mc.innerHTML = '<div class="mt">🔑 PIN de ' + pn + '</div><div class="ms">Digite seu PIN de ' + n + ' dígitos</div>' + _gsPinDots(n) +
+    mc.innerHTML = '<div class="mt">PIN de ' + pn + '</div><div class="ms">Digite seu PIN de ' + n + ' dígitos</div>' + _gsPinDots(n) +
       '<div id="pin-err" style="min-height:16px;text-align:center;font-size:11px;color:#A32D2D;margin-bottom:4px"></div>' +
       _gsPinTecladoHTML(false) + '<button class="b2t" id="ge-voltar">← Voltar</button>';
     document.getElementById('ge-voltar').onclick = function(){ listar(); };
@@ -5991,18 +6241,14 @@ function confirmarUsuario(acao, callback, area){
       return;
     }
     if(_usrTemPin(u)){
-      mc.innerHTML=`<div class="mt">🔑 PIN de ${_vtEsc(String(u.nome||'').split(' ')[0])}</div>
+      mc.innerHTML=`<div class="mt">PIN de ${_vtEsc(String(u.nome||'').split(' ')[0])}</div>
         <div class="ms">Digite seu PIN de ${gsUsrPinLen(u)} dígitos para confirmar</div>
         ${cabeca}
         ${avisoFora}
         ${_gsPinDots(gsUsrPinLen(u))}
         <div id="pin-err" style="min-height:16px;text-align:center;font-size:11px;color:#A32D2D;margin-bottom:4px">${erroPin?'PIN incorreto — tente novamente':''}</div>
-        <div class="pin-keypad">
-          ${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="pin-key" onclick="pinKey('${n}')">${n}</button>`).join('')}
-          <button class="pin-key" onclick="pinKey('0')">0</button>
-          <button class="pin-key del" onclick="pinDel()">⌫</button>
-        </div>
-        <button class="bcx" id="cu-voltar" style="width:100%;margin-top:8px">← Voltar</button>`;
+        ${_gsPinTecladoHTML(false)}
+        <button class="b2t pin-cancelar" id="cu-voltar">Cancelar</button>`;
       document.getElementById('ov').classList.add('on');
       document.getElementById('cu-voltar').onclick=()=>mostrarLista(false);
       _gsPinTeclado(function(tentativa){
@@ -6024,7 +6270,7 @@ function confirmarUsuario(acao, callback, area){
     if(typeof gsSrvAtivo==='function' && gsSrvAtivo() && !u._pinConferido){
       const noSrv=_gsUsrPinNoServidor(u);
       if(noSrv!==false){
-        mc.innerHTML=`<div class="mt">🔑 Conferindo o PIN…</div>${cabeca}
+        mc.innerHTML=`<div class="mt">Conferindo o PIN…</div>${cabeca}
           <div class="ms" id="cu-pin-srv">Buscando o PIN de ${_vtEsc(String(u.nome||'').split(' ')[0])} no servidor…</div>`;
         document.getElementById('ov').classList.add('on');
         gsUsrRestaurarPinsDoServidor('confirmação de ação').then(function(r){
@@ -6035,9 +6281,9 @@ function confirmarUsuario(acao, callback, area){
           if(noSrv===null && !(r && r.ok)){ mostrarConfirmacao(Object.assign({}, atual, {_pinConferido:true})); return; }
           try{ addLogSistema('Ação recusada: o PIN de '+(u.nome||'?')+' está no servidor e não chegou a este dispositivo ('+((r&&r.erro)||'sem resposta')+')',
             {aud:true, quem:u.nome, acao:'pin_funcionario_indisponivel', alvo:String(acao||'')}); }catch(e){}
-          mc.innerHTML=`<div class="mt">🔑 PIN indisponível</div>${cabeca}
+          mc.innerHTML=`<div class="mt">PIN indisponível</div>${cabeca}
             <div class="ms" id="cu-pin-indisp" style="color:#A32D2D;font-weight:700">O PIN de ${_vtEsc(String(u.nome||'').split(' ')[0])} está cadastrado no servidor, mas ainda não chegou a este dispositivo e o servidor não respondeu agora. Tente de novo em instantes — a ação não é feita sem a senha.</div>
-            <button class="bcx" id="cu-voltar" style="width:100%;margin-top:8px">← Voltar</button>`;
+            <button class="b2t pin-cancelar" id="cu-voltar">Cancelar</button>`;
           document.getElementById('cu-voltar').onclick=()=>mostrarLista(false);
         });
         return;
@@ -6076,17 +6322,13 @@ function _usrDefinirPin(u, onFim, onOk){
     const sub = etapa===1
       ? 'Entregue o dispositivo para <strong>'+_vtEsc(u.nome||'')+'</strong> digitar um PIN de '+N+' dígitos'
       : 'Repita o PIN para confirmar';
-    mc.innerHTML=`<div class="mt">🔑 ${titulo}</div>
+    mc.innerHTML=`<div class="mt">${titulo}</div>
       <div class="ms">${sub}</div>
       <div style="background:#f5f4f0;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:#555">${_vtEsc(u.nome||'')}${u.cargo?' · '+_vtEsc(u.cargo):''}</div>
       ${_gsPinDots(N)}
       <div id="pin-err" style="min-height:16px;text-align:center;font-size:11px;color:#A32D2D;margin-bottom:4px">${err||''}</div>
-      <div class="pin-keypad">
-        ${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="pin-key" onclick="pinKey('${n}')">${n}</button>`).join('')}
-        <button class="pin-key" onclick="pinKey('0')">0</button>
-        <button class="pin-key del" onclick="pinDel()">⌫</button>
-      </div>
-      <button class="bcx" id="upin-back" style="width:100%;margin-top:8px">← Voltar</button>`;
+      ${_gsPinTecladoHTML(false)}
+      <button class="b2t pin-cancelar" id="upin-back">Cancelar</button>`;
     document.getElementById('ov').classList.add('on');
     const b=document.getElementById('upin-back');
     if(b) b.onclick=function(){ if(typeof onFim==='function') onFim(); };
@@ -6129,51 +6371,58 @@ function showModalUsuarios(){
   // v1.9.4.15: item da lista extraído para UM lugar. Havia duas cópias
   // divergentes (renderLista e _filtrarUsr) e uma terceira nasceria aqui —
   // duplicar markup de PIN foi exatamente a origem do bug da v1.9.4.13.
+  // v2.5.1.1 (H): pessoa = círculo com as iniciais, nome, função real ("Gestor", "DEV", "Manobrista") e turno;
+  // "sem PIN" pequeno. Tocar na pessoa abre o cadastro — os botões 🔑 (PIN), 📋 (histórico de ações) e ✏️ (editar)
+  // passaram para DENTRO do cadastro (nenhuma função se perde).
   function itemUsrHTML(u){
     const semPin=!_usrTemPin(u);
-    const pinBadge=semPin
-      ?'<span style="font-size:10px;color:#854F0B;background:#FFF3E0;border:1px solid #E8C48A;border-radius:4px;padding:1px 5px;margin-left:5px">sem PIN</span>'
-      :'<span style="font-size:10px;color:#0F6E56;margin-left:5px" title="PIN cadastrado">🔑</span>';
-    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid #eee;border-radius:7px;margin-bottom:5px">
-        <div style="flex:1;min-width:0">
-          <div style="font-size:13px;font-weight:700;color:${u.ativo===false?'#aaa':'#111'}">${_vtEsc(u.nome||'')}${pinBadge}${u.ativo===false?'<span class="usr-inativo" style="font-size:10px;color:#777;background:#eee;border-radius:4px;padding:1px 5px;margin-left:5px">inativo</span>':''}</div>
-          <div style="font-size:11px;color:#888">${_vtEsc(u.cargo||'')} · ${u.horaInicio||'—'}–${u.horaFim||'—'}</div>
-        </div>
-        <div style="display:flex;gap:4px;flex-shrink:0">
-          <button onclick="window._pinUsr('${u.id}')" style="background:none;border:1px solid ${semPin?'#E8C48A':'#ddd'};border-radius:5px;padding:3px 8px;font-size:11px;color:#555;cursor:pointer;font-family:inherit" title="${semPin?'Cadastrar PIN':'Redefinir PIN'}">🔑</button>
-          <button onclick="showHistoricoUsuario('${u.id}')" style="background:none;border:1px solid #ddd;border-radius:5px;padding:3px 8px;font-size:11px;color:#555;cursor:pointer;font-family:inherit" title="Ver histórico de ações">📋</button>
-          <button onclick="window._editUsr('${u.id}')" style="background:none;border:1px solid #ddd;border-radius:5px;padding:3px 8px;font-size:11px;color:#555;cursor:pointer;font-family:inherit">✏️</button>
-        </div>
-      </div>`;
+    // iniciais: nome e sobrenome → 1ª letra de cada ("Ana Souza" → AS); um nome só → as 2 primeiras ("Doug" → DO)
+    const _pn=String(u.nome||'?').trim().split(/\s+/).filter(Boolean);
+    const ini=(_pn.length>1?(_pn[0].charAt(0)+_pn[_pn.length-1].charAt(0)):String(_pn[0]||'?').slice(0,2)).toUpperCase() || '?';
+    const funcao=gsUsrFuncaoTexto(u);
+    const cargo=String(u.cargo||'').trim();
+    const turno=(u.horaInicio&&u.horaFim&&!(u.horaInicio==='00:00'&&u.horaFim==='23:59'))?(u.horaInicio+'–'+u.horaFim):'';
+    const sub=gsJunta(funcao, (cargo&&cargo.toLowerCase()!==funcao.toLowerCase())?cargo.charAt(0).toLowerCase()+cargo.slice(1):'', turno);
+    return '<button type="button" class="usr-pessoa'+(u.ativo===false?' inativo':'')+'" id="usr-p-'+_vtEsc(u.id)+'" onclick="window._editUsr(\''+_vtEsc(u.id)+'\')">'+
+      '<span class="usr-ini">'+_vtEsc(ini)+'</span>'+
+      '<span class="usr-txt"><span class="usr-l1">'+_vtEsc(u.nome||'')+(semPin?'<span class="usr-sempin">sem PIN</span>':'')+
+        (u.ativo===false?'<span class="usr-inativo">inativo</span>':'')+'</span>'+
+      '<span class="usr-l2">'+_vtEsc(sub)+'</span></span>'+gi('chevron-right','usr-chev')+'</button>';
+  }
+  function listaHTMLde(lista){
+    const ativos=lista.filter(function(u){ return u.ativo!==false; }), inativos=lista.filter(function(u){ return u.ativo===false; });
+    return (ativos.length?ativos.map(itemUsrHTML).join(''):'<span style="font-size:12px;color:#bbb;font-style:italic">Nenhum usuário ativo</span>')+
+      (inativos.length?'<details class="usr-inativos" id="usr-inativos"><summary>Inativos ('+inativos.length+')</summary>'+inativos.map(itemUsrHTML).join('')+'</details>':'');
   }
   function renderLista(){
     const lista=gsUsrOrdenados(USUARIOS);   // v2.3.0.0: ativos primeiro, inativos abaixo
     const listaHTML=lista.length===0
       ?'<span style="font-size:12px;color:#bbb;font-style:italic">Nenhum usuário cadastrado</span>'
-      :lista.map(itemUsrHTML).join('');
+      :listaHTMLde(lista);
     // Indicador para o gestor completar o cadastro
     const faltam=_usrSemPinCount();
     const avisoPin=faltam>0
-      ?`<div style="background:#FFF3E0;border:1px solid #E8C48A;border-radius:7px;padding:7px 10px;font-size:11px;color:#854F0B;margin-bottom:8px">🔑 <strong>${faltam}</strong> ${faltam===1?'funcionário ainda não tem':'funcionários ainda não têm'} PIN — ${faltam===1?'ele confirma':'eles confirmam'} as ações só com "Confirmar" até cadastrar.</div>`
-      :(lista.length?'<div style="background:#EAF7F1;border:1px solid #A8D5C2;border-radius:7px;padding:7px 10px;font-size:11px;color:#0F6E56;margin-bottom:8px">✅ Todos os funcionários têm PIN.</div>':'');
+      ?'<div class="usr-aviso-pin" id="usr-aviso-pin">'+gi('key','gi-l')+'<strong>'+faltam+'</strong>&nbsp;sem PIN confirmam só com "Confirmar"</div>'
+      :(lista.length?'<div class="usr-aviso-pin ok">'+gi('circle-check','gi-l')+'Todos os funcionários têm PIN.</div>':'');
     const mc=document.getElementById('mc');
     mc.innerHTML=`<div class="mt">👥 Usuários</div>
       ${avisoPin}
       <div style="margin-bottom:8px">
-        <input class="fi" id="busca-usr" placeholder="Buscar usuário..." oninput="window._filtrarUsr(this.value)" style="margin-bottom:6px">
-        <div id="lista-usr" style="max-height:230px;overflow-y:auto">${listaHTML}</div>
+        <input class="fi" id="busca-usr" placeholder="Buscar usuário" oninput="window._filtrarUsr(this.value)" style="margin-bottom:6px">
+        <div id="lista-usr" class="usr-lista">${listaHTML}</div>
       </div>
       <button class="bsv" onclick="window._novoUsr()" style="width:100%;margin-bottom:8px">+ Novo usuário</button>
       <button class="bcx" onclick="closeOv()" style="width:100%">Fechar</button>`;
     document.getElementById('ov').classList.add('on');
     window._novoUsr=()=>mostrarForm(null);
     window._editUsr=(uid)=>{ const u=USUARIOS.find(x=>x.id===uid); if(u) mostrarForm(u); };
-    window._pinUsr=(uid)=>{ const u=USUARIOS.find(x=>x.id===uid); if(u) _usrDefinirPin(u, renderLista); };
+    window._pinUsr=(uid)=>{ const u=USUARIOS.find(x=>x.id===uid); if(u) _usrDefinirPin(u, function(){ mostrarForm(USUARIOS.find(x=>x.id===uid)||u); }); };
     window._filtrarUsr=(q)=>{
       const ql=String(q||'').toLowerCase();
       const f=gsUsrOrdenados(USUARIOS.filter(u=>(u.nome||'').toLowerCase().includes(ql)||(u.cargo||'').toLowerCase().includes(ql)));
       const el=document.getElementById('lista-usr'); if(!el) return;
-      el.innerHTML=f.length===0?'<span style="font-size:12px;color:#bbb">Sem resultado</span>':f.map(itemUsrHTML).join('');
+      el.innerHTML=f.length===0?'<span style="font-size:12px;color:#bbb">Sem resultado</span>':listaHTMLde(f);
+      const det=document.getElementById('usr-inativos'); if(det && ql) det.open=true;
     };
   }
   function mostrarForm(u){
@@ -6187,7 +6436,13 @@ function showModalUsuarios(){
     const esc=(u&&u.escala)||'padrao';
     const diaAB=(u&&u.diaAB)||'A';
     const turno12=(u&&u.turno12)||'dia';
-    mc.innerHTML=`<div class="mt">${isNovo?'+ Novo usuário':'✏️ Editar usuário'}</div>
+    // v2.5.1.1 (H): o 🔑 e o 📋 que ficavam na linha da lista moram aqui agora
+    const _semPinF=!isNovo && !_usrTemPin(u);
+    const acoesUsr=isNovo?'':('<div class="usr-form-acoes">'+
+      '<button type="button" class="b2c '+(_semPinF?'amar':'cinza')+'" id="uf-pin" onclick="window._pinUsr(\''+u.id+'\')">'+gi('key')+(_semPinF?'Cadastrar PIN':'Redefinir PIN')+'</button>'+
+      '<button type="button" class="b2c cinza" id="uf-hist" onclick="showHistoricoUsuario(\''+u.id+'\')">'+gi('clipboard-list')+'Histórico de ações</button></div>');
+    mc.innerHTML=`<div class="mt">${isNovo?'Novo usuário':_vtEsc(u.nome||'Editar usuário')}</div>
+      ${acoesUsr}
       ${_gsPermFormTopo(u)}
       <label class="fl">Nome completo <span class="req">*</span></label>
       <input class="fi" id="uf-nome" value="${u?_vtEsc(u.nome):''}" placeholder="Nome completo">
@@ -6990,7 +7245,7 @@ function renderPainelDia(){
             :[...membros.map(u=>`<div style="font-size:12px;font-weight:700">${_vtEsc(u.nome)} <span style="font-weight:400;color:#888">${_vtEsc(u.cargo||'')}</span></div>`),
               ...manual.map(e=>`<div style="font-size:12px;font-weight:700">${_vtEsc(e.nome)}</div>`)].join('');
           // Parte 5 v1.9.4.7: clicar nos nomes abre o mesmo modal de Editar plantão
-          return '<div style="font-size:10px;font-weight:600;color:#7B8794;margin-bottom:4px">👥 Plantão'+lbl+'</div>'+
+          return '<div class="gs-ic-auto" style="font-size:10px;font-weight:600;color:#7B8794;margin-bottom:4px">👥 Plantão'+lbl+'</div>'+
             '<div onclick="showEditarPlantao()" style="cursor:pointer" title="Editar plantão">'+lista+'</div>'+
             '<button onclick="showEditarPlantao()" style="margin-top:6px;font-size:10px;font-weight:700;color:#185FA5;background:#fff;border:1px solid #185FA5;border-radius:6px;padding:3px 8px;cursor:pointer;font-family:inherit">✏️ Editar plantão</button>';
         })()}
@@ -7002,7 +7257,7 @@ function renderPainelDia(){
            onclick="_gdForcarPeloRodape()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();_gdForcarPeloRodape();}"
            title="Tocar para enviar o backup para a nuvem agora"
            style="flex:1;min-width:100px;text-align:right;cursor:pointer;user-select:none;-webkit-tap-highlight-color:rgba(24,95,165,.15);border-radius:8px;padding:6px 8px;margin:-4px -4px -4px 0">
-        <div style="font-size:10px;font-weight:600;color:#7B8794;margin-bottom:4px">☁️ Backup</div>
+        <div class="gs-ic-auto" style="font-size:10px;font-weight:600;color:#7B8794;margin-bottom:4px">☁️ Backup</div>
         <div style="font-size:11px;color:${lastBkp?'#0F6E56':'#A32D2D'};font-weight:700">${lastBkp?_quandoLocal(lastBkp):'Sem backup'}</div>
         ${_gdRodapeHTML()}
         ${_gsSrvRodapeHTML()}
@@ -7781,41 +8036,71 @@ function _gsPinTeclado(onOk, msgErro, n){
   return { zerar:zerar, erro:erro };
 }
 
+// v2.5.1.1 (I): quem entrou fica guardado enquanto a Gestão está aberta ("Entrou como Doug · DEV"; "Meu PIN")
+let _gsGestaoQuem = null;
 function showGestaoMenu(){
   _gsPinGarantido();     // repara chave ausente/corrompida (fail-safe, não apaga nada)
-  showEntrarPIN(()=>_mostrarMenuGestao());
+  showEntrarPIN(function(quem){ _gsGestaoQuem = quem || null; _mostrarMenuGestao(); });
+}
+function _gsGestaoQuemTexto(){
+  const q = _gsGestaoQuem; if(!q) return '';
+  if(q.via === 'emergencia') return 'Entrou com a senha de emergência';
+  if(q.via === 'pin_empresa' || !q.id) return 'Entrou com o PIN da gestão';
+  const u = (USUARIOS || []).find(function(x){ return x && String(x.id) === String(q.id); });
+  return 'Entrou como <strong>' + _vtEsc(q.nome || '') + '</strong>' + (u ? ' · ' + _vtEsc(gsUsrFuncaoTexto(u)) : '');
+}
+// v2.5.1.1 (I): "Meu PIN" — cada gestor tem o seu. Quem entrou com o próprio PIN troca o PIN DELE; quem entrou
+// com o PIN da empresa (ou sem servidor) troca o PIN da empresa, como fazia "Alterar PIN do gestor".
+// O PIN da empresa continua alcançável de dentro do "Meu PIN" (nenhuma função se perde).
+function showMeuPin(){
+  const q = _gsGestaoQuem;
+  const u = q && q.id ? (USUARIOS || []).find(function(x){ return x && String(x.id) === String(q.id); }) : null;
+  if(!u){ alterarPIN(); return; }
+  _usrDefinirPin(u, function(){ _gestaoVoltarMenu(); });
+  try{
+    const mc = document.getElementById('mc');
+    if(mc && !mc.querySelector('#meu-pin-empresa')){
+      const b = document.createElement('button'); b.type = 'button'; b.id = 'meu-pin-empresa'; b.className = 'b2t';
+      b.textContent = 'Alterar o PIN da empresa'; b.onclick = function(){ _gestaoAtual && (_gestaoAtual.tit0 = null); alterarPIN(); };
+      mc.appendChild(b);
+    }
+  }catch(e){}
 }
 
 function _mostrarMenuGestao(){
   if(typeof _gestaoEsconderBack==='function') _gestaoEsconderBack();
   if(typeof _gestaoVoltarSoltoTirar==='function') _gestaoVoltarSoltoTirar();   // v2.5.0.2
+  _gestaoAtual = null;
   const mc=document.getElementById('mc');
-  mc.innerHTML=`<div class="mt" id="gestao-menu-raiz">⚙ Gestão</div>
-    <div class="gestao-menu-sep">Cadastros</div>
-    <div class="gestao-menu-item" onclick="_gestaoAbrir('showModalUsuarios')">👥 <span>Cadastro de usuários</span></div>
-    <div class="gestao-menu-item" onclick="_gestaoAbrir('showModalTurnos')">🕒 <span>Cadastro de turnos</span></div>
-    <div class="gestao-menu-sep">Relatórios e análises</div>
-    <div class="gestao-menu-item" onclick="_gestaoAbrir('showRelatorios')">📊 <span>Relatórios</span></div>
-    <div class="gestao-menu-item" onclick="_gestaoAbrir('showGestaoVistorias')">📋 <span>Vistorias</span></div>
-    <div class="gestao-menu-item" id="gestao-hrel-agora" onclick="gerarRelatorioHospedadosAgora()">🏨 <span>Relatório de hospedados agora</span></div>
-    <div class="gestao-menu-sep">Configurações</div>
-    <div class="gestao-menu-item" onclick="_gestaoAbrir('showConfiguracoesSistema')">⚙ <span>Configurações do sistema</span></div>
-    <div class="gestao-menu-item" onclick="_gestaoAbrir('showConexoes')">🔗 <span>Backup e conexões</span></div>
-    <div class="gestao-menu-item" onclick="_gestaoAbrir('showServidor')">🛰 <span>Servidor</span></div>
-    <div class="gestao-menu-item" onclick="_gestaoAbrir('alterarPIN')">🔑 <span>Alterar PIN do gestor</span></div>
-    <div class="gestao-menu-item" onclick="_gestaoAbrir('showExibicao')">🔤 <span>Tamanho de fonte</span></div>
-    <div class="gestao-menu-sep">Diagnóstico</div>
-    <div class="gestao-menu-item" onclick="_gestaoAbrir('showLogSistema')" style="color:#555">📋 <span>Log do sistema</span></div>
-    <div class="gestao-menu-item" onclick="_gestaoAbrir('showAuditoria')" style="color:#555">🛡 <span>Trilha de auditoria</span></div>
-    <div class="gestao-menu-item" id="gestao-sobre" onclick="_gestaoAbrir('showSobre')" style="color:#555">ℹ️ <span>Sobre</span></div>
-    <div class="gestao-menu-sep">Zona de risco</div>
-    ${gsSrvAtivo() ? '<div class="gestao-menu-item" id="gestao-limpar-bloqueado" aria-disabled="true" style="color:#aaa;border-color:#eee;background:#f4f4f4;cursor:not-allowed">🗑 <span>Limpar / Restaurar mapa <small style="display:block;font-size:10px;color:#999">' + GS_SRV_BLOQ_MSG + '</small></span></div>' : '<div class="gestao-menu-item" onclick="_gestaoAbrir(\'confirmReset\')" style="color:#A32D2D;border-color:#FCEBEB">🗑 <span>Limpar / Restaurar mapa</span></div>'}
-    <button class="bcx" onclick="closeOv()" style="width:100%;margin-top:8px">Fechar</button>`;
+  // v2.5.1.1 (I): GRADE DE 3 COLUNAS, mesmos grupos, cabe numa tela sem rolar no celular. "Cor do tema" segue em
+  // Sistema, como antes (não mexida). A Zona de risco é o Check-out total (letra L) e o Restaurar mapa (quando há).
+  const it = function(fn, ic, txt, extra){ return '<button type="button" class="gestao-menu-item gm-it" onclick="' + fn + '"' + (extra || '') + '>' + gi(ic) + '<span>' + txt + '</span></button>'; };
+  const ab = function(nome){ return "_gestaoAbrir('" + nome + "')"; };
+  const restaurar = (function(){ try{ return !!localStorage.getItem(BACKUP_KEY_TUDO); }catch(e){ return false; } })();
+  const quem = _gsGestaoQuemTexto();
+  mc.innerHTML = gsJanelaCab('Gestão', '', { titId:'gestao-menu-raiz' }) +
+    (quem ? '<div class="gm-quem" id="gestao-quem">' + quem + '</div>' : '') +
+    '<div class="gm-grupo">Cadastros</div><div class="gm-grade">' +
+      it(ab('showModalUsuarios'), 'users', 'Usuários') + it(ab('showModalTurnos'), 'clock', 'Turnos') + '</div>' +
+    '<div class="gm-grupo">Relatórios</div><div class="gm-grade">' +
+      it(ab('showRelatorios'), 'chart-bar', 'Relatórios') + it(ab('showGestaoVistorias'), 'clipboard-list', 'Vistorias') +
+      it('gerarRelatorioHospedadosAgora()', 'building', 'Hospedados agora', ' id="gestao-hrel-agora"') + '</div>' +
+    '<div class="gm-grupo">Configurações</div><div class="gm-grade">' +
+      it(ab('showConfiguracoesSistema'), 'settings', 'Sistema') + it(ab('showConexoes'), 'link', 'Backup e conexões') +
+      it(ab('showServidor'), 'server', 'Servidor') + it(ab('showMeuPin'), 'key', 'Meu PIN', ' id="gestao-meu-pin"') +
+      it(ab('showExibicao'), 'text-size', 'Tamanho da fonte') + '</div>' +
+    '<div class="gm-grupo">Diagnóstico</div><div class="gm-grade">' +
+      it(ab('showLogSistema'), 'file-text', 'Log do sistema') + it(ab('showAuditoria'), 'shield', 'Trilha de auditoria') +
+      it(ab('showSobre'), 'info-circle', 'Sobre', ' id="gestao-sobre"') + '</div>' +
+    '<div class="gm-grupo">Zona de risco</div><div class="gm-grade">' +
+      it(ab('showCheckoutTotal'), 'door-exit', 'Check-out total', ' id="gestao-checkout-total" style="color:#A32D2D"') +
+      (restaurar ? it(gsSrvAtivo() ? "gsSrvBloqueia('Restaurar mapa')" : "_gestaoAbrir('confirmRestore')", 'refresh', 'Restaurar mapa', ' id="gestao-restaurar"' + (gsSrvAtivo() ? ' aria-disabled="true"' : '')) : '') +
+    '</div>';
   document.getElementById('ov').classList.add('on');
 }
 
 // v2.5.1.0 (B): Gestão → Sobre — versão, build, APK, empresa, dispositivo e o crédito (que saiu do cabeçalho)
-function _gestaoVoltarMenu(){ if(typeof _mostrarMenuGestao==='function') _mostrarMenuGestao(); }
+function _gestaoVoltarMenu(){ _gestaoPararVoltar(); if(typeof _mostrarMenuGestao==='function') _mostrarMenuGestao(); }
 function showSobre(){
   const linhas = [
     ['Versão', GS_VERSION],
@@ -7874,16 +8159,11 @@ function showEntrarPIN(callback){
   if(gsPermAtivas()) return _gsEntrarGestao(callback);   // v2.5.0.0: o PIN de quem tem a área Gestão
   const mc=document.getElementById('mc');
   function render(){
-    mc.innerHTML=`<div class="mt">🔑 PIN de Gestão</div>
+    mc.innerHTML=`<div class="mt">PIN de Gestão</div>
       <div class="ms">Digite o PIN de 4 dígitos</div>
       <div class="pin-display">${[0,1,2,3].map(i=>`<div class="pin-dot" id="pd-${i}"></div>`).join('')}</div>
       <div id="pin-err" style="min-height:16px;text-align:center;font-size:11px;color:#A32D2D;margin-bottom:4px"></div>
-      <div class="pin-keypad">
-        ${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="pin-key" onclick="pinKey('${n}')">${n}</button>`).join('')}
-        <button class="pin-key" onclick="closeOv()" style="font-size:11px;color:#888">✕</button>
-        <button class="pin-key" onclick="pinKey('0')">0</button>
-        <button class="pin-key del" onclick="pinDel()">⌫</button>
-      </div>${_gsSenhaEmergenciaHTML()}`;
+      ${_gsPinTecladoHTML(true)}${_gsSenhaEmergenciaHTML()}`;
     document.getElementById('ov').classList.add('on');
   }
   render();
@@ -7903,16 +8183,11 @@ function alterarPIN(){
   const subs=['','Confirme o PIN atual','Digite o novo PIN (4 dígitos)','Repita o novo PIN'];
   const mc=document.getElementById('mc');
   function renderStep(err){
-    mc.innerHTML=`<div class="mt">🔑 ${titulos[step]}</div>
+    mc.innerHTML=`<div class="mt">${titulos[step]}</div>
       <div class="ms">${subs[step]}</div>
       <div class="pin-display">${[0,1,2,3].map(i=>`<div class="pin-dot" id="pd-${i}"></div>`).join('')}</div>
       <div id="pin-err" style="min-height:16px;text-align:center;font-size:11px;color:#A32D2D;margin-bottom:4px">${err||''}</div>
-      <div class="pin-keypad">
-        ${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="pin-key" onclick="pinKey('${n}')">${n}</button>`).join('')}
-        <button class="pin-key" onclick="closeOv()" style="font-size:11px;color:#888">✕</button>
-        <button class="pin-key" onclick="pinKey('0')">0</button>
-        <button class="pin-key del" onclick="pinDel()">⌫</button>
-      </div>${step===1?_gsSenhaEmergenciaHTML():''}`;
+      ${_gsPinTecladoHTML(true)}${step===1?_gsSenhaEmergenciaHTML():''}`;
     document.getElementById('ov').classList.add('on');
     // v2.3.0.0: no passo 1, a senha de emergência (link) resolve "esqueci o PIN"
     if(step===1) _gsSenhaEmergenciaLigar(function(){ step=2; renderStep(); });
@@ -8822,7 +9097,7 @@ function verVistoria(id){
     ...(v.placa?[['Placa',v.placa]]:[]),
     ...(v.hospede?[['Hóspede',v.hospede]]:[]),
     ['Avarias',nd>0?`<span style="color:#A32D2D">${nd} marcada${nd>1?'s':''}</span>`:'<span style="color:#0F6E56">Nenhuma</span>'],
-    ['Criada em',fmtTs(v.ts_criada)],['Criada por',v.usuario_criou||'—'],
+    ['Criada em',fmtTs(v.ts_criada)],['Criada por',gsJunta(v.usuario_criou)||'—'],
     ['Assinatura',assinada?`<span style="color:#0F6E56">✅ Assinada em ${fmtTs(v.ts_assinada)}</span>`:'<span style="color:#8B6200">⏳ Pendente</span>'],
     ...(v.usuario_assinou?[['Assinou',v.usuario_assinou]]:[]),
   ];
@@ -11353,7 +11628,7 @@ function abrirDetalhesAguardando(gs){
     ['Placa',h.plate||'—'],
     ['Hóspede',h.guest||'—'],
     ['Data de check-out',_fmtDataExibicao(h.saida_prevista)],   // v1.9.4.14: DD/MM/AAAA (era ISO cru)
-    ['Operador check-in',h.usuario_checkin||'—'],
+    ['Operador check-in',gsJunta(h.usuario_checkin)||'—'],
     ['Entrada',tsFmt],
     ['Status','⏳ Aguardando vaga'],
     ['Vistoria',numVist]
@@ -19328,7 +19603,7 @@ function showRecargaDetalhe(vagaId){
       <div>Termino previsto: <strong>${fmtDt(r.fim_ts)}</strong></div>
       ${st==='carregando'?'<div>Restam: <strong>'+_fmtDurRecarga(rem)+'</strong></div>':''}
       <div>Valor estimado: <strong>R$ ${valor.toFixed(2).replace('.',',')}</strong> (${horas.toFixed(1)}h)</div>
-      ${r.usuario?'<div style="color:#888;font-size:10px">'+r.usuario+'</div>':''}
+      ${gsJunta(r.usuario)?'<div style="color:#888;font-size:10px">'+_vtEsc(gsJunta(r.usuario))+'</div>':''}
     </div>
     <div class="ag">
       ${st==='carregando'?'<button class="bsv" id="rc-finalizar" style="background:#27AE60">✓ Finalizar agora</button>':''}
@@ -19918,73 +20193,54 @@ function renderTelaRecarga(){
 
   // Cards de ponto: para cada PONTO_RECARGA, descobrir a vaga ativa (se houver) ou
   // mostrar livre listando todas as vagas do ponto ("8C / 9C", "1D")
+  // v2.5.1.1 (J): card por ponto — linha discreta "Ponto 1 · vaga 8C (compartilhado 8C/9C)" com o selo de status;
+  // o MESMO ícone do mapa em tamanho de ícone (bateria animada / raio amarelo); em destaque "Apto · carro";
+  // carregando: barra de progresso (início · restante · término) e Detalhes · Prolongar · Encerrar lado a lado;
+  // livre: o raio (toque inicia) e o botão verde "Iniciar recarga" — sem o "Toque o raio … no mapa".
+  const _cardsComRecarga = {};
   function _renderPontoCard(ponto, idxPonto){
     const vagaAtiva = ponto.vagas.find(function(v){ return RECARGAS[v] && RECARGAS[v].ativo; });
-    const rotuloPonto = 'Ponto '+(idxPonto+1)+' · '+(ponto.compartilhado?'compartilhado '+ponto.vagas.join('/'):'individual');
+    const tipoPonto = ponto.compartilhado ? 'compartilhado ' + ponto.vagas.join('/') : 'individual';
     if(vagaAtiva){
+      _cardsComRecarga[vagaAtiva] = true;
       const r=RECARGAS[vagaAtiva];
       const stV=getRecargaState(vagaAtiva);
-      const rem=Math.max(0,Math.ceil((r.fim_ts-agora)/60000));
-      const carro = (S[vagaAtiva] && S[vagaAtiva].apt ? 'Apt '+S[vagaAtiva].apt : 'Apt '+r.apt) +
-                    ((S[vagaAtiva]&&(S[vagaAtiva].model||S[vagaAtiva].color)) ? ' · '+(S[vagaAtiva].model||'')+(S[vagaAtiva].color?' '+S[vagaAtiva].color:'') : '');
-      // v1.9.4.3.3: distingue Ativo vs Concluído (horario-bateu)
       const concluido = (stV === 'horario-bateu' || stV === 'confirmada');
-      const bateriaCls = concluido ? 'cheia' : 'carregando';
-      const statusCls  = concluido ? 'concluido' : 'ativo';
-      const statusTxt  = concluido ? '✓ Concluído' : '⚡ Ativo';
-      const cardCls    = concluido ? 'rcp-card concluido' : 'rcp-card ativo';
-      const linhaDest  = concluido
-        ? '<div class="rcp-info-row destaque"><span>Concluído</span><strong class="restante">'+_fmtDHRc(r.fim_ts)+'</strong></div>'
-        : '<div class="rcp-info-row destaque"><span>Restante</span><strong class="restante">'+_fmtDurRecarga(rem)+'</strong></div>';
-      // v1.9.6.1: "Prolongar" ao lado do botão principal, nos DOIS estados. É ao
-      // CONCLUIR que se decide continuar (o hóspede pede mais tempo), e o manobrista
-      // não deveria precisar encerrar e reabrir para isso.
-      const btnProlongar = '<button class="rcp-btn ver" id="rcp-prolongar-'+vagaAtiva+'" onclick="showProlongarRecarga(\''+vagaAtiva+'\')">⏱ Prolongar</button>';
-      const botaoCard = (concluido
-        ? '<button class="rcp-btn encerrar" onclick="showRecargaFinalizar(\''+vagaAtiva+'\')">✓ Encerrar e liberar</button>'
-        : '<button class="rcp-btn ver" onclick="showRecargaDetalhe(\''+vagaAtiva+'\')">Ver detalhes</button>') + btnProlongar;
-      const checkSuffix = concluido ? '<div class="rcp-bateria-big-check">✓</div>' : '';
+      const sv = S[vagaAtiva] || {};
+      const carro = gsTituloCarro(sv.apt || r.apt, sv.model, sv.color);
+      const dur = Math.max(1, Math.round((r.fim_ts - r.inicio_ts) / 60000));
+      const feito = Math.max(0, Math.min(dur, Math.round((agora - r.inicio_ts) / 60000)));
+      const pct = concluido ? 100 : Math.max(0, Math.min(100, (feito / dur) * 100));
+      const rem = Math.max(0, Math.ceil((r.fim_ts - agora) / 60000));
+      const [dIni, dFim] = gsRcPeriodo(r.inicio_ts, r.fim_ts);
+      const meio = concluido ? 'Concluído' : (_fmtDurRecarga(rem) + ' restantes');
       return ''+
-        // v1.9.6.2: id no card ativo — é o alvo do destaque quando o operador chega
-        // aqui tocando na notificação de recarga concluída.
-        '<div class="'+cardCls+'" id="rcp-card-'+_vtEsc(vagaAtiva)+'">' +
-          '<div class="rcp-card-hdr">' +
-            '<div>' +
-              '<div class="rcp-label">'+_vtEsc(rotuloPonto)+'</div>' +
-              '<div class="rcp-vagas">'+vagaAtiva+'</div>' +
-            '</div>' +
-            '<span class="rcp-status '+statusCls+'">'+statusTxt+'</span>' +
+        '<div class="rcp-card rc2 '+(concluido?'concluido':'ativo')+'" id="rcp-card-'+_vtEsc(vagaAtiva)+'">' +
+          '<div class="rc2-top"><span class="rc2-ponto">Ponto '+(idxPonto+1)+' · vaga '+_vtEsc(vagaAtiva)+' <span class="rc2-tipo">('+_vtEsc(tipoPonto)+')</span></span>' +
+            '<span class="rcp-status '+(concluido?'concluido':'ativo')+'">'+(concluido?'Concluído':'Carregando')+'</span></div>' +
+          '<div class="rc2-mid">' + (concluido
+              ? '<span class="vaga-bateria cheia rc2-ic"><span class="vaga-bateria-nivel"></span><span class="vaga-bateria-check">✓</span></span>'
+              : '<span class="vaga-bateria carregando rc2-ic"><span class="vaga-bateria-nivel"></span></span>') +
+            '<div class="rc2-carro">'+_vtEsc(carro)+(r._semgs?'<span class="rc2-semgs" title="Recarga sem hospedagem identificada">sem GS</span>':'')+'</div></div>' +
+          '<div class="rc2-barra"><div class="rc2-barra-n" style="width:'+pct.toFixed(1)+'%"></div></div>' +
+          '<div class="rc2-tempos"><span>'+_vtEsc(dIni)+'</span><strong>'+_vtEsc(meio)+'</strong><span>'+_vtEsc(dFim)+'</span></div>' +
+          '<div class="rc2-bts">' +
+            '<button class="rcp-btn ver" onclick="showRecargaDetalhe(\''+vagaAtiva+'\')">Detalhes</button>' +
+            '<button class="rcp-btn ver" id="rcp-prolongar-'+vagaAtiva+'" onclick="showProlongarRecarga(\''+vagaAtiva+'\')">'+gi('clock-plus','gi-l')+'Prolongar</button>' +
+            '<button class="rcp-btn sair'+(concluido?' forte':'')+'" id="rcp-encerrar-'+vagaAtiva+'" onclick="showRecargaFinalizar(\''+vagaAtiva+'\')">Encerrar</button>' +
           '</div>' +
-          '<div class="rcp-bateria-big '+bateriaCls+'"><div class="rcp-bateria-big-nivel"></div>'+checkSuffix+'</div>' +
-          '<div class="rcp-info">' +
-            '<div class="rcp-info-row"><span>Carro</span><strong>'+_vtEsc(carro)+'</strong></div>' +
-            '<div class="rcp-info-row"><span>Início</span><strong>'+_fmtDHRc(r.inicio_ts)+'</strong></div>' +
-            '<div class="rcp-info-row"><span>Término previsto</span><strong>'+_fmtDHRc(r.fim_ts)+'</strong></div>' +
-            linhaDest +
-          '</div>' +
-          botaoCard +
         '</div>';
     }
-    // Ponto LIVRE — mostra "8C / 9C" ou "1D" e raio amarelo
-    const rotuloVagas = ponto.vagas.join(' / ');
-    const dicaToque = ponto.compartilhado
-      ? 'Toque o raio em qualquer vaga do ponto, no mapa, para iniciar.'
-      : 'Toque o raio na vaga '+ponto.vagas[0]+', no mapa, para iniciar.';
+    // Ponto LIVRE — o raio amarelo do mapa (toque inicia) e o botão verde
+    const vagasTxt = ponto.compartilhado ? 'vagas ' + ponto.vagas.join('/') : 'vaga ' + ponto.vagas[0];
     return ''+
-      '<div class="rcp-card">' +
-        '<div class="rcp-card-hdr">' +
-          '<div>' +
-            '<div class="rcp-label">'+_vtEsc(rotuloPonto)+'</div>' +
-            '<div class="rcp-vagas">'+_vtEsc(rotuloVagas)+'</div>' +
-          '</div>' +
-          '<span class="rcp-status livre">Livre</span>' +
+      '<div class="rcp-card rc2 livre" id="rcp-livre-'+_vtEsc(ponto.vagas.join('-'))+'">' +
+        '<div class="rc2-top"><span class="rc2-ponto">Ponto '+(idxPonto+1)+' · '+_vtEsc(vagasTxt)+' <span class="rc2-tipo">('+(ponto.compartilhado?'compartilhado':'individual')+')</span></span>' +
+          '<span class="rcp-status livre">Livre</span></div>' +
+        '<div class="rc2-livre">' +
+          '<span class="vaga-raio rc2-raio" role="button" tabindex="0" title="Iniciar recarga" onclick="_iniciarRecargaPonto(\''+ponto.vagas[0]+'\')"></span>' +
+          '<button class="rcp-btn iniciar rc2-iniciar" onclick="_iniciarRecargaPonto(\''+ponto.vagas[0]+'\')">'+gi('bolt','gi-l')+'Iniciar recarga</button>' +
         '</div>' +
-        '<div class="rcp-raio-big">⚡</div>' +
-        '<div class="rcp-info">' +
-          '<div class="rcp-info-row"><span>Status</span><strong>Disponível</strong></div>' +
-          '<div class="rcp-info-row" style="color:#8892A6">'+_vtEsc(dicaToque)+'</div>' +
-        '</div>' +
-        '<button class="rcp-btn iniciar" onclick="_iniciarRecargaPonto(\''+ponto.vagas[0]+'\')">⚡ Iniciar recarga</button>' +
       '</div>';
   }
 
@@ -20011,7 +20267,7 @@ function renderTelaRecarga(){
             // o vínculo está aberto em vez de descobrir no fim do mês.
             (r._semgs?'<span style="font-size:9px;background:#FFF3E0;color:#BF360C;border-radius:3px;padding:1px 4px;font-weight:700;margin-left:4px" title="Recarga sem hospedagem identificada">⚠️ sem GS</span>':'')+
             (r.hospedagem&&!r._semgs?'<span style="font-size:9px;color:#5A6478;margin-left:4px">'+_vtEsc(String(r.hospedagem))+'</span>':'')+'</div>' +
-          '<div class="rcp-ativa-det">Início '+_fmtDHRc(r.inicio_ts)+' · término previsto '+_fmtDHRc(r.fim_ts)+(r.usuario?' · '+_vtEsc(r.usuario):'')+'</div>' +
+          '<div class="rcp-ativa-det">'+_vtEsc(gsJunta('Início '+_fmtDHRc(r.inicio_ts), 'término previsto '+_fmtDHRc(r.fim_ts), r.usuario))+'</div>' +
           '<div class="rcp-progresso"><div class="rcp-progresso-barra" style="width:'+pct.toFixed(1)+'%"></div></div>' +
         '</div>' +
         '<div class="rcp-tempo">' +
@@ -20021,8 +20277,7 @@ function renderTelaRecarga(){
         '</div>' +
       '</div>';
   }
-  const ativasHtml = ativas.length===0 ? '<div style="color:#8892A6;font-size:12px;text-align:center;padding:14px;background:#fff;border-radius:10px">Nenhuma recarga ativa</div>'
-                                       : ativas.map(_renderAtiva).join('');
+  // (montada DEPOIS dos cards — ver `foraDosPontos` abaixo)
 
   // Fila
   function _renderFila(f,i){
@@ -20041,23 +20296,21 @@ function renderTelaRecarga(){
     ? '<div style="color:#8892A6;font-size:12px;text-align:center;padding:14px;background:#fff;border-radius:10px;margin-bottom:6px">Nenhum carro na fila</div>'
     : FILA_RECARGA.map(_renderFila).join('');
 
-  // Histórico recente (até 6)
+  // Histórico recente (até 6) — v2.5.1.1 (J): "Apto · carro" em destaque; embaixo as datas pela regra do mesmo dia,
+  // a duração, a vaga e o funcionário; o valor nunca quebra em duas linhas
   const hist=HISTORICO_RECARGAS.slice(-6).reverse();
   const histHtml = hist.length===0
     ? '<div style="color:#8892A6;font-size:12px;text-align:center;padding:14px;background:#fff;border-radius:10px">Sem histórico</div>'
     : hist.map(function(h){
-        const dur = h.mins || 0;
-        const dataFmt = _fmtDHRc(h.inicio_ts)+' → '+_fmtDHRc(h.fim_ts);
-        const veic = [h.model, h.color].filter(Boolean).join(' ');
-        const titulo = 'Vaga '+h.vagaId+' · Apt '+_vtEsc(h.apt||'')+(veic?' · '+_vtEsc(veic):'');
+        const [dI, dF] = gsRcPeriodo(h.inicio_ts, h.fim_ts);
         const valorTxt = (h.cortesia || h.valor === 0) ? 'Cortesia' : 'R$ '+(h.valor||0).toFixed(2).replace('.',',');
         return ''+
           '<div class="rcp-hist">' +
-            '<div>' +
-              '<div class="rcp-hist-titulo">'+titulo+'</div>' +
-              '<div class="rcp-hist-sub">'+dataFmt+' · '+_fmtDurRecarga(dur)+(h.usuario?' · '+_vtEsc(h.usuario):'')+'</div>' +
+            '<div class="rcp-hist-txt">' +
+              '<div class="rcp-hist-titulo">'+_vtEsc(gsTituloCarro(h.apt, h.model, h.color))+'</div>' +
+              '<div class="rcp-hist-sub">'+_vtEsc(gsJunta(dI + ' → ' + dF, _fmtDurRecarga(h.mins || 0), h.vagaId ? 'vaga ' + h.vagaId : '', h.usuario))+'</div>' +
             '</div>' +
-            '<div class="rcp-hist-valor">'+valorTxt+'</div>' +
+            '<div class="rcp-hist-valor">'+_vtEsc(valorTxt)+'</div>' +
           '</div>';
       }).join('');
 
@@ -20067,34 +20320,41 @@ function renderTelaRecarga(){
   const livres = Math.max(0, numPontos - carregando);
   const subHeader = numPontos+' pontos · '+carregando+' carregando · '+livres+' livre · '+filaCount+' na fila';
 
+  // v2.5.1.1 (J): os cards primeiro — eles dizem quais recargas ativas já apareceram. "Recargas ativas" (a lista) SÓ
+  // aparece para a recarga ativa que NÃO está num card de ponto: vaga que deixou de ter ponto (configuração mudou
+  // com a recarga em andamento) ou duas recargas ativas no MESMO ponto compartilhado (o card mostra uma) — casos de
+  // conserto, que não podem sumir da tela (é dinheiro sendo medido).
+  const cardsHtml = PONTOS_RECARGA.map(_renderPontoCard).join('');
+  const foraDosPontos = ativas.filter(function(e){ return !_cardsComRecarga[e[0]]; });
   rw.innerHTML = ''+
     '<div class="rcp-header">' +
-      '<div class="rcp-titulo"><span class="rcp-titulo-icon">⚡</span>Recarga veicular</div>' +
+      '<div class="rcp-titulo">'+gi('bolt')+'Recarga</div>' +
       '<div class="rcp-sub">'+_vtEsc(subHeader)+'</div>' +
     '</div>' +
-    '<div class="rcp-grid">' +
-      PONTOS_RECARGA.map(_renderPontoCard).join('') +
-    '</div>' +
+    '<div class="rcp-grid">' + cardsHtml + '</div>' +
+    (foraDosPontos.length ? '<div class="rcp-secao" id="rcp-fora-dos-pontos">' +
+      '<div class="rcp-secao-titulo"><div class="rcp-secao-text">Recargas ativas fora dos pontos <span class="rcp-badge">'+foraDosPontos.length+'</span></div></div>' +
+      foraDosPontos.map(_renderAtiva).join('') + '</div>' : '') +
     '<div class="rcp-secao">' +
       '<div class="rcp-secao-titulo">' +
-        '<div class="rcp-secao-text">⚡ Recargas ativas <span class="rcp-badge">'+ativas.length+'</span></div>' +
-      '</div>' +
-      ativasHtml +
-    '</div>' +
-    '<div class="rcp-secao">' +
-      '<div class="rcp-secao-titulo">' +
-        '<div class="rcp-secao-text">⏳ Fila de espera <span class="rcp-badge fila">'+filaCount+'</span></div>' +
+        '<div class="rcp-secao-text">Fila de espera <span class="rcp-badge fila">'+filaCount+'</span></div>' +
       '</div>' +
       (filaCount>0 ? '<div class="rcp-banner-fila"><span>💡</span><span>Quando um ponto vagar, o app avisa para designar o próximo da fila.</span></div>' : '') +
       filaHtml +
       '<button class="rcp-btn-add-fila" onclick="_abrirAddFilaModal()"><span>➕</span> Adicionar carro à fila</button>' +
     '</div>' +
     '<div class="rcp-secao">' +
-      '<div class="rcp-secao-titulo"><div class="rcp-secao-text">🕐 Histórico recente</div></div>' +
+      '<div class="rcp-secao-titulo"><div class="rcp-secao-text">Histórico recente</div></div>' +
       histHtml +
     '</div>';
 }
 
+// v2.5.1.1 (J): período da recarga — mesmo dia: "26/11 00:06" e "12:06"; dias diferentes: as duas datas completas
+// ("17/10 23:22" e "18/10 04:22"). O ano só aparece quando não é o atual.
+function gsRcPeriodo(ini, fim){
+  const a = gsDataCurta(ini), mesmoDia = ini && fim && new Date(ini).toDateString() === new Date(fim).toDateString();
+  return [a, mesmoDia ? _fmtHM(fim) : gsDataCurta(fim)];
+}
 // v1.9.4.3.2: helpers de formatação curta para o painel
 function _fmtHM(ts){ const d=new Date(ts); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
 function _fmtDM(ts){ const d=new Date(ts); return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); }
@@ -22216,7 +22476,7 @@ function gsJanelaCab(caminho, voltarJs, opts){
   const tit = partes.map(function(p, i){ return i < partes.length - 1 ? '<span class="gs-jan-cam">' + _vtEsc(p) + '</span><span class="gs-jan-sep">›</span>' : _vtEsc(p); }).join('');
   return '<div class="gs-jan-cab' + (voltarJs ? '' : ' sem-volta') + '"' + (opts.id ? ' id="' + opts.id + '"' : '') + '>' +
     (voltarJs ? '<button type="button" class="gs-jan-volta" title="Voltar" aria-label="Voltar" onclick="' + voltarJs + '">' + gi('chevron-left') + '</button>' : '') +
-    '<div class="mt gs-jan-tit">' + tit + '</div>' +
+    '<div class="mt gs-jan-tit"' + (opts.titId ? ' id="' + opts.titId + '"' : '') + '>' + tit + '</div>' +
     '<button type="button" class="gs-jan-x" title="Fechar" aria-label="Fechar" onclick="' + (opts.fecharJs || 'closeOv()') + '">' + gi('x') + '</button></div>';
 }
 
@@ -22665,10 +22925,12 @@ function _gdMesAbrev(mm, aaaa){
   const nome = GD_MESES_ABREV[i] || String(mm);
   return nome + '-' + aaaa;
 }
+const GS_CO_TOTAL_APT = '__checkout_total__';   // v2.5.1.1 (L): marcador de pasta do PDF "Check-out total"
 function _gdPastasHospedagem(apt, checkinTs){
   const base = checkinTs || Date.now();
   const iso = _localISO(new Date(base)) || _hojeLocalISO();
   const p = iso.split('-');
+  if(apt === GS_CO_TOTAL_APT) return [p[0], _gdMesAbrev(p[1], p[0]), 'Check-out total'];
   return [p[0], _gdMesAbrev(p[1], p[0]), 'Apt' + _apt2Txt(apt)];
 }
 
@@ -23100,17 +23362,41 @@ function _pdfHeader(doc, titulo, subtitulo){
 
 // v1.9.4.12: passada ÚNICA (era O(N²) e sobrepunha o texto). v1.9.4.16: filete
 // acima e "Página X de N".
+// v2.5.1.1 (M): MARCA EM TODOS OS PDFs (fechamento, hospedados agora, relatórios, recarga, check-out total) — um rodapé
+// discreto em cada página: ícone pequeno · "Gerado por GarageSpot" · data e hora · "página X de Y". Todos os PDFs
+// do app passam por aqui (é o único carimbo de rodapé).
+function _pdfFooterEm(doc, larg, alt){
+  const pageCount = doc.internal.getNumberOfPages(), quando = fmtDt(Date.now()), L = 10, R = larg - 10, yL = alt - 12, yT = alt - 7.5;
+  for(let i = 1; i <= pageCount; i++){
+    doc.setPage(i);
+    doc.setDrawColor.apply(doc, PDF_COR.linha); doc.setLineWidth(0.2); doc.line(L, yL, R, yL);
+    let x = L;
+    try{ if(GS_ICONE_APP){ doc.addImage(GS_ICONE_APP, 'PNG', x, yT - 2.9, 3.6, 3.6, 'gsicone', 'FAST'); x += 5; } }catch(e){}
+    doc.setFontSize(6.8); doc.setTextColor.apply(doc, PDF_COR.rotulo);
+    doc.setFont('helvetica','normal'); doc.text('Gerado por ', x, yT); x += doc.getTextWidth('Gerado por ');
+    doc.setFont('helvetica','bold'); doc.setTextColor.apply(doc, PDF_COR.marinho); doc.text('GarageSpot', x, yT); x += doc.getTextWidth('GarageSpot');
+    doc.setFont('helvetica','normal'); doc.setTextColor.apply(doc, PDF_COR.rotulo); doc.text(' · ' + quando, x, yT);
+    doc.text('página ' + i + ' de ' + pageCount, R, yT, { align:'right' });
+    doc.setTextColor.apply(doc, PDF_COR.texto);
+  }
+}
 function _pdfFooter(doc){
   const pageCount=doc.internal.getNumberOfPages();
   const quando=fmtDt(Date.now());
+  let ic = null;
+  try{ if(typeof GS_ICONE_APP === 'string' && GS_ICONE_APP.indexOf('data:image/png') === 0) ic = GS_ICONE_APP; }catch(e){}
   for(let i=1;i<=pageCount;i++){
     doc.setPage(i);
     doc.setDrawColor.apply(doc, PDF_COR.linha); doc.setLineWidth(0.2);
     doc.line(PDF_L,285,PDF_L+PDF_W,285);
-    doc.setFont('helvetica','normal'); doc.setFontSize(6.8);
+    let x = PDF_L;
+    if(ic){ try{ doc.addImage(ic, 'PNG', x, 286.6, 3.6, 3.6, 'gsicone', 'FAST'); x += 5; }catch(e){} }
+    doc.setFontSize(6.8);
     doc.setTextColor.apply(doc, PDF_COR.rotulo);
-    doc.text('GarageSpot · Hotel Gumz · '+quando, PDF_L, 289.5);
-    doc.text('Página '+i+' de '+pageCount, PDF_L+PDF_W, 289.5, {align:'right'});
+    doc.setFont('helvetica','normal'); doc.text('Gerado por ', x, 289.5); x += doc.getTextWidth('Gerado por ');
+    doc.setFont('helvetica','bold'); doc.setTextColor.apply(doc, PDF_COR.marinho); doc.text('GarageSpot', x, 289.5); x += doc.getTextWidth('GarageSpot');
+    doc.setFont('helvetica','normal'); doc.setTextColor.apply(doc, PDF_COR.rotulo); doc.text(' · ' + quando, x, 289.5);
+    doc.text('página '+i+' de '+pageCount, PDF_L+PDF_W, 289.5, {align:'right'});
     doc.setTextColor.apply(doc, PDF_COR.texto);
   }
 }
@@ -23146,6 +23432,7 @@ const MOV_LABEL = {
   observacao_alterada:'Observação alterada',
   observacao_removida:'Observação removida',
   exclusao_anexo:'Exclusão de anexo',
+  checkout_total:'Check-out total',   // v2.5.1.1 (L)
 };
 const MOV_COR = {
   checkin:PDF_COR.verde, movimentacao_vaga:PDF_COR.verde,
