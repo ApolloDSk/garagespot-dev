@@ -240,6 +240,8 @@ html.font-large{zoom:1.13}
 
 /* ── TOAST ── */
 .gs-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(15,110,86,.95);color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;z-index:1000;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none;transition:opacity .3s}
+/* v2.4.7.5: com o check-in (NCI, z 9000) aberto, o aviso ficava ATRÁS dele — sobe acima, longe do rodapé do Registrar */
+.gs-toast.gs-toast-nci{z-index:9600;bottom:96px}
 
 /* modal */
 .ovbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center}
@@ -1477,7 +1479,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.4.7.4';
+const GS_VERSION = 'v2.4.7.5';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.4.7.3: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -8787,6 +8789,7 @@ function novoCheckin(){
     } else if(dr){ _nciRascDescartar(); }
   }catch(e){}
   confirmarUsuario('iniciando novo check-in',function(usuario){
+    vagaInicialNCI=null;   // v2.4.7.5: check-in pelo Painel não tem vaga de origem
     _nciD = _nciNovoState(usuario);
     _nciAbrir();
   });
@@ -8883,6 +8886,9 @@ function _nciFechar(force){
     <div class="nci-body" id="nci-body"></div>
     <div class="nci-ftr" id="nci-ftr"></div>`;
   _nciD=null; MODO_VISTORIA_ATIVO=null; _nciSigCtx=null; _nciSigDirty=false; _nciSigBackup=null;
+  // v2.4.7.5: check-in CANCELADO não deixa a vaga de origem armada — senão o próximo check-in (até pelo
+  // Painel) ia sozinho para a vaga do check-in desistido (achado no teste real da v2.5.2.0, defeito antigo).
+  vagaInicialNCI=null;
 }
 
 function _nciTemAlteracoes(){
@@ -21596,6 +21602,7 @@ function showRelOverbooking(){
 function showToast(msg,duration){
   document.querySelectorAll('.gs-toast').forEach(t=>t.remove());
   const t=document.createElement('div'); t.className='gs-toast'; t.textContent=msg;
+  try{ const no=document.getElementById('nci-overlay'); if(no && no.classList.contains('on')) t.classList.add('gs-toast-nci'); }catch(e){}   // v2.4.7.5
   document.body.appendChild(t);
   setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),350); }, duration||3500);
 }
