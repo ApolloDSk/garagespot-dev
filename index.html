@@ -326,9 +326,34 @@ html.font-large{zoom:1.13}
 .painel-staff-item:last-child{border-bottom:none}
 
 /* ── BUSCA RÁPIDA ── */
-.busca-bar{flex-shrink:0;display:none;background:#fff;border:1px solid #ddd;border-radius:9px;padding:5px 8px;align-items:center;gap:6px}
-.busca-bar.on{display:flex}
-.busca-btn{background:none;border:1px solid #e0ddd8;border-radius:5px;padding:3px 8px;font-size:13px;cursor:pointer;font-family:inherit;line-height:1.4;color:#555}
+.busca-bar{flex-shrink:0;display:none;position:relative;background:#fff;border:1.5px solid #0f3a68;border-radius:10px;padding:4px 8px}
+.busca-bar.on{display:block}
+.busca-linha{display:flex;align-items:center;gap:8px}
+.busca-lupa-ic{color:#0f3a68;flex-shrink:0}
+#busca-input{margin:0;flex:1;border:none;box-shadow:none;font-size:15px;padding:6px 2px;min-width:0;background:transparent}
+#busca-input:focus{outline:none}
+.busca-x{background:none;border:none;color:#7b8794;font-size:16px;padding:6px 8px;cursor:pointer;min-width:36px;min-height:36px}
+/* v2.5.2.0 (A): resultados por cima do mapa */
+.busca-res{position:absolute;left:-1.5px;right:-1.5px;top:100%;margin-top:4px;z-index:80;background:#fff;border:1px solid #d5dae1;border-radius:10px;box-shadow:0 8px 24px rgba(15,58,104,.18);max-height:min(60vh,440px);overflow-y:auto;display:none}
+.busca-res.on{display:block}
+.busca-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:none;border-bottom:1px solid #eef0f3;background:#fff;text-align:left;cursor:pointer;font-family:inherit;color:#1a1a1a;min-height:52px}
+.busca-item:last-child{border-bottom:none}
+.busca-item:active{background:#f4f6f9}
+.busca-item-tx{flex:1;min-width:0}
+.busca-item-t1{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.busca-item-t2{font-size:12px;color:#5b6573;margin-top:2px}
+.busca-item-t2 .busca-alerta{color:#C53030;font-weight:700}
+.busca-item-t3{font-size:11px;color:#8892A6;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.busca-vaga{flex-shrink:0;background:#0f3a68;color:#fff;border-radius:8px;padding:5px 10px;font-size:15px;font-weight:800;min-width:42px;text-align:center}
+.busca-vaga.fora{background:#E8EBF0;color:#5b6573;font-weight:700;font-size:12px}
+.busca-vazio{padding:14px 12px;font-size:13px;color:#5b6573}
+@keyframes gs-busca-pisca{0%,100%{background:#fff;box-shadow:inset 0 0 0 4px #F59E0B}50%{background:#FDE68A;box-shadow:inset 0 0 0 4px #B45309}}
+.gs-busca-pisca{animation:gs-busca-pisca .6s ease-in-out 7 !important;position:relative;z-index:2}
+/* v2.5.2.0 (C): placa obrigatória / hospedagem antiga sem placa */
+.campo-input.erro-placa,.fi.erro-placa{border-color:#C53030 !important;box-shadow:0 0 0 3px rgba(197,48,48,.18) !important}
+.fi.gs-sem-placa{border-color:#D97706;background:#FFFBEB}
+.gs-sem-placa-tag{display:inline-block;margin-left:6px;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;border-radius:5px;padding:0 6px;font-size:10.5px;font-weight:700;vertical-align:1px}
+.busca-btn{background:#fff;border:1.5px solid #0f3a68;border-radius:8px;padding:0;width:36px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;line-height:1;color:#0f3a68;flex-shrink:0}
 .busca-btn:active{background:#f5f4f0}
 @keyframes pulse-search{0%,100%{outline-color:var(--cp);background:rgba(24,95,165,.09)}50%{outline-color:#A32D2D;background:rgba(163,45,45,.09)}}
 .search-hit{outline:3px solid var(--cp) !important;outline-offset:-2px;animation:pulse-search 1.2s ease-in-out 3}
@@ -502,9 +527,22 @@ textarea.campo-input{min-height:60px;resize:vertical;line-height:1.4}
 .vst-legal-mini{font-size:10px;font-style:italic;color:#666;background:#fafafa;padding:9px 14px;text-align:center;line-height:1.5;border-top:1px solid #eee}
 .vst-body{display:flex;flex-direction:column}
 .vst-campos-bloc{display:flex;flex-direction:column}
+/* v2.5.2.0 (B): fotos ANTES da assinatura, na mesma tela — o hóspede vê as fotos e as avarias antes de assinar */
+.nci-fotos{margin:8px 14px 0;border:1px solid #e3e8ef;border-radius:10px;padding:10px 12px;background:#f8fafc}
+.nci-fotos-tit{font-size:13px;font-weight:700;color:#0f3a68;display:flex;align-items:center;gap:8px}
+.nci-fotos-tit .ef-contador{margin-left:auto;font-size:11px;font-weight:600;color:#5b6573;background:none;padding:0}
+.nci-fotos-dica{font-size:11px;color:#7b8794;margin:2px 0 8px}
+.nci-fotos .ef-botoes-captura{margin-bottom:10px}
+.nci-fotos .ef-btn-camera,.nci-fotos .ef-btn-arquivo{padding:10px;min-height:48px}
+.gs-mostrar{border-top:1px dashed #cdd5df;padding-top:8px}
+.gs-mostrar-tit{font-size:13.5px;font-weight:800;color:#1a1a1a;margin-bottom:6px}
+.gs-mostrar-dica{font-size:11px;color:#7b8794;margin-top:6px}
+.gs-mostrar .ef-thumbnails{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.gs-mostrar-vazio{font-size:11.5px;color:#7b8794;font-style:italic}
 /* LANDSCAPE durante vistoria: 2 colunas com áreas */
 @media (orientation:landscape){
-  .vst-body{display:grid;grid-template-columns:1.6fr 1fr;grid-template-areas:"carros campos" "assinatura assinatura" "legal legal";gap:14px;padding:14px;align-items:start}
+  .vst-body{display:grid;grid-template-columns:1.6fr 1fr;grid-template-areas:"carros campos" "fotos fotos" "assinatura assinatura" "legal legal";gap:14px;padding:14px;align-items:start}
+  .vst-body > .nci-fotos{grid-area:fotos;margin:0}
   .vst-body > .vst-area-carros{grid-area:carros;margin:0}
   .vst-body > .vst-campos-bloc{grid-area:campos}
   .vst-body > .vst-assinatura-box{grid-area:assinatura;margin:0}
@@ -1232,7 +1270,7 @@ function gsIconizar(raiz){
     </div>
     <div class="tb-right">
       <span class="plantao-ind zero" id="plantao-ind" onclick="showPlantaoTooltip()" title="Usuários no plantão">👤0</span>
-      <button class="busca-btn" id="busca-btn" onclick="toggleBusca()" title="Busca rápida">🔍</button>
+      <button class="busca-btn" id="busca-btn" onclick="toggleBusca()" title="Pesquisar no mapa" aria-label="Pesquisar no mapa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       <span class="clk" id="clk"></span>
       <span class="pt-arrow" id="pt-arrow" onclick="togglePanel()" title="Carros a passeio">▾</span>
     </div>
@@ -1247,11 +1285,12 @@ function gsIconizar(raiz){
   </div>
   <!-- BUSCA RÁPIDA -->
   <div class="busca-bar" id="busca-bar">
-    <input class="fi" id="busca-input" placeholder="Buscar placa, apto, hóspede, modelo..." oninput="onBuscaInput(this.value)" autocomplete="off" style="margin:0;flex:1">
-    <span id="busca-count" style="font-size:11px;color:#555;white-space:nowrap;display:none;flex-shrink:0"></span>
-    <button id="busca-prev" class="bcx" onclick="buscaNav(-1)" style="padding:6px 8px;font-size:12px;display:none">←</button>
-    <button id="busca-next" class="bcx" onclick="buscaNav(1)" style="padding:6px 8px;font-size:12px;display:none">→</button>
-    <button class="bcx" onclick="fecharBusca()" style="padding:6px 10px;font-size:12px">✕</button>
+    <div class="busca-linha">
+      <svg class="busca-lupa-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input class="fi" id="busca-input" placeholder="Apto, placa, modelo, cor, hóspede ou GS" oninput="onBuscaInput(this.value)" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="busca-x" id="busca-x" onclick="fecharBusca()" aria-label="Fechar pesquisa">✕</button>
+    </div>
+    <div class="busca-res" id="busca-res"></div>
   </div>
 
   <!-- PAINEL PASSEIO (retrátil) -->
@@ -1774,7 +1813,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.5.1.3';
+const GS_VERSION = 'v2.5.2.0';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -4216,6 +4255,19 @@ function perguntarCheckin(vagaId, apt, model, color, plate, guest, obs){
   // prevista — mesmo campo obrigatório que o check-in com vistoria (padrão) já
   // exige. Era o único fluxo que criava hospedagem sem data de check-out.
   document.getElementById('ci-sim').onclick=function(){
+    // v2.5.2.0 (C): placa obrigatória também neste caminho — volta ao formulário com o cursor na placa
+    if(!gsPlacaNorm(plate)){
+      showOcc(vagaId);
+      setTimeout(function(){
+        const f={'f-apt':apt,'f-mod':model,'f-cor':color,'f-gst':guest,'f-obs':obs};
+        Object.keys(f).forEach(function(k){ const e=document.getElementById(k); if(e) e.value=f[k]||''; });
+        const e=document.getElementById('f-pla');
+        if(e){ e.classList.add('erro-placa'); e.focus(); e.addEventListener('input',function(){ e.classList.remove('erro-placa'); },{once:true}); }
+        showToast('Informe a placa',2600);
+      },60);
+      return;
+    }
+    plate=gsPlacaNorm(plate);
     _perguntarSaidaPrevista(apt, function(saida){
       confirmarUsuario('fazendo o check-in',function(usuario){
         _gsSrvAntes(['gs'], function(){ saveV(vagaId,apt,model,color,plate,guest,obs,true,usuario,saida); });   // v2.0.0.0
@@ -5000,8 +5052,8 @@ function showEdit(id, fromPasseio){
     <input class="fi" id="e-cor" value="${_vtEsc(d.color||'')}" placeholder="Ex: Prata, Preto...">
     <label class="fl">Data de saída prevista <span class="req">*</span></label>
     <input class="fi" id="e-saida" type="date" value="${_vtEsc(saidaAtual)}">
-    <label class="fl">Placa</label>
-    <input class="fi" id="e-pla" value="${_vtEsc(d.plate||'')}" placeholder="ABC1D23" style="text-transform:uppercase">
+    <label class="fl">Placa${!(d.plate||'').trim()?' <span class="gs-sem-placa-tag" id="e-pla-sem">sem placa</span>':''}</label>
+    <input class="fi${!(d.plate||'').trim()?' gs-sem-placa':''}" id="e-pla" value="${_vtEsc(d.plate||'')}" placeholder="ABC1D23" style="text-transform:uppercase">
     <label class="fl">Nome do hóspede</label>
     <input class="fi" id="e-gst" value="${_vtEsc(d.guest||'')}" placeholder="Nome completo">
     <label class="fl">Observações</label>
@@ -7096,113 +7148,181 @@ function showPlantaoTooltip(){
   renderPlantao();
 }
 
-// ── BUSCA RÁPIDA ─────────────────────────────────────────────────────────
-let _buscaTimeout=null, _buscaHits=[], _buscaIdx=0, _buscaPanelWasOpen=true;
+// ── PESQUISA NO MAPA (v2.5.2.0, parte A) ─────────────────────────────────
+// Antes (até a v2.5.1.3): só realçava UMA vaga por vez (setas ← →), exigia 2 letras e 300 ms, comparava
+// "contém" ("38" achava 138 e 238), não ignorava acento ("joao" não achava João), não rolava o mapa até a
+// vaga, não abria nada e não via quem estava aguardando vaga. Agora: lista de resultados enquanto digita,
+// por HOSPEDAGEM ATIVA (GS manda; vaga e apto são ponteiros), sem acento e sem diferença de maiúscula;
+// número puro acha o apto pelo COMEÇO; tocar rola até a vaga, faz piscar e abre o menu. Só memória local
+// (funciona sem internet).
+let _buscaTimeout=null, _buscaRes=[], _buscaPanelWasOpen=true, _buscaPiscaTimer=null;
+function _buscaNorm(s){
+  return String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+}
+function _buscaPlacaNorm(s){ return _buscaNorm(s).replace(/[^a-z0-9]/g,''); }
 function toggleBusca(){
   const bar=document.getElementById('busca-bar');
   const on=bar.classList.contains('on');
-  bar.classList.toggle('on',!on);
-  if(!on){
-    _buscaPanelWasOpen=document.getElementById('panel-body').classList.contains('open');
-    setTimeout(()=>{ const i=document.getElementById('busca-input');if(i)i.focus(); },80);
-  } else fecharBusca();
+  if(on){ fecharBusca(); return; }
+  bar.classList.add('on');
+  _buscaPanelWasOpen=document.getElementById('panel-body').classList.contains('open');
+  setTimeout(()=>{ const i=document.getElementById('busca-input');if(i)i.focus(); },80);
 }
 function fecharBusca(){
   const bar=document.getElementById('busca-bar'); if(bar) bar.classList.remove('on');
   const inp=document.getElementById('busca-input'); if(inp) inp.value='';
-  const cnt=document.getElementById('busca-count'); if(cnt){cnt.style.display='none';cnt.textContent='';}
-  const prev=document.getElementById('busca-prev'); if(prev) prev.style.display='none';
-  const next=document.getElementById('busca-next'); if(next) next.style.display='none';
-  clearBuscaHighlight();
-  // Restaurar estado do painel passeio
-  const body=document.getElementById('panel-body');
-  if(body && !_buscaPanelWasOpen && body.classList.contains('open')){
-    body.classList.remove('open'); body.classList.add('closed');
-    const btn=document.getElementById('pt-arrow'); if(btn) btn.textContent='▴';
-  }
-  _buscaHits=[]; _buscaIdx=0;
+  const res=document.getElementById('busca-res'); if(res){ res.classList.remove('on'); res.innerHTML=''; }
+  clearTimeout(_buscaTimeout);
+  _buscaRes=[];
 }
 function clearBuscaHighlight(){
   document.querySelectorAll('.search-hit').forEach(el=>el.classList.remove('search-hit'));
   document.querySelectorAll('.vaga-highlight,.vaga-highlight-pulse').forEach(el=>el.classList.remove('vaga-highlight','vaga-highlight-pulse'));
   document.querySelectorAll('.passeio-highlight').forEach(el=>el.classList.remove('passeio-highlight'));
+  document.querySelectorAll('.gs-busca-pisca').forEach(el=>el.classList.remove('gs-busca-pisca'));
 }
 function onBuscaInput(q){
   clearTimeout(_buscaTimeout);
-  clearBuscaHighlight();
-  const cnt=document.getElementById('busca-count');
-  const prev=document.getElementById('busca-prev');
-  const next=document.getElementById('busca-next');
-  if(!q||q.length<2){
-    if(cnt){cnt.style.display='none';cnt.textContent='';}
-    if(prev) prev.style.display='none';
-    if(next) next.style.display='none';
-    _buscaHits=[]; return;
-  }
-  _buscaTimeout=setTimeout(()=>executarBusca(q),300);
+  _buscaTimeout=setTimeout(()=>_buscaMostrar(q),120);
 }
+// Itens buscáveis: um por carro ATIVO — na vaga, a passeio ou aguardando vaga.
+function gsBuscaItens(){
+  const itens=[], vistos={};
+  const hospAtiva=function(gs){
+    const h=gs && HOSPEDAGENS[gs];
+    if(!h) return true;   // carro no mapa sem hospedagem (legado): continua achável, como antes
+    if(h.checkout_ts || h.status==='duplicada') return false;
+    try{ if(typeof gsSrvForaHosp==='function' && gsSrvForaHosp(gs)) return false; }catch(e){}
+    return true;
+  };
+  const filaGs={}, filaApt={};
+  (FILA_RECARGA||[]).forEach(function(f){ if(!f) return; if(f.hospedagem) filaGs[f.hospedagem]=1; else if(f.apt) filaApt[String(f.apt)]=1; });
+  const monta=function(gs, base, onde){
+    const h=(gs && HOSPEDAGENS[gs]) || {};
+    const apt=String(h.apt||base.apt||'');
+    return { gs:gs||'', apt:apt, model:h.model||base.model||'', color:h.color||base.color||'',
+      plate:h.plate||base.plate||'', guest:h.guest||base.guest||'', onde:onde,
+      fila:!!((gs && filaGs[gs]) || (!gs && filaApt[apt])),
+      atrasado:(function(){ try{ return gsCheckoutEstado(h)==='atrasado'; }catch(e){ return false; } })(),
+      saida_prevista:h.saida_prevista||'' };
+  };
+  Object.keys(S).forEach(function(id){
+    const d=S[id];
+    if(!d || d.status!=='occupied' || d.mergedSlave) return;
+    const gs=d.hospedagem||'';
+    if(!hospAtiva(gs)) return;
+    if(gs){ if(vistos[gs]) return; vistos[gs]=1; }
+    if(!gs && !d.apt) return;
+    itens.push(monta(gs, d, {tipo:'vaga', vaga:id}));
+  });
+  Object.keys(PASSEIO||{}).forEach(function(k){
+    const d=PASSEIO[k]; if(!d) return;
+    const gs=d.hospedagem||k;
+    if(vistos[gs] || !hospAtiva(gs)) return;
+    vistos[gs]=1;
+    itens.push(monta(gs, d, {tipo:'passeio', chave:k, desde:d.saida_ts||0}));
+  });
+  Object.keys(HOSPEDAGENS||{}).forEach(function(gs){
+    if(vistos[gs] || !HOSPEDAGENS[gs] || !hospAtiva(gs)) return;
+    vistos[gs]=1;
+    itens.push(monta(gs, {}, {tipo:'aguardando'}));
+  });
+  return itens;
+}
+// Cada palavra digitada tem de bater em algum campo. Palavra só de números: o apto pelo COMEÇO
+// (ou o número do GS pelo começo, ou parte da placa com 3+ dígitos).
+function gsBuscar(q){
+  const toks=_buscaNorm(q).split(/\s+/).filter(Boolean);
+  if(!toks.length) return [];
+  const out=gsBuscaItens().filter(function(it){
+    const apt=_buscaNorm(it.apt), gs=_buscaNorm(it.gs), placa=_buscaPlacaNorm(it.plate);
+    const txt=[it.model, it.color, it.guest].map(_buscaNorm);
+    return toks.every(function(t){
+      if(/^\d+$/.test(t)){
+        return apt.indexOf(t)===0 || gs.replace(/^gs/,'').indexOf(t)===0 || (t.length>=3 && placa.indexOf(t)>=0);
+      }
+      const tp=t.replace(/[^a-z0-9]/g,'');
+      if(apt.indexOf(t)===0 || gs.indexOf(t)===0) return true;
+      if(tp && placa.indexOf(tp)>=0) return true;
+      return txt.some(function(c){ return c.indexOf(t)>=0; });
+    });
+  });
+  const ordem={vaga:0, passeio:1, aguardando:2};
+  out.sort(function(a,b){
+    const na=parseInt(a.apt,10), nb=parseInt(b.apt,10);
+    if(!isNaN(na) && !isNaN(nb) && na!==nb) return na-nb;
+    if(a.apt!==b.apt) return a.apt.localeCompare(b.apt);
+    if(ordem[a.onde.tipo]!==ordem[b.onde.tipo]) return ordem[a.onde.tipo]-ordem[b.onde.tipo];
+    return String(a.gs).localeCompare(String(b.gs));
+  });
+  return out;
+}
+function gsBuscaSituacao(it){
+  const p=[];
+  if(it.onde.tipo==='vaga') p.push('na garagem');
+  else if(it.onde.tipo==='passeio'){
+    const ds=it.onde.desde;
+    if(ds){ const hoje=_dLocal(Date.now())===_dLocal(ds); p.push('a passeio desde '+(hoje?'':_dLocal(ds).slice(0,5)+' ')+_hLocal(ds)); }
+    else p.push('a passeio');
+  } else p.push('aguardando vaga');
+  if(it.fila) p.push('na fila da recarga');
+  return p;
+}
+function _buscaMostrar(q){
+  const res=document.getElementById('busca-res'); if(!res) return;
+  const qq=String(q||'').trim();
+  if(!qq){ res.classList.remove('on'); res.innerHTML=''; _buscaRes=[]; return; }
+  _buscaRes=gsBuscar(qq).slice(0,40);
+  if(!_buscaRes.length){
+    res.innerHTML='<div class="busca-vazio" id="busca-vazio">Nada encontrado para “'+_vtEsc(qq)+'”</div>';
+    res.classList.add('on'); return;
+  }
+  res.innerHTML=_buscaRes.map(function(it,i){
+    const veic=[it.model, it.color && it.color.toLowerCase()].filter(Boolean).join(' ');
+    const sit=gsBuscaSituacao(it).map(_vtEsc);
+    if(it.atrasado) sit.push('<span class="busca-alerta">check-out atrasado'+(it.saida_prevista?' ('+_vtEsc(it.saida_prevista.split('-').reverse().slice(0,2).join('/'))+')':'')+'</span>');
+    const extra=[it.plate, it.guest, it.gs].filter(Boolean).join(' · ');
+    const vaga=it.onde.tipo==='vaga' ? '<span class="busca-vaga">'+_vtEsc(it.onde.vaga)+'</span>'
+      : '<span class="busca-vaga fora">'+(it.onde.tipo==='passeio'?'passeio':'sem vaga')+'</span>';
+    return '<button type="button" class="busca-item" data-i="'+i+'" data-gs="'+_vtEsc(it.gs)+'" onclick="gsBuscaIr('+i+')">'+
+      '<span class="busca-item-tx"><div class="busca-item-t1">Apto '+_vtEsc(it.apt||'—')+(veic?' · '+_vtEsc(veic):'')+'</div>'+
+      '<div class="busca-item-t2">'+sit.join(' · ')+'</div>'+
+      (extra?'<div class="busca-item-t3">'+_vtEsc(extra)+'</div>':'')+'</span>'+vaga+'</button>';
+  }).join('');
+  res.classList.add('on');
+}
+// Compatibilidade: o Painel (movimentações do dia) abre a pesquisa já com o apto digitado.
 function executarBusca(q){
-  clearBuscaHighlight();
-  _buscaHits=[];
-  const ql=q.toLowerCase().trim();
-  Object.entries(S).forEach(([id,d])=>{
-    if(d.status!=='occupied') return;
-    const campos=[d.apt,d.model,d.color,d.plate,d.guest,d.hospedagem].map(v=>(v||'').toLowerCase());
-    if(campos.some(c=>c.includes(ql))) _buscaHits.push({type:'vaga',id});
-  });
-  // v1.9.9.2: a chave é o GS; o apartamento é campo. Os dois continuam buscáveis.
-  Object.entries(PASSEIO).forEach(([gs,d])=>{
-    const campos=[d.apt,gs,d.model,d.color,d.plate,d.guest,d.hospedagem].map(v=>(v||'').toLowerCase());
-    if(campos.some(c=>c.includes(ql))) _buscaHits.push({type:'passeio',apt:String(d.apt||''),gs:gs});
-  });
-  const cnt=document.getElementById('busca-count');
-  const prev=document.getElementById('busca-prev');
-  const next=document.getElementById('busca-next');
-  if(!_buscaHits.length){
-    if(cnt){cnt.textContent='Sem resultados';cnt.style.display='';}
-    if(prev) prev.style.display='none';
-    if(next) next.style.display='none';
-    return;
-  }
-  if(prev) prev.style.display=_buscaHits.length>1?'':'none';
-  if(next) next.style.display=_buscaHits.length>1?'':'none';
-  _buscaIdx=0;
-  highlightBuscaResult(0);
+  const bar=document.getElementById('busca-bar'); if(bar && !bar.classList.contains('on')) toggleBusca();
+  const inp=document.getElementById('busca-input'); if(inp) inp.value=q||'';
+  _buscaMostrar(q);
 }
-function highlightBuscaResult(idx){
+function gsBuscaPiscar(vagaId){
   clearBuscaHighlight();
-  if(idx<0||idx>=_buscaHits.length) return;
-  const hit=_buscaHits[idx];
-  const cnt=document.getElementById('busca-count');
-  if(cnt){
-    cnt.textContent=(_buscaHits.length>1?(idx+1)+'/':'')+_buscaHits.length+' resultado(s)';
-    cnt.style.display='';
-  }
-  if(hit.type==='vaga'){
-    const td=getTd(hit.id);
-    if(td){
-      td.classList.add('vaga-highlight','vaga-highlight-pulse');
-      setTimeout(()=>td.classList.remove('vaga-highlight-pulse'),1300);
-    }
-  } else {
-    // Abrir painel se fechado
-    const body=document.getElementById('panel-body');
-    if(body&&!body.classList.contains('open')){
-      body.classList.add('open'); body.classList.remove('closed');
-      const navbar=document.getElementById('navbar'); if(navbar) navbar.style.display='';
-      const btn=document.getElementById('pt-arrow'); if(btn) btn.textContent='▾';
-    }
-    // v1.9.9.2: realça pelo GS — com dois carros do mesmo apto fora, `data-apt`
-    // acharia o card errado. `data-gs` é único por construção.
-    const el=document.querySelector('.oi[data-gs="'+(hit.gs||'')+'"]')
-          || document.querySelector('.oi[data-apt="'+(hit.apt||'')+'"]');
-    if(el) el.classList.add('passeio-highlight');
-  }
+  const td=getTd(vagaId); if(!td) return null;
+  try{ td.scrollIntoView({behavior:'smooth', block:'center', inline:'center'}); }catch(e){ try{ td.scrollIntoView(); }catch(e2){} }
+  void td.offsetWidth;
+  td.classList.add('gs-busca-pisca');
+  clearTimeout(_buscaPiscaTimer);
+  _buscaPiscaTimer=setTimeout(function(){ td.classList.remove('gs-busca-pisca'); }, 4300);
+  return td;
 }
-function buscaNav(dir){
-  if(!_buscaHits.length) return;
-  _buscaIdx=(_buscaIdx+dir+_buscaHits.length)%_buscaHits.length;
-  highlightBuscaResult(_buscaIdx);
+function gsBuscaIr(i){
+  const it=_buscaRes[i]; if(!it) return;
+  fecharBusca();
+  if(it.onde.tipo==='vaga'){
+    const v=it.onde.vaga;
+    gsBuscaPiscar(v);
+    // o menu abre depois de a vaga começar a piscar (o manobrista vê ONDE ela está)
+    // `cur` é a vaga dos botões do menu (como no toque na vaga, clkV)
+    setTimeout(function(){ if(S[v] && S[v].status==='occupied' && typeof showMenu==='function'){ cur=v; showMenu(v); } }, 900);
+  } else if(it.onde.tipo==='passeio'){
+    const k=it.onde.chave||it.gs;
+    const el=document.querySelector('.oi[data-gs="'+k+'"]'); if(el) el.classList.add('passeio-highlight');
+    if(typeof showPasseioDetail==='function') showPasseioDetail(k);
+  } else if(it.gs && typeof abrirDetalhesAguardando==='function'){
+    abrirDetalhesAguardando(it.gs);
+  }
 }
 
 // ── NAVBAR / PAINEL DO DIA ────────────────────────────────────────────────
@@ -9238,6 +9358,11 @@ function assinarVistoria(id){
   mc.innerHTML=`
     <div class="mt" style="font-size:14px">✍ Assinar vistoria</div>
     <div style="font-size:12px;color:#888;margin-bottom:6px">${v.numero} — Apt. ${v.apt} · ${v.modelo}</div>
+    <div class="gs-mostrar" id="assin-mostrar" style="border-top:none;padding-top:0;margin-bottom:10px">
+      <div class="gs-mostrar-tit" id="assin-mostrar-tit"></div>
+      <div class="ef-thumbnails" id="assin-thumbs"></div>
+      <div class="gs-mostrar-dica" id="assin-mostrar-dica"></div>
+    </div>
     <div style="font-size:11px;color:#444;margin:0 0 10px;font-style:italic;text-align:center;line-height:1.5;padding:6px 8px;background:#f8f8f8;border-radius:7px;border:1px solid #ddd">"O veículo de minha posse foi entregue com as condições descritas."</div>
     <div style="font-size:10px;color:#888;margin-bottom:8px;text-align:center">Assine abaixo para confirmar</div>
     <canvas id="vst-sig2-canvas" width="320" height="150" style="border:2px solid #ddd;border-radius:8px;background:#fff;touch-action:none;width:100%;max-width:320px;display:block;margin:0 auto"></canvas>
@@ -9247,6 +9372,7 @@ function assinarVistoria(id){
     </div>
     <button class="bcx" style="margin-top:6px;width:100%" onclick="verVistoria('${id}')">← Voltar</button>`;
   document.getElementById('ov').classList.add('on');
+  try{ _gsAssinMostrarFotos(v); }catch(eF){ console.warn('[ASSIN] fotos acima da assinatura:', eF); }
   const canvas=_vstSetupCanvas('vst-sig2-canvas');
   document.getElementById('vst-sig-ok2').onclick=function(){
     // Bug H v1.9.4.1.4: validar canvas vazio antes de confirmar
@@ -9282,6 +9408,41 @@ function assinarVistoria(id){
       // que o documento é recomposto; esta marcação garante o caso em que não é.
     });
   };
+}
+
+// v2.5.2.0 (B): "Coletar assinatura" mostra o MESMO título e as MESMAS fotos do check-in acima da assinatura
+// (as fotos desta vistoria — pelo número/uuid gravado em cada foto; foto antiga sem vínculo entra se for a
+// vistoria do check-in da hospedagem). Sem foto: diz que não há. Só leitura.
+function _gsFotosDaVistoria(v){
+  const gs=(v && (v.hospedagem || v.hospedagem_gs)) || '';
+  const lista=(gs && Array.isArray(ANEXOS['h_'+gs])) ? ANEXOS['h_'+gs] : [];
+  const h=gs && HOSPEDAGENS[gs];
+  const primeira=!!(h && Array.isArray(h.vistorias) && h.vistorias[0] === v.id);
+  return lista.filter(function(a){
+    if(!a || a.tipo!=='foto') return false;   // só as FOTOS (o documento da vistoria é outro anexo)
+    if(a.vistoria_uuid && v.uuid) return a.vistoria_uuid === v.uuid;
+    if(a.vistoria_numero) return a.vistoria_numero === v.numero;
+    return primeira;
+  });
+}
+function _gsAssinMostrarFotos(v){
+  const gs=(v && (v.hospedagem || v.hospedagem_gs)) || '';
+  const desenhar=function(){
+    const tit=document.getElementById('assin-mostrar-tit'), th=document.getElementById('assin-thumbs'), dica=document.getElementById('assin-mostrar-dica');
+    if(!tit || !th) return;
+    const fotos=_gsFotosDaVistoria(v).filter(function(a){ return a.data; });
+    const h=(gs && HOSPEDAGENS[gs]) || {};
+    tit.textContent=_gsMostrarTitulo(v.apt || h.apt, v.modelo || h.model, v.cor || h.color, (v.danos || []).length, fotos.length);
+    th.innerHTML=fotos.map(function(a, k){ return '<div class="ef-thumb"><img src="'+a.data+'" alt="" data-k="'+k+'" style="cursor:zoom-in"></div>'; }).join('');
+    th.querySelectorAll('img').forEach(function(im){
+      im.addEventListener('click', function(){ gsGaleria(fotos.map(function(a){ return { src:a.data, nome:a.name || '' }; }), parseInt(im.getAttribute('data-k'), 10) || 0); });
+    });
+    if(dica) dica.textContent=fotos.length ? 'Toque numa foto para abrir em tela cheia e mostrar ao hóspede' : 'Nenhuma foto nesta vistoria';
+  };
+  desenhar();
+  if(gs && typeof _gsArqModoArquivos==='function' && _gsArqModoArquivos()){
+    _gsArqHidratar(['h_'+gs]).then(desenhar, desenhar);
+  }
 }
 
 // Bug H v1.9.4.1.4: helper para verificar se o canvas está vazio (alpha=0)
@@ -9744,6 +9905,7 @@ function _nciFechar(force){
     <div class="nci-body" id="nci-body"></div>
     <div class="nci-ftr" id="nci-ftr"></div>`;
   _nciD=null; MODO_VISTORIA_ATIVO=null; _nciSigCtx=null; _nciSigDirty=false; _nciSigBackup=null;
+  _nciFotos=[]; _nciFotosPromisesPendentes=[]; _nciFotosProcessando=0; _nciFotosDono=null;   // v2.5.2.0 (B)
 }
 
 function _nciTemAlteracoes(){
@@ -9752,6 +9914,7 @@ function _nciTemAlteracoes(){
   if(d.apt||d.model||d.color||d.plate||d.guest||d.obs||d.saida_prevista) return true;
   if((d.avarias||d.danos||[]).length) return true;
   if(d.assinatura) return true;
+  if(_nciFotos.length) return true;   // v2.5.2.0 (B)
   return false;
 }
 
@@ -9762,7 +9925,7 @@ function _nciAbrirModalSair(){
     botoes:[
       {label:'Cancelar',action:'close'},
       {label:'Salvar e sair',action:function(){ _nciRascSalvar(); _nciFechar(true); }},
-      {label:'Descartar tudo',cls:'danger',action:function(){ _nciRascDescartar(); _nciFechar(true); }}
+      {label:'Descartar tudo',cls:'danger',action:function(){ _nciRascDescartar(); _nciLimparRascunhoCompleto(); _nciFechar(true); }}
     ]
   });
 }
@@ -9888,6 +10051,7 @@ function _nciRenderPagina(){
   _nciBindCampos();
   _nciBindCarros();
   _nciBindAssinatura();
+  _nciFotosBindPagina();
   _vtRenderAvariasLayer();
   _vtUpdateChecks();
   _vtAtualizarSigUI();
@@ -9947,8 +10111,8 @@ function _nciSecaoDados(d){
           <input class="campo-input" id="campo-saida" type="date" value="${_vtEsc(d.saida_prevista||'')}">
         </div>
         <div class="campo">
-          <label class="campo-label">Placa (opcional)</label>
-          <input class="campo-input" id="campo-placa" type="text" placeholder="ABC1D23" style="text-transform:uppercase" value="${_vtEsc(d.plate||'')}">
+          <label class="campo-label">Placa <span class="req">*</span></label>
+          <input class="campo-input" id="campo-placa" type="text" placeholder="ABC1D23 · placa estrangeira também vale" style="text-transform:uppercase" autocapitalize="characters" autocomplete="off" value="${_vtEsc(d.plate||'')}">
         </div>
         <div class="campo">
           <label class="campo-label">Nome do hóspede (opcional)</label>
@@ -10014,6 +10178,20 @@ function _nciSecaoVistoria(d){
                 <div class="vst-check" data-type="com"><div class="vst-check-box"></div><span class="vst-check-lbl com">COM AVARIA</span></div>
               </div>
             </div>
+            <div class="nci-fotos" id="nci-fotos">
+              <div class="nci-fotos-tit">📷 Fotos do veículo <span class="ef-contador" id="ef-contador">0 / 20 fotos</span></div>
+              <div class="nci-fotos-dica">Fotografe as avarias marcadas (até 20 fotos)</div>
+              <div class="ef-botoes-captura">
+                <button type="button" class="ef-btn-camera" id="ef-btn-camera">📷 Câmera</button>
+                <button type="button" class="ef-btn-arquivo" id="ef-btn-arquivo">📁 Arquivo</button>
+                <input type="file" id="ef-input-arquivo" accept="image/*" multiple style="display:none">
+              </div>
+              <div class="gs-mostrar" id="nci-mostrar">
+                <div class="gs-mostrar-tit" id="nci-mostrar-tit"></div>
+                <div class="ef-thumbnails" id="ef-thumbnails"></div>
+                <div class="gs-mostrar-dica" id="nci-mostrar-dica">Toque numa foto para abrir em tela cheia e mostrar ao hóspede</div>
+              </div>
+            </div>
             <div class="vst-assinatura-box" id="area-assinatura">
               <canvas id="canvas-assinatura"></canvas>
               <img class="assinatura-img" id="assinatura-preview" alt="">
@@ -10042,7 +10220,7 @@ function _nciBindCampos(){
       if(id==='campo-modelo') _nciD.model=v;
       if(id==='campo-cor') _nciD.color=v;
       if(id==='campo-saida') _nciD.saida_prevista=v;
-      if(id==='campo-placa') _nciD.plate=v.toUpperCase();
+      if(id==='campo-placa') _nciD.plate=gsPlacaNorm(v);
       if(id==='campo-hospede') _nciD.guest=v;
       if(id==='campo-obs') _nciD.obs=v;
       // Atualizar preview na vistoria
@@ -10056,9 +10234,21 @@ function _nciBindCampos(){
   });
 }
 
+function _gsMostrarTitulo(apt, model, color, nAv, nFotos){
+  const veic=[model, color && String(color).toLowerCase()].filter(Boolean).join(' ');
+  return ['Apto '+(apt||'—'), veic, nAv+' avaria'+(nAv===1?'':'s'), nFotos+' foto'+(nFotos===1?'':'s')].filter(Boolean).join(' · ');
+}
+function _nciMostrarAtualizar(){
+  const d=_nciD; if(!d) return;
+  const el=document.getElementById('nci-mostrar-tit');
+  if(el) el.textContent=_gsMostrarTitulo(d.apt, d.model, d.color, (d.avarias||d.danos||[]).length, _nciFotos.length);
+  const dica=document.getElementById('nci-mostrar-dica');
+  if(dica) dica.textContent=_nciFotos.length?'Toque numa foto para abrir em tela cheia e mostrar ao hóspede':'Nenhuma foto ainda';
+}
 function _nciAtualizarProgresso(){
   const d=_nciD; if(!d) return;
-  const dadosOk=!!(d.apt&&d.model&&d.color&&d.saida_prevista);
+  try{ _nciMostrarAtualizar(); }catch(e){}
+  const dadosOk=!!(d.apt&&d.model&&d.color&&d.saida_prevista&&(_nciPlacaOk(d)));
   const vstOk=(d.avarias||d.danos||[]).length>0 || !!d.assinatura;
   // Seções
   const sndados=document.getElementById('secao-num-dados');
@@ -10077,7 +10267,7 @@ function _nciAtualizarProgresso(){
     if(!dadosOk){
       btn.className='btn-registrar pendente';
       stt.className='registrar-status faltam';
-      const f=[]; if(!d.apt)f.push('Apt'); if(!d.model)f.push('Modelo'); if(!d.color)f.push('Cor'); if(!d.saida_prevista)f.push('Saída prevista');
+      const f=[]; if(!d.apt)f.push('Apt'); if(!d.model)f.push('Modelo'); if(!d.color)f.push('Cor'); if(!d.saida_prevista)f.push('Saída prevista'); if(!_nciPlacaOk(d))f.push('Placa');
       stt.textContent='Faltam: '+f.join(', ');
     } else if(!vstOk){
       btn.className='btn-registrar';
@@ -10754,15 +10944,33 @@ document.addEventListener('visibilitychange',function(){
 // ════════════════════════════════════════════════════════════════════════
 // BOTÃO REGISTRAR + Modais + Prévia
 // ════════════════════════════════════════════════════════════════════════
+// v2.5.2.0 (C): placa obrigatória em todo check-in novo. Formato livre (carro do exterior), só não vale
+// vazio nem só espaço; grava em maiúsculas, sem espaço nem traço. A vistoria ADICIONAL de uma hospedagem que já
+// existe não cria check-in — hospedagem antiga sem placa continua como está.
+function gsPlacaNorm(v){ return String(v==null?'':v).toUpperCase().replace(/[\s\-‐-―]+/g,''); }
+function _nciPlacaOk(d){ return !!(d && (d._modoNovaVistoria || gsPlacaNorm(d.plate))); }
+function _nciAvisarPlaca(){
+  try{ showToast('Informe a placa', 2600); }catch(e){}
+  const el=document.getElementById('campo-placa');
+  if(el){
+    el.classList.add('erro-placa');
+    try{ el.scrollIntoView({block:'center'}); }catch(e){}
+    el.focus();
+    el.addEventListener('input', function(){ el.classList.remove('erro-placa'); }, {once:true});
+  }
+}
 function _nciTentarRegistrar(){
   if(!_nciD) return;
   const d=_nciD;
+  { const el=document.getElementById('campo-placa'); if(el && !d._modoNovaVistoria) d.plate=gsPlacaNorm(el.value); }
   const faltam=[];
   if(!d.apt) faltam.push('Apartamento');
   if(!d.model) faltam.push('Modelo');
   if(!d.color) faltam.push('Cor');
   if(!d.saida_prevista) faltam.push('Data de saída prevista');
+  if(!faltam.length && !_nciPlacaOk(d)){ _nciAvisarPlaca(); return; }
   if(faltam.length){
+    if(!_nciPlacaOk(d)) faltam.push('Placa');
     showModalAux({
       titulo:'Campos obrigatórios faltando',
       texto:'Preencha: '+faltam.join(', '),
@@ -10773,6 +10981,28 @@ function _nciTentarRegistrar(){
   // Sair de modo ativo se houver
   if(MODO_VISTORIA_ATIVO==='avarias') _vtDesativarAvarias();
   if(MODO_VISTORIA_ATIVO==='assinatura') _vtDesativarAssinatura(true);
+  // v2.5.2.0 (B): foto ainda sendo processada — espera (senão ela ficaria de fora)
+  if(_nciFotosProcessando > 0){ showToast('Aguarde, processando ' + _nciFotosProcessando + ' foto(s)…', 2200); return; }
+  // v2.5.2.0 (B): avaria marcada e nenhuma foto → pergunta (carro sem avaria segue direto)
+  const _nAv=(d.avarias||d.danos||[]).length;
+  if(_nAv>0 && !_nciFotos.length && !d._semFotosOk){
+    showModalAux({
+      titulo:'Seguir sem fotos?',
+      texto:'Há '+_nAv+' avaria'+(_nAv===1?'':'s')+' marcada'+(_nAv===1?'':'s')+' e nenhuma foto. Seguir sem fotos?',
+      botoes:[
+        {label:'Tirar fotos',cls:'primary',action:function(){
+          const m=document.getElementById('vst-modal-aux'); if(m) m.remove();
+          const b=document.getElementById('nci-fotos');
+          if(b){ try{ b.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} b.classList.add('erro-placa'); setTimeout(function(){ b.classList.remove('erro-placa'); },2500); }
+        }},
+        {label:'Seguir sem fotos',action:function(){
+          const m=document.getElementById('vst-modal-aux'); if(m) m.remove();
+          if(_nciD){ _nciD._semFotosOk=true; _nciTentarRegistrar(); }
+        }}
+      ]
+    });
+    return;
+  }
   // Sem assinatura → modal
   if(!d.assinatura){
     const semAv=(d.avarias||d.danos||[]).length===0;
@@ -10889,8 +11119,9 @@ function _nciFinalizarCont(){
         _vtHaptic();
       }
       const ldEl=document.getElementById('vst-loading'); if(ldEl) ldEl.remove();
-      // v1.9.4.1.1: após commit, abrir etapa de fotos (que decide o próximo passo)
-      _nciAbrirEtapaFotos();
+      // v2.5.2.0 (B): as fotos foram tiradas ANTES da assinatura, na própria página. Grava e segue
+      // (designar vaga / auto-designação) — o caminho de gravação é o mesmo da etapa antiga.
+      _nciFotosSalvarESegue();
     }catch(e){
       const ldEl=document.getElementById('vst-loading'); if(ldEl) ldEl.remove();
       console.error('[NCI] erro commit:',e);
@@ -11261,6 +11492,28 @@ function _nciFotosRender(){
 function _nciFotosAtualizarContador(){
   const el=document.getElementById('ef-contador');
   if(el) el.textContent=_nciFotos.length+' / 20 fotos';
+  try{ _nciMostrarAtualizar(); }catch(e){}
+}
+// v2.5.2.0 (B): os botões de foto moram na página do check-in (antes da assinatura). As fotos ficam em
+// memória até o "Registrar" e são gravadas logo depois do commit, pelo MESMO caminho de antes
+// (_nciFotosSalvarESegue → ANEXOS h_<GS> com o número da vistoria) — PDF, sincronização e arquivos iguais.
+let _nciFotosDono = null;   // uuid do check-in a que as fotos em memória pertencem
+function _nciFotosBindPagina(){
+  if(!_nciD) return;
+  if(_nciFotosDono !== _nciD.uuid){
+    _nciFotos = []; _nciFotosPromisesPendentes = []; _nciFotosProcessando = 0;
+    _nciFotosDono = _nciD.uuid;
+    try{   // check-in retomado do rascunho (a câmera pode derrubar o app): as fotos voltam
+      const r = JSON.parse(localStorage.getItem('garagespot_rascunho_completo') || 'null');
+      if(r && r.vistoria && r.vistoria.uuid === _nciD.uuid && Array.isArray(r.fotos) && (Date.now() - (r.timestamp || 0)) < 24*3600e3) _nciFotos = r.fotos.slice(0, 20);
+    }catch(e){}
+  }
+  const cam=document.getElementById('ef-btn-camera'), arq=document.getElementById('ef-btn-arquivo'), inp=document.getElementById('ef-input-arquivo');
+  if(cam) cam.addEventListener('click', _nciFotosCapturarCamera);
+  if(arq && inp) arq.addEventListener('click', function(){ inp.click(); });
+  if(inp) inp.addEventListener('change', _nciFotosOnFileInput);
+  _nciFotosRender();
+  _nciFotosAtualizarContador();
 }
 
 function _nciFotosConcluir(){
