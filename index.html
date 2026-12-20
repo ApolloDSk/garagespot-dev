@@ -244,6 +244,8 @@ html.font-large{zoom:1.13}
 
 /* ── TOAST ── */
 .gs-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(15,110,86,.95);color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;z-index:1000;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none;transition:opacity .3s}
+/* v2.5.2.0: com o check-in (NCI, z 9000) aberto, o aviso ficava ATRÁS dele ("Informe a placa", "Aguarde, processando fotos") — sobe acima, longe do rodapé do Registrar */
+.gs-toast.gs-toast-nci{z-index:9600;bottom:96px}
 
 /* modal */
 .gs-abertura{position:fixed;top:0;left:0;right:0;bottom:0;z-index:20000;background:#F5F4F0;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;font-family:inherit}
@@ -9809,6 +9811,7 @@ function novoCheckin(){
     } else if(dr){ _nciRascDescartar(); }
   }catch(e){}
   confirmarUsuario('iniciando novo check-in',function(usuario){
+    vagaInicialNCI=null;   // v2.5.2.0: check-in pelo Painel não tem vaga de origem
     _nciD = _nciNovoState(usuario);
     _nciAbrir();
   });
@@ -9906,6 +9909,9 @@ function _nciFechar(force){
     <div class="nci-ftr" id="nci-ftr"></div>`;
   _nciD=null; MODO_VISTORIA_ATIVO=null; _nciSigCtx=null; _nciSigDirty=false; _nciSigBackup=null;
   _nciFotos=[]; _nciFotosPromisesPendentes=[]; _nciFotosProcessando=0; _nciFotosDono=null;   // v2.5.2.0 (B)
+  // v2.5.2.0: check-in CANCELADO não deixa a vaga de origem armada — senão o próximo check-in (até pelo
+  // Painel) ia sozinho para a vaga do check-in desistido (achado no teste real, defeito antigo).
+  vagaInicialNCI=null;
 }
 
 function _nciTemAlteracoes(){
@@ -22835,6 +22841,7 @@ function showRelOverbooking(){
 function showToast(msg,duration){
   document.querySelectorAll('.gs-toast').forEach(t=>t.remove());
   const t=document.createElement('div'); t.className='gs-toast'; t.textContent=msg;
+  try{ const no=document.getElementById('nci-overlay'); if(no && no.classList.contains('on')) t.classList.add('gs-toast-nci'); }catch(e){}   // v2.5.2.0
   document.body.appendChild(t);
   setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),350); }, duration||3500);
 }
