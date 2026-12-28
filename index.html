@@ -171,14 +171,14 @@ html.font-large{zoom:1.13}
 .attach-empty{font-size:10px;color:#bbb;font-style:italic}
 /* MERGE HORIZONTAL (4B-7B) — vaga coberta some */
 .hmerge-hidden{display:none !important}
-/* v2.5.2.2: VAGA TOCADA — moldura por DENTRO da célula (camada própria), por isso aparece inteira dos 4 lados:
-   a borda antiga era `outline` por fora e as vagas vizinhas a cobriam. Uma vaga por vez; some ao fechar a janela.
-   .vaga-segura = a mesma moldura engrossando enquanto o dedo segura para arrastar. Cor em --vaga-sel. */
+/* v2.5.2.3: VAGA TOCADA — o verde fica EM CIMA DA LINHA da própria vaga: `outline` centrado nela (a linha da tabela tem
+   metade em cada célula, então a beirada da célula É o meio da linha), 4 lados iguais, cantos retos, nada da linha sobrando.
+   O z-index põe a célula acima das vizinhas (sem ele elas cobriam 2 lados) e abaixo dos pilares (z 2).
+   .vaga-segura = a mesma borda crescendo enquanto o dedo segura para arrastar. Cor em --vaga-sel. */
 :root{--vaga-sel:#15803D}   /* verde — escolha do Douglas, 28/12/2026 */
-.vaga-sel::after,.vaga-segura::after{content:'';position:absolute;inset:0;border:4px solid var(--vaga-sel);border-radius:3px;pointer-events:none;z-index:3;box-sizing:border-box}
-.vaga-sel .id-lbl.occ,.vaga-segura .id-lbl.occ{top:6px;left:7px}   /* a moldura não cobre o nome da vaga */
-.vaga-segura::after{animation:vaga-segura .8s ease forwards}
-@keyframes vaga-segura{from{border-width:0}to{border-width:6px}}
+#gtable td.vaga-sel,#gtable td.vaga-segura{outline:var(--vaga-sel-w,3px) solid var(--vaga-sel);outline-offset:calc(var(--vaga-sel-w,3px) / -2);z-index:1}
+#gtable td.vaga-segura{animation:vaga-segura .8s ease forwards}
+@keyframes vaga-segura{from{outline-width:0;outline-offset:0}to{outline-width:5px;outline-offset:-2.5px}}
 .drag-src{
   opacity:0.55;
   outline:3px solid #E65100 !important;
@@ -1826,7 +1826,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.5.2.2';
+const GS_VERSION = 'v2.5.2.3';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -3826,6 +3826,8 @@ function perguntarHMerge(id, apt, model, color, plate, guest, obs, usuario){
 let _gsVagaSel='';
 function gsMarcarVaga(id){
   _gsVagaSel=id||'';
+  // tela com escala quebrada (1,5 / 2,6…) arredonda a linha 1 pixel para o lado: 4px a cobre inteira; nas demais, 3px
+  document.documentElement.style.setProperty('--vaga-sel-w', Number.isInteger(window.devicePixelRatio||1) ? '3px' : '4px');
   document.querySelectorAll('.vaga-sel').forEach(function(e){ if(e.dataset.id!==_gsVagaSel) e.classList.remove('vaga-sel'); });
   const td=_gsVagaSel?getTd(_gsVagaSel):null; if(td) td.classList.add('vaga-sel');
 }
