@@ -1826,7 +1826,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.5.2.3';
+const GS_VERSION = 'v2.5.2.4';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -3170,7 +3170,26 @@ function refByApt(apt){
 // P5: col2→3 (8B|7B), row9→10 — borda direita de 8B / esquerda de 7B, nas fileiras B/A
 // P6: col6→7 (4B|3B), row9→10 — borda direita de 4B / esquerda de 3B, nas fileiras B/A
 
+// v2.5.2.4: vaga COBERTA (a 2ª de um carro grande de lado) não tem medida — vinha 0 e o pilar ao lado saía do lugar
+// (4B+3B: uma vaga para a esquerda; 5B+6B: fora do mapa). As bordas dela são as da vaga que a cobre.
+function _gsRectVaga(id){
+  let r=null, td=getTd(id);
+  if(td) r=td.getBoundingClientRect();
+  if((!r || r.width<1) && S[id] && S[id].hmergeWith){ td=getTd(S[id].hmergeWith); if(td) r=td.getBoundingClientRect(); }
+  return r && r.width>=1 ? r : null;
+}
+// O mapa muda de tamanho sem ninguém avisar (faixa "movendo", barra "A passeio", girar): os pilares acompanham.
+function _gsPilaresObservar(){
+  try{
+    const t=document.getElementById('gtable');
+    if(!t || t.__gsPilares || typeof ResizeObserver==='undefined') return;
+    t.__gsPilares=new ResizeObserver(function(){ try{ positionPilares(); }catch(e){} });
+    t.__gsPilares.observe(t);
+  }catch(e){}
+}
+
 function positionPilares(){
+  _gsPilaresObservar();
   const tbl = document.getElementById('gtable');
   const rel  = document.getElementById('map-rel');
   if(!tbl||!rel) return;
@@ -3210,14 +3229,8 @@ function positionPilares(){
     const el   = document.getElementById(def.id);
     if(!el) return;
 
-    const tdL  = document.querySelector(`[data-id="${def.leftId}"]`);
-    const tdR  = document.querySelector(`[data-id="${def.rightId}"]`);
-    const tdV  = document.querySelector(`[data-id="${def.vertRef}"]`);
-    if(!tdL||!tdR||!tdV){ el.style.display='none'; return; }
-
-    const rL = tdL.getBoundingClientRect();
-    const rR = tdR.getBoundingClientRect();
-    const rV = tdV.getBoundingClientRect();
+    const rL = _gsRectVaga(def.leftId), rR = _gsRectVaga(def.rightId), rV = _gsRectVaga(def.vertRef);
+    if(!rL||!rR||!rV){ el.style.display='none'; return; }
 
     // Centro horizontal: entre borda direita de L e borda esquerda de R
     const centerX = ((rL.right + rR.left) / 2) - relRect.left;
@@ -3535,47 +3548,17 @@ function executarMove(ms, destId, usuario){
     ref(ms.id);
   }
 
-  const isA      = destId.endsWith('A');
-  const bId      = isA ? destId.slice(0,-1)+'B' : null;
-  const bOcupada = bId && S[bId] && S[bId].status==='occupied';
-
-  if(isA && !bOcupada){
-    // Mostra seletor de tamanho ANTES de desfazer a origem
-    // Se cancelar, a origem permanece intacta — sem necessidade de restaurar
-    cur = destId;
-    ssz = ms.size || 'small';
-    const mc = document.getElementById('mc');
-    mc.innerHTML=`
-      <div class="mt">Mover para ${destId}</div>
-      <div class="ms">Apt. ${ms.apt} · Confirme o tamanho</div>
-      <div class="szr">
-        <div class="szb ${ssz==='small'?'sel':''}" id="f-szs" onclick="setSz('small')">Pequeno</div>
-        <div class="szb ${ssz==='large'?'sel':''}" id="f-szl" onclick="setSz('large')">Grande</div>
-      </div>
-      <div class="b2-lado">
-        <button class="b2t" id="mv-cancel">Cancelar</button>
-        <button class="b2s verde" id="mv-ok">Confirmar</button>
-      </div>`;
-    document.getElementById('ov').classList.add('on');
-    document.getElementById('mv-cancel').onclick=function(){ closeOv(); };
-    document.getElementById('mv-ok').onclick=function(){
-      desfazOrigem();
-      if(hospedagem) S[destId].hospedagem=hospedagem;
-      saveV(destId,ms.apt,ms.model,ms.color,ms.plate,ms.guest,ms.obs);
-      addHistorico(ms.apt,'movimentacao_vaga',destId,'Movido de '+ms.id+' para '+destId,usuarioStr,hospedagem);
-      _gsBackupAuto('movimentação de vaga '+ms.id+'→'+destId);   // v1.9.6.3
-      refByApt(ms.apt);upd();_refrescarRecargaTodos();closeOv();setTimeout(positionPilares,150);
-    };
-  } else {
-    desfazOrigem();
-    if(isA && bOcupada) ssz='small';
-    else ssz = isA ? (ms.size||'small') : 'small';
-    if(hospedagem) S[destId].hospedagem=hospedagem;
-    saveV(destId,ms.apt,ms.model,ms.color,ms.plate,ms.guest,ms.obs);
-    addHistorico(ms.apt,'movimentacao_vaga',destId,'Movido de '+ms.id+' para '+destId,usuarioStr,hospedagem);
-    _gsBackupAuto('movimentação de vaga '+ms.id+'→'+destId);   // v1.9.6.3
-    refByApt(ms.apt);upd();_refrescarRecargaTodos();setTimeout(positionPilares,150);
-  }
+  // v2.5.2.4: vai direto para a vaga em que foi solto, sempre numa vaga só (a A perguntava pequeno/grande). Quem quiser
+  // juntar usa "Tornar grande" depois; carro que estava em duas vagas avisa que ficou em uma.
+  const eraGrande = ms.size==='large' || !!src.hmergeWith || !!src.mergedMaster || !!src.mergedSlave;
+  desfazOrigem();
+  ssz='small';
+  if(hospedagem) S[destId].hospedagem=hospedagem;
+  saveV(destId,ms.apt,ms.model,ms.color,ms.plate,ms.guest,ms.obs);
+  addHistorico(ms.apt,'movimentacao_vaga',destId,'Movido de '+ms.id+' para '+destId,usuarioStr,hospedagem);
+  _gsBackupAuto('movimentação de vaga '+ms.id+'→'+destId);   // v1.9.6.3
+  refByApt(ms.apt);upd();_refrescarRecargaTodos();setTimeout(positionPilares,150);
+  if(eraGrande) showToast('O carro ficou só na '+destId+'. Para juntar de novo, toque nele e em "Tornar grande".',4500);
 }
 
 // Parte 2 v1.9.4.4: após qualquer movimentação (drag&drop) re-renderiza o ícone de
@@ -3751,7 +3734,7 @@ function aplicarHMerge(id, alvoId, usuario){
     const apt=S[id]?.apt||'';
     addHistorico(apt,'merge_lateral',id,'Vagas mescladas: '+id+' + '+alvoId,usuarioStr,hospedagem);
   }
-  setTimeout(positionPilares, 150);
+  positionPilares(); setTimeout(positionPilares, 150);
 }
 
 // Desfaz merge horizontal
@@ -3764,8 +3747,9 @@ function desfazHMerge(id, usuario){
   if(S[alvoId]){ _gsCopiarCarro({}, S[alvoId]); S[alvoId].size='small'; }
   const tdSrc = getTd(id);
   const tdAlvo = getTd(alvoId);
-  if(tdSrc) tdSrc.colSpan = 1;
-  if(tdAlvo) tdAlvo.classList.remove('hmerge-hidden');
+  // v2.5.2.4: as DUAS voltam ao normal. Depois de girar/redesenhar, a célula larga é sempre a da esquerda; se `id` era a
+  // coberta, sobrava uma célula larga e outra escondida, e a fileira (com o pilar) saía do lugar.
+  [tdSrc, tdAlvo].forEach(function(td){ if(td){ td.colSpan = 1; td.classList.remove('hmerge-hidden'); } });
   if(S[alvoId]){
     S[alvoId].hmergeWith = null;
     S[alvoId].status = 'free';
@@ -3780,47 +3764,11 @@ function desfazHMerge(id, usuario){
     const apt=S[id]?.apt||'';
     addHistorico(apt,'desfaz_merge_lateral',id,'Mesclagem desfeita: '+id+' e '+alvoId,usuarioStr,hospedagem);
   }
-  setTimeout(positionPilares, 150);
+  positionPilares(); setTimeout(positionPilares, 150);
 }
 
-// Pergunta se quer fazer merge horizontal após salvar o carro
-function perguntarHMerge(id, apt, model, color, plate, guest, obs, usuario){
-  const opts = HMERGE_OPTS[id];
-  if(!opts){ upd();closeOv();return; }
-
-  // Filtra apenas vizinhos LIVRES
-  const livres = opts.filter(v=>S[v]&&S[v].status==='free');
-  if(!livres.length){ upd();closeOv();return; } // nenhum vizinho livre — fecha normalmente
-
-  const mc = document.getElementById('mc');
-
-  // Monta opções com info da vaga A atrás
-  const opcoesHTML = livres.map(v=>{
-    const num = v.slice(0,-1);
-    const ehA = v.endsWith('A'), aId = num+(ehA?'B':'A');   // v2.5.2.2: na fileira A, quem está na frente é a B
-    const aInfo = S[aId]&&S[aId].status==='occupied'
-      ? `· Apt. <strong>${S[aId].apt}</strong> ${ehA?'na frente':'atrás'}`
-      : '';
-    const lado = (parseInt(v) > parseInt(id)) ? 'direita' : 'esquerda';
-    return `<button class="b2c amar" id="hm-${v}" style="margin-bottom:6px">
-      Vaga ${v} · ${lado} ${aInfo}
-    </button>`;
-  }).join('');
-
-  mc.innerHTML=`
-    <div class="mt">Mesclar com vaga ao lado?</div>
-    <div class="ms" style="margin-bottom:10px">Apt. ${apt} · Vaga ${id}</div>
-    ${opcoesHTML}
-    <button class="b2t" onclick="closeOv()">Não, só esta vaga</button>`;
-  document.getElementById('ov').classList.add('on');
-
-  livres.forEach(v=>{
-    document.getElementById('hm-'+v).onclick=function(){
-      aplicarHMerge(id, v, usuario);
-      upd();closeOv();
-    };
-  });
-}
+// v2.5.2.4 (Douglas, 28/12/2026): colocar o carro NÃO pergunta se quer juntar — ele fica na vaga escolhida e pronto.
+// Juntar é só pelo botão "Tornar grande" da própria vaga (a pergunta `perguntarHMerge` saiu).
 
 // v2.5.2.2 — VAGA TOCADA: uma só por vez. Marcar a nova desmarca a anterior; fechar a janela limpa.
 let _gsVagaSel='';
@@ -4440,7 +4388,6 @@ function saveV(id,apt,model,color,plate,guest,obs,isCheckin,usuario,saidaPrevist
     saveHospedagens();
     iniciarHistorico(apt,id,numH,usuarioStr);
     ref(id);refByApt(d.apt);
-    if(HMERGE_OPTS[id] && !d.mergedSlave){ _gsBackupAuto('check-in '+numH, {completo:true}); upd(); perguntarHMerge(id,d.apt,d.model,d.color,d.plate,d.guest,d.obs,usuario); return; }   // v2.5.2.2: vaga dupla de frente não pergunta o lado
     upd();closeOv();
     showToast('✅ Check-in registrado — Hospedagem '+numH);
     // v1.9.5.4: TODO check-in usa cadência COMPLETA — inclusive este, o clássico
@@ -4463,7 +4410,6 @@ function saveV(id,apt,model,color,plate,guest,obs,isCheckin,usuario,saidaPrevist
     _gsSincronizarHospPares(id);   // v1.9.7.0: invariante do merge também no retorno
     addHistorico(apt,'retorno_passeio',id,'',usuarioStr,hospNum);
     ref(id);refByApt(d.apt);
-    if(HMERGE_OPTS[id] && !d.mergedSlave){ _gsBackupAuto('retorno do passeio '+apt); upd(); perguntarHMerge(id,d.apt,d.model,d.color,d.plate,d.guest,d.obs,usuario); return; }
     upd();closeOv();
     showToast('✅ Retorno registrado — Apt. '+apt);
     // v1.9.6.2 — LACUNA FECHADA: o retorno do passeio devolve o carro a uma vaga e
@@ -4473,7 +4419,6 @@ function saveV(id,apt,model,color,plate,guest,obs,isCheckin,usuario,saidaPrevist
   } else {
     _gsSincronizarHospPares(id);   // v1.9.7.0: invariante do merge também na edição
     ref(id);refByApt(d.apt);
-    if(HMERGE_OPTS[id] && !d.mergedSlave){ upd(); perguntarHMerge(id,d.apt,d.model,d.color,d.plate,d.guest,d.obs,usuario); return; }
     upd();closeOv();
   }
 }
@@ -4545,38 +4490,38 @@ window.trocarParaPequeno = function(id){
   const d = S[id]; if(!d) return;
   const apt=d.apt, hospedagem=d.hospedagem||'';
 
-  confirmarUsuario('reduzindo para carro pequeno', function(usuario){
-    const usuarioStr=usuario?(gsJunta(usuario.nome, usuario.cargo)):'';
-    let fica=id;
-    if(d.hmergeWith){
-      desfazHMerge(id, usuario);
-      S[id].size='small';
-      ref(id);
+  // v2.5.2.4 (Douglas, 28/12/2026): sem perguntar quem é e sem PIN — o histórico guarda hora, vaga e dispositivo
+  if(gsBloqueadoAteCarregar('reduzindo para carro pequeno')) return;
+  const usuario=null, usuarioStr='';
+  let fica=id;
+  if(d.hmergeWith){
+    desfazHMerge(id, usuario);
+    S[id].size='small';
+    ref(id);
+  } else {
+    const bId = id.endsWith('B') ? id : id.slice(0,-1)+'B';
+    const aId = bId.slice(0,-1)+'A';
+    const dA=S[aId], dB=S[bId];
+    const unidas = !!(dA && dB && (dB.mergedMaster || dA.mergedSlave) && (!dA.hospedagem || !hospedagem || dA.hospedagem===hospedagem));
+    if(unidas){
+      const carro={apt:d.apt, model:d.model, color:d.color, plate:d.plate, guest:d.guest, obs:d.obs||''};
+      const tdB=getTd(bId); if(tdB) tdB.rowSpan=1;
+      dA.mergedSlave=false; dA.mergedMaster=false; dA.status='free'; dA.apt=''; dA.model=''; dA.color=''; dA.plate=''; dA.guest=''; dA.obs=''; dA.size='small';
+      _gsLimparVinculoVaga(aId);   // v1.9.7.0: a vaga A fica LIVRE — não pode reter o GS
+      ref(aId);
+      dB.status='occupied'; dB.apt=carro.apt; dB.model=carro.model; dB.color=carro.color; dB.plate=carro.plate; dB.guest=carro.guest; dB.obs=carro.obs;
+      dB.hospedagem=hospedagem; dB.size='small'; dB.mergedMaster=false; dB.mergedSlave=false;
+      ref(bId);
+      fica=bId;
     } else {
-      const bId = id.endsWith('B') ? id : id.slice(0,-1)+'B';
-      const aId = bId.slice(0,-1)+'A';
-      const dA=S[aId], dB=S[bId];
-      const unidas = !!(dA && dB && (dB.mergedMaster || dA.mergedSlave) && (!dA.hospedagem || !hospedagem || dA.hospedagem===hospedagem));
-      if(unidas){
-        const carro={apt:d.apt, model:d.model, color:d.color, plate:d.plate, guest:d.guest, obs:d.obs||''};
-        const tdB=getTd(bId); if(tdB) tdB.rowSpan=1;
-        dA.mergedSlave=false; dA.mergedMaster=false; dA.status='free'; dA.apt=''; dA.model=''; dA.color=''; dA.plate=''; dA.guest=''; dA.obs=''; dA.size='small';
-        _gsLimparVinculoVaga(aId);   // v1.9.7.0: a vaga A fica LIVRE — não pode reter o GS
-        ref(aId);
-        dB.status='occupied'; dB.apt=carro.apt; dB.model=carro.model; dB.color=carro.color; dB.plate=carro.plate; dB.guest=carro.guest; dB.obs=carro.obs;
-        dB.hospedagem=hospedagem; dB.size='small'; dB.mergedMaster=false; dB.mergedSlave=false;
-        ref(bId);
-        fica=bId;
-      } else {
-        d.size='small'; d.mergedMaster=false; d.mergedSlave=false;
-        ref(id);
-      }
+      d.size='small'; d.mergedMaster=false; d.mergedSlave=false;
+      ref(id);
     }
-    ssz='small';
-    addHistorico(apt,'tornar_pequeno',fica,'Carro reduzido para vaga simples ('+fica+')',usuarioStr,hospedagem);
-    setTimeout(positionPilares, 150);
-    refByApt(apt);upd();closeOv();
-  });
+  }
+  ssz='small';
+  addHistorico(apt,'tornar_pequeno',fica,'Carro reduzido para vaga simples ('+fica+')',usuarioStr,hospedagem);
+  setTimeout(positionPilares, 150);
+  refByApt(apt);upd();closeOv();
 };
 
 // v2.4.7.4 (C): direções do "tornar grande" — frente/trás (A↔B do mesmo número) e lado (HMERGE_OPTS)
@@ -4613,44 +4558,44 @@ window.trocarParaGrande = function(id){
   const opcoes=_gsGrandeOpcoes(id);
   if(!opcoes.length){ showToast('Esta vaga não tem vaga vizinha para juntar.', 3500); closeOv(); return; }
 
-  confirmarUsuario('expandindo vaga', function(usuario){
-    const usuarioStr=usuario?(gsJunta(usuario.nome, usuario.cargo)):'';
+  // v2.5.2.4: sem perguntar quem é e sem PIN (só a direção)
+  if(gsBloqueadoAteCarregar('expandindo vaga')) return;
+  const usuario=null, usuarioStr='';
 
-    function aplicarOpcao(op){
-      // a escolha é conferida DE NOVO na hora (o outro tablet pode ter ocupado a vaga nesse meio-tempo)
-      if(!S[op.id] || S[op.id].status!=='free'){
-        const o=S[op.id]||{};
-        showToast('⛔ A vaga '+op.id+' está ocupada'+(o.apt?' (Apt. '+o.apt+')':'')+'. Nada foi mudado — libere a vaga antes.', 5000);
-        return;
-      }
-      if(op.tipo==='vertical'){
-        if(id.endsWith('B')){ S[id].status='free';S[id].apt='';S[id].size='small';S[id].mergedMaster=false;S[id].mergedSlave=false;_gsLimparVinculoVaga(id);ref(id); }
-        else { S[bId].mergedSlave=false; }
-        ssz='large';
-        if(id.endsWith('A')){ const dA=S[aId]; saveV(aId,dA.apt,dA.model,dA.color,dA.plate,dA.guest,dA.obs||''); S[aId].hospedagem=hospedagem; if(hospedagem&&S[bId]) S[bId].hospedagem=hospedagem;
-          addHistorico(apt,'tornar_grande',aId,'Carro expandido para vaga dupla ('+aId+'+'+bId+')',usuarioStr,hospedagem); return; }
-        S[aId].hospedagem=hospedagem;
-        saveV(aId,apt,model,color,plate,guest,obs);
-        if(hospedagem&&S[bId]) S[bId].hospedagem=hospedagem;
-        addHistorico(apt,'tornar_grande',aId,'Carro expandido para vaga dupla ('+aId+'+'+bId+')',usuarioStr,hospedagem);
-      } else {
-        aplicarHMerge(id,op.id,usuario); upd();closeOv();
-      }
+  function aplicarOpcao(op){
+    // a escolha é conferida DE NOVO na hora (o outro tablet pode ter ocupado a vaga nesse meio-tempo)
+    if(!S[op.id] || S[op.id].status!=='free'){
+      const o=S[op.id]||{};
+      showToast('⛔ A vaga '+op.id+' está ocupada'+(o.apt?' (Apt. '+o.apt+')':'')+'. Nada foi mudado — libere a vaga antes.', 5000);
+      return;
     }
+    if(op.tipo==='vertical'){
+      if(id.endsWith('B')){ S[id].status='free';S[id].apt='';S[id].size='small';S[id].mergedMaster=false;S[id].mergedSlave=false;_gsLimparVinculoVaga(id);ref(id); }
+      else { S[bId].mergedSlave=false; }
+      ssz='large';
+      if(id.endsWith('A')){ const dA=S[aId]; saveV(aId,dA.apt,dA.model,dA.color,dA.plate,dA.guest,dA.obs||''); S[aId].hospedagem=hospedagem; if(hospedagem&&S[bId]) S[bId].hospedagem=hospedagem;
+        addHistorico(apt,'tornar_grande',aId,'Carro expandido para vaga dupla ('+aId+'+'+bId+')',usuarioStr,hospedagem); return; }
+      S[aId].hospedagem=hospedagem;
+      saveV(aId,apt,model,color,plate,guest,obs);
+      if(hospedagem&&S[bId]) S[bId].hospedagem=hospedagem;
+      addHistorico(apt,'tornar_grande',aId,'Carro expandido para vaga dupla ('+aId+'+'+bId+')',usuarioStr,hospedagem);
+    } else {
+      aplicarHMerge(id,op.id,usuario); upd();closeOv();
+    }
+  }
 
-    // Mostra opções (sempre — mesmo com uma só)
-    const opHTML=opcoes.map((op,i)=>`
-      <button class="b2c ${op.livre?'amar':'tg-ocupada'}" id="tg-op-${i}" data-vaga="${op.id}" data-livre="${op.livre?1:0}" style="margin-bottom:6px${op.livre?'':';opacity:.75;border-style:dashed'}">${op.label}</button>`).join('');
-    mc.innerHTML=`
-      <div class="mt">🚐 Tornar grande — ${id}</div>
-      <div class="ms" style="margin-bottom:10px">Apt. ${apt} · Juntar com qual vaga? Nenhum outro carro é movido.</div>
-      ${opHTML}
-      <button class="b2t" onclick="closeOv()">Cancelar</button>`;
-    document.getElementById('ov').classList.add('on');
+  // Mostra opções (sempre — mesmo com uma só)
+  const opHTML=opcoes.map((op,i)=>`
+    <button class="b2c ${op.livre?'amar':'tg-ocupada'}" id="tg-op-${i}" data-vaga="${op.id}" data-livre="${op.livre?1:0}" style="margin-bottom:6px${op.livre?'':';opacity:.75;border-style:dashed'}">${op.label}</button>`).join('');
+  mc.innerHTML=`
+    <div class="mt">🚐 Tornar grande — ${id}</div>
+    <div class="ms" style="margin-bottom:10px">Apt. ${apt} · Juntar com qual vaga? Nenhum outro carro é movido.</div>
+    ${opHTML}
+    <button class="b2t" onclick="closeOv()">Cancelar</button>`;
+  document.getElementById('ov').classList.add('on');
 
-    opcoes.forEach((op,i)=>{
-      document.getElementById('tg-op-'+i).onclick=function(){ aplicarOpcao(op); };
-    });
+  opcoes.forEach((op,i)=>{
+    document.getElementById('tg-op-'+i).onclick=function(){ aplicarOpcao(op); };
   });
 };
 
