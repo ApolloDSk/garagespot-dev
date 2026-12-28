@@ -171,6 +171,14 @@ html.font-large{zoom:1.13}
 .attach-empty{font-size:10px;color:#bbb;font-style:italic}
 /* MERGE HORIZONTAL (4B-7B) — vaga coberta some */
 .hmerge-hidden{display:none !important}
+/* v2.5.2.2: VAGA TOCADA — moldura por DENTRO da célula (camada própria), por isso aparece inteira dos 4 lados:
+   a borda antiga era `outline` por fora e as vagas vizinhas a cobriam. Uma vaga por vez; some ao fechar a janela.
+   .vaga-segura = a mesma moldura engrossando enquanto o dedo segura para arrastar. Cor em --vaga-sel. */
+:root{--vaga-sel:#15803D}   /* verde — escolha do Douglas, 28/12/2026 */
+.vaga-sel::after,.vaga-segura::after{content:'';position:absolute;inset:0;border:4px solid var(--vaga-sel);border-radius:3px;pointer-events:none;z-index:3;box-sizing:border-box}
+.vaga-sel .id-lbl.occ,.vaga-segura .id-lbl.occ{top:6px;left:7px}   /* a moldura não cobre o nome da vaga */
+.vaga-segura::after{animation:vaga-segura .8s ease forwards}
+@keyframes vaga-segura{from{border-width:0}to{border-width:6px}}
 .drag-src{
   opacity:0.55;
   outline:3px solid #E65100 !important;
@@ -1818,7 +1826,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.5.2.1';
+const GS_VERSION = 'v2.5.2.2';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -2960,6 +2968,7 @@ function buildTable(){
 
 // Reconstrói a tabela preservando o estado S (usado na rotação)
 function rebuildTable(){
+  try{ gsReporDadosDoCarro('redesenho do mapa'); }catch(e){}   // v2.5.2.2
   const tbl=document.getElementById('gtable');
   tbl.innerHTML='';
   buildTable();
@@ -3006,6 +3015,9 @@ function isDup(apt){
   if(!apt) return false;
   let count=0;
   Object.entries(S).forEach(([id,d])=>{
+    // v2.5.2.2: a 2ª célula do carro grande de LADO é o MESMO carro — contava dobrado e o carro ficava laranja, "duplicidade"
+    const par=d.hmergeWith?S[d.hmergeWith]:null;
+    if(par && par.hmergeWith===id && par.status==='occupied' && par.hospedagem===d.hospedagem && parseInt(id)>parseInt(d.hmergeWith)) return;
     if(d.status==='occupied' && d.apt===apt && !d.mergedSlave) count++;
   });
   // count=1 → apenas um carro (mesmo que ocupe 2 células via merge)
@@ -3105,6 +3117,7 @@ function ref(id){
   // a mais e tudo à direita "andava" uma vaga NA TELA — o 384 aparecia na 9B e uma cópia do 241 na
   // 7B (05/12, 22:20). O servidor não registrou movimento nenhum: era só o desenho.
   if(_gsHmergeCoberta(id)) td.classList.add('hmerge-hidden');
+  if(_gsVagaSel===id) td.classList.add('vaga-sel');   // v2.5.2.2: o redesenho não apaga a marca da vaga tocada
   // v2.5.2.1: o destaque da pesquisa sobrevive ao redesenho da vaga (mesmo motivo da linha acima)
   if(typeof _buscaDest!=='undefined' && _buscaDest && _buscaDest.ids[id]) td.classList.add('gs-busca-hit');
   if(id.endsWith('B')&&!FIXED.has(id)) td.rowSpan=d.mergedMaster?2:1;
@@ -3601,20 +3614,19 @@ function attachDrag(){
 
     function beginHold(x,y){
       if(!S[id]||S[id].status==='free') return;
-      // Feedback visual: borda que vai crescendo durante o hold
-      el.style.transition='outline-width .9s ease';
-      el.style.outline='0px solid #E65100';
-      el.style.outlineOffset='-2px';
-      requestAnimationFrame(()=>{ el.style.outline='4px solid #E65100'; });
+      // Feedback visual: moldura que vai crescendo durante o hold. v2.5.2.2: por CLASSE — antes a borda era
+      // posta num requestAnimationFrame que rodava DEPOIS de o dedo já ter soltado (toque rápido) e ficava presa.
+      if(holdTimer){ clearTimeout(holdTimer); holdTimer=null; }
+      el.classList.add('vaga-segura');
       holdTimer=setTimeout(()=>{
         holdTimer=null;
-        el.style.transition='';el.style.outline='';el.style.outlineOffset='';
+        el.classList.remove('vaga-segura');
         startDrag(id,x,y);
       },800);
     }
     function cancelHold(){
       if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}
-      el.style.transition='';el.style.outline='';el.style.outlineOffset='';
+      el.classList.remove('vaga-segura');
     }
 
     el._dragMD = function(e){
@@ -3673,7 +3685,47 @@ const HMERGE_OPTS = {
   '4B': ['3B','5B'],
   '5B': ['4B','6B'],
   '6B': ['5B'],
+  // v2.5.2.2 (Douglas, 28/12/2026): a fileira A tem a MESMA função da B — são as mesmas linhas de vagas
+  '3A': ['4A'],
+  '4A': ['3A','5A'],
+  '5A': ['4A','6A'],
+  '6A': ['5A'],
 };
+
+// ── v2.5.2.2 — OS DADOS DO CARRO NÃO SE PERDEM NA VAGA GRANDE ─────────────
+const GS_CAMPOS_CARRO=['model','color','plate','guest','obs'];
+function _gsCopiarCarro(de, para){ if(de && para) GS_CAMPOS_CARRO.forEach(function(c){ para[c]=de[c]||''; }); }
+// Repõe pela HOSPEDAGEM (que nunca perdeu os dados: a edição grava nos dois lugares). Só mexe quando:
+//   • a vaga/passeio está sem modelo E sem cor (os dois são obrigatórios no check-in: vazio = perdido); ou
+//   • é uma das duas células de um carro grande de LADO e difere da hospedagem.
+// Exige hospedagem ATIVA e o MESMO apartamento — vaga com o GS de outro carro segue para o reparo próprio.
+function gsReporDadosDoCarro(origem){
+  const feitas=[];
+  // a conferência das duas células só na abertura/restauração: no meio de um recebimento a vaga pode chegar antes da hospedagem
+  const conferirPares = origem!=='redesenho do mapa' && origem!=='recebido do servidor';
+  try{
+    const repor=function(alvo, gs, grandeLado, rotulo){
+      const h=gs?HOSPEDAGENS[gs]:null;
+      if(!alvo || !h || h.checkout_ts || (!h.model && !h.color) || String(h.apt||'')!==String(alvo.apt||'')) return;
+      const vazio=!alvo.model && !alvo.color;
+      const difere=conferirPares && grandeLado && GS_CAMPOS_CARRO.some(function(c){ return String(alvo[c]||'')!==String(h[c]||''); });
+      if(!vazio && !difere) return;
+      _gsCopiarCarro(h, alvo); feitas.push({onde:rotulo, gs:gs, vazio:vazio});
+    };
+    Object.keys(S).forEach(function(k){
+      const d=S[k]; if(!d || d.status!=='occupied') return;
+      const p=d.hmergeWith?S[d.hmergeWith]:null;
+      repor(d, d.hospedagem, !!(p && p.hmergeWith===k && p.hospedagem===d.hospedagem), 'vaga '+k);
+    });
+    Object.keys(PASSEIO).forEach(function(g){ const d=PASSEIO[g]; repor(d, d && d.hospedagem, false, 'passeio'); });
+    if(feitas.length){
+      saveData();
+      addLogSistema('Dados do carro repostos pela hospedagem: '+feitas.map(function(f){ return f.onde+' ('+f.gs+')'; }).join(', ')+(origem?' — '+origem:''),
+        { aud:true, acao:'dados_carro_repostos', alvo:feitas.map(function(f){ return f.gs; }).join(','), origem:'automatico' });
+    }
+  }catch(e){ console.warn('[DADOS DO CARRO] reposição:', e && e.message); }
+  return feitas;
+}
 
 // Aplica merge horizontal: id ocupa colspan=2, alvo some
 function aplicarHMerge(id, alvoId, usuario){
@@ -3687,6 +3739,9 @@ function aplicarHMerge(id, alvoId, usuario){
   // v1.9.7.0: a célula que passa a OCUPAR carrega o GS. Sem isto ela herdava um
   // GS obsoleto de uma ocupação anterior — ou nenhum, e o anexo virava órfão.
   S[alvoId].hospedagem = (S[id] && S[id].hospedagem) || '';
+  // v2.5.2.2: e carrega o CARRO INTEIRO. Só o apto ia; ao redesenhar o mapa (girar, reabrir, outro tablet) quem
+  // aparece é sempre a célula da ESQUERDA — se ela era a coberta, o carro surgia sem modelo, cor e placa.
+  _gsCopiarCarro(S[id], S[alvoId]);
   tdSrc.colSpan = 2;
   tdAlvo.classList.add('hmerge-hidden');
   ref(id);
@@ -3703,6 +3758,10 @@ function aplicarHMerge(id, alvoId, usuario){
 function desfazHMerge(id, usuario){
   const alvoId = S[id]?.hmergeWith;
   if(!alvoId) return;
+  // v2.5.2.2: quem fica é `id`, que pode ser a célula que estava coberta — recebe o que faltar da parceira
+  // ANTES de ela ser liberada; e a liberada fica vazia de verdade (guardava o carro antigo).
+  if(S[alvoId] && S[id] && !S[id].model && !S[id].color) _gsCopiarCarro(S[alvoId], S[id]);
+  if(S[alvoId]){ _gsCopiarCarro({}, S[alvoId]); S[alvoId].size='small'; }
   const tdSrc = getTd(id);
   const tdAlvo = getTd(alvoId);
   if(tdSrc) tdSrc.colSpan = 1;
@@ -3738,9 +3797,9 @@ function perguntarHMerge(id, apt, model, color, plate, guest, obs, usuario){
   // Monta opções com info da vaga A atrás
   const opcoesHTML = livres.map(v=>{
     const num = v.slice(0,-1);
-    const aId = num+'A';
+    const ehA = v.endsWith('A'), aId = num+(ehA?'B':'A');   // v2.5.2.2: na fileira A, quem está na frente é a B
     const aInfo = S[aId]&&S[aId].status==='occupied'
-      ? `· Apt. <strong>${S[aId].apt}</strong> atrás`
+      ? `· Apt. <strong>${S[aId].apt}</strong> ${ehA?'na frente':'atrás'}`
       : '';
     const lado = (parseInt(v) > parseInt(id)) ? 'direita' : 'esquerda';
     return `<button class="b2c amar" id="hm-${v}" style="margin-bottom:6px">
@@ -3761,6 +3820,14 @@ function perguntarHMerge(id, apt, model, color, plate, guest, obs, usuario){
       upd();closeOv();
     };
   });
+}
+
+// v2.5.2.2 — VAGA TOCADA: uma só por vez. Marcar a nova desmarca a anterior; fechar a janela limpa.
+let _gsVagaSel='';
+function gsMarcarVaga(id){
+  _gsVagaSel=id||'';
+  document.querySelectorAll('.vaga-sel').forEach(function(e){ if(e.dataset.id!==_gsVagaSel) e.classList.remove('vaga-sel'); });
+  const td=_gsVagaSel?getTd(_gsVagaSel):null; if(td) td.classList.add('vaga-sel');
 }
 
 function clkV(id){
@@ -3799,6 +3866,8 @@ function clkV(id){
   } else {
     showMenu(id);
   }
+  // só fica marcada se a ação abriu uma janela — é o fechamento dela que desmarca
+  gsMarcarVaga(document.getElementById('ov').classList.contains('on') ? id : '');
 }
 
 let _clkVUsuario = null;
@@ -3857,6 +3926,7 @@ function _clkVRotear(id, apt, usuario){
       // para o vínculo dos anexos (h_<gs>) seguir o carro no retorno.
       if(dd.hospedagem && S[id]) S[id].hospedagem=dd.hospedagem;
       delete PASSEIO[gs];
+      ssz='small';   // v2.5.2.2: volta numa vaga só; o tamanho escolhido para OUTRO carro não vale aqui
       saveV(id,apt,dd.model,dd.color,dd.plate,dd.guest,dd.obs||'',false,usuario);
       closeOv();
     };
@@ -4332,6 +4402,16 @@ function saveV(id,apt,model,color,plate,guest,obs,isCheckin,usuario,saidaPrevist
   d.apt=String(apt||'');d.model=String(model||'');d.color=String(color||'');
   d.plate=String(plate||'');d.guest=String(guest||'');d.obs=String(obs||'');d.status='occupied';
   if(id.endsWith('A')){
+    // v2.5.2.2: `ssz` é a escolha da ÚLTIMA janela de tamanho e pode ter sobrado de outro carro. Vaga dupla NUNCA
+    // passa por cima de quem está na B: até a v2.4.7.5, depois de um "tornar grande", o próximo retorno de passeio
+    // para uma A tomava a B ocupada e apagava de lá o carro do outro hóspede.
+    if(ssz==='large'){
+      const _bG=S[id.slice(0,-1)+'B'];
+      if(_bG && _bG.status==='occupied' && !(_bG.mergedMaster && _bG.hospedagem===d.hospedagem)){
+        ssz='small';
+        try{ showToast('A vaga '+id.slice(0,-1)+'B está ocupada — o carro ficou só na '+id+'.',4500); }catch(e){}
+      }
+    }
     d.size=ssz;
     if(ssz==='large'){
       const bId=id.slice(0,-1)+'B';
@@ -4358,7 +4438,7 @@ function saveV(id,apt,model,color,plate,guest,obs,isCheckin,usuario,saidaPrevist
     saveHospedagens();
     iniciarHistorico(apt,id,numH,usuarioStr);
     ref(id);refByApt(d.apt);
-    if(HMERGE_OPTS[id]){ upd(); perguntarHMerge(id,d.apt,d.model,d.color,d.plate,d.guest,d.obs,usuario); return; }
+    if(HMERGE_OPTS[id] && !d.mergedSlave){ _gsBackupAuto('check-in '+numH, {completo:true}); upd(); perguntarHMerge(id,d.apt,d.model,d.color,d.plate,d.guest,d.obs,usuario); return; }   // v2.5.2.2: vaga dupla de frente não pergunta o lado
     upd();closeOv();
     showToast('✅ Check-in registrado — Hospedagem '+numH);
     // v1.9.5.4: TODO check-in usa cadência COMPLETA — inclusive este, o clássico
@@ -4381,7 +4461,7 @@ function saveV(id,apt,model,color,plate,guest,obs,isCheckin,usuario,saidaPrevist
     _gsSincronizarHospPares(id);   // v1.9.7.0: invariante do merge também no retorno
     addHistorico(apt,'retorno_passeio',id,'',usuarioStr,hospNum);
     ref(id);refByApt(d.apt);
-    if(HMERGE_OPTS[id]){ upd(); perguntarHMerge(id,d.apt,d.model,d.color,d.plate,d.guest,d.obs,usuario); return; }
+    if(HMERGE_OPTS[id] && !d.mergedSlave){ _gsBackupAuto('retorno do passeio '+apt); upd(); perguntarHMerge(id,d.apt,d.model,d.color,d.plate,d.guest,d.obs,usuario); return; }
     upd();closeOv();
     showToast('✅ Retorno registrado — Apt. '+apt);
     // v1.9.6.2 — LACUNA FECHADA: o retorno do passeio devolve o carro a uma vaga e
@@ -4391,7 +4471,7 @@ function saveV(id,apt,model,color,plate,guest,obs,isCheckin,usuario,saidaPrevist
   } else {
     _gsSincronizarHospPares(id);   // v1.9.7.0: invariante do merge também na edição
     ref(id);refByApt(d.apt);
-    if(HMERGE_OPTS[id]){ upd(); perguntarHMerge(id,d.apt,d.model,d.color,d.plate,d.guest,d.obs,usuario); return; }
+    if(HMERGE_OPTS[id] && !d.mergedSlave){ upd(); perguntarHMerge(id,d.apt,d.model,d.color,d.plate,d.guest,d.obs,usuario); return; }
     upd();closeOv();
   }
 }
@@ -5126,6 +5206,8 @@ function showEdit(id, fromPasseio){
           const aId=id.slice(0,-1)+'A';
           if(S[aId]){S[aId].apt=novoApt;S[aId].model=model;S[aId].color=color;S[aId].plate=plate;S[aId].guest=guest;S[aId].obs=obs;}
         }
+        // v2.5.2.2: carro grande de lado — as duas células mudam juntas
+        const _hmE=S[id].hmergeWith; if(_hmE && S[_hmE] && S[_hmE].hmergeWith===id){ S[_hmE].apt=novoApt; _gsCopiarCarro(obj, S[_hmE]); }
       }
       // 2) Aplicar na HOSPEDAGEM (fonte de verdade do PDF/nome) + data de saída
       if(hosp){
@@ -5742,12 +5824,12 @@ function executarRestore(){
     if(rbtn) rbtn.querySelectorAll('.restore').forEach(b=>b.remove());
     addLogSistema('Mapa restaurado do backup de '+fmtTs(data.ts), {aud:true, acao:'mapa_restaurado', alvo:fmtTs(data.ts)});
     upd(); saveData(); closeOv();
-    try{ gsRepararVagasVizinhas('mapa restaurado'); }catch(e){}   // v2.4.2.2 (Bloco A)
+    try{ gsRepararVagasVizinhas('mapa restaurado'); gsReporDadosDoCarro('mapa restaurado'); }catch(e){}   // v2.4.2.2 (Bloco A)
   }catch(e){ closeOv(); }
 }
 
 function showM(h){if(typeof _gestaoVoltarSoltoTirar==='function')_gestaoVoltarSoltoTirar();document.getElementById('mc').innerHTML=h;document.getElementById('ov').classList.add('on');}
-window.closeOv=function(){document.getElementById('ov').classList.remove('on');document.getElementById('mc').innerHTML='';if(typeof _gestaoVoltarSoltoTirar==='function')_gestaoVoltarSoltoTirar();if(typeof _gestaoEsconderBack==='function')_gestaoEsconderBack();if(typeof _gestaoPararVoltar==='function')_gestaoPararVoltar();};
+window.closeOv=function(){try{gsMarcarVaga('');}catch(e){}document.getElementById('ov').classList.remove('on');document.getElementById('mc').innerHTML='';if(typeof _gestaoVoltarSoltoTirar==='function')_gestaoVoltarSoltoTirar();if(typeof _gestaoEsconderBack==='function')_gestaoEsconderBack();if(typeof _gestaoPararVoltar==='function')_gestaoPararVoltar();};
 
 // Parte 4 v1.9.4.6: botão flutuante "← Gestão" persistente (sobrevive a re-renders do #mc)
 // mostrado enquanto uma opção de Gestão está aberta; retorna ao menu principal de Gestão.
@@ -15747,7 +15829,7 @@ async function _gsAplicarBackup(obj, origem){
     (res.turnos ? ', turnos restaurados' : '') +
     (res.pinGestor ? ', PIN do gestor restaurado' : ''),
     {aud:true, acao:'dados_importados', alvo:String(origem||'arquivo')}); } catch(e){}
-  try { gsRepararVagasVizinhas('restauração (' + (origem||'arquivo') + ')'); } catch(e){}   // v2.4.2.2 (Bloco A)
+  try { gsRepararVagasVizinhas('restauração (' + (origem||'arquivo') + ')'); gsReporDadosDoCarro('restauração (' + (origem||'arquivo') + ')'); } catch(e){}   // v2.4.2.2 (Bloco A)
   return res;
 }
 
@@ -16001,7 +16083,7 @@ async function _gsSubstituirPorBackup(obj, origem){
     + res.hospedagens + ' hosp., ' + res.usuarios + ' func., ' + res.vistorias + ' vist., '
     + res.anexosItens + ' anexos, ' + res.mapaVagas + ' vaga(s) ocupada(s)',
     {aud:true, acao:'dados_substituidos', alvo:String(origem||'arquivo')}); }catch(e){}
-  try{ gsRepararVagasVizinhas('restauração substituir (' + (origem||'arquivo') + ')'); }catch(e){}   // v2.4.2.2 (Bloco A)
+  try{ gsRepararVagasVizinhas('restauração substituir (' + (origem||'arquivo') + ')'); gsReporDadosDoCarro('restauração substituir (' + (origem||'arquivo') + ')'); }catch(e){}   // v2.4.2.2 (Bloco A)
   return res;
 }
 
@@ -27700,6 +27782,7 @@ function _gsSyncRedesenhar(m){
   let ocupado = false;
   try{ ocupado = !!dragState || !!(document.getElementById('move-banner') && document.getElementById('move-banner').classList.contains('on')); }catch(e){}
   if(ocupado){ _gsSync.redesenhoPendente = m; setTimeout(function(){ const q = _gsSync.redesenhoPendente; if(q){ _gsSync.redesenhoPendente = null; _gsSyncRedesenhar(q); } }, 700); return; }
+  try{ if(Object.keys(m.vagas).length) gsReporDadosDoCarro('recebido do servidor'); }catch(e){}   // v2.5.2.2
   try{
     if(m.rebuild){ rebuildTable(); try{ if(typeof positionPilares === 'function') setTimeout(positionPilares, 50); }catch(e){} }
     else Object.keys(m.vagas).forEach(function(id){ try{ if(S[id]) ref(id); }catch(e){} });
@@ -28217,7 +28300,7 @@ async function _gsSyncBaixarNaTela(){
   showM('<div class="mt">⬇️ Baixar dados do servidor</div><div class="ms" id="srv-bx-ms">Baixando…</div>' +
     '<div style="font-size:11px;color:#888">As fotos e os documentos das hospedagens ativas descem depois, pela fila de arquivos.</div>');
   const r = await _gsSyncAdotar('baixar', function(n, tab){ const ms = document.getElementById('srv-bx-ms'); if(ms) ms.textContent = 'Baixando ' + tab + '… (' + n + ' registro(s))'; });
-  if(r.ok){ try{ gsRepararVagasVizinhas('baixar dados do servidor'); }catch(e){} }   // v2.4.2.2 (Bloco A)
+  if(r.ok){ try{ gsRepararVagasVizinhas('baixar dados do servidor'); gsReporDadosDoCarro('baixar dados do servidor'); }catch(e){} }   // v2.4.2.2 (Bloco A)
   showM('<div class="mt">⬇️ Baixar dados do servidor</div>' +
     '<div class="ms" style="font-weight:700;color:' + (r.ok ? '#0F6E56' : '#A32D2D') + '">' +
     (r.ok ? '✅ ' + r.total + ' registro(s) baixado(s). Este dispositivo passa a sincronizar.' : '⚠️ ' + _vtEsc(r.erro || 'não concluído')) + '</div>' +
@@ -32561,7 +32644,7 @@ Promise.resolve(true).then(async (ativo)=>{
       try { _gsMigrarPasseioParaGs(); } catch(e){ console.warn('[MIG passeio] pós-init:', e); }
       try { _gsMigrarRecargaGs(); } catch(e){ console.warn('[MIG recarga] pós-init:', e); }
       // v2.4.2.2 (Bloco A): vagas contaminadas pelo defeito da vizinha A/B — depois dos dados em memória
-      try { gsRepararVagasVizinhas('abertura'); } catch(e){ console.warn('[REPARO VIZINHA] abertura:', e); }
+      try { gsRepararVagasVizinhas('abertura'); gsReporDadosDoCarro('abertura'); } catch(e){ console.warn('[REPARO VIZINHA] abertura:', e); }
       // v1.9.8.0: rascunho de check-in já concluído sai em silêncio (regra do
       // Douglas: o rascunho morre quando o GS nasce). Depende de HOSPEDAGENS já
       // estar carregado — por isso aqui, e não antes.
