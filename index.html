@@ -1826,7 +1826,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.5.2.4';
+const GS_VERSION = 'v2.5.2.5';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -3549,8 +3549,7 @@ function executarMove(ms, destId, usuario){
   }
 
   // v2.5.2.4: vai direto para a vaga em que foi solto, sempre numa vaga só (a A perguntava pequeno/grande). Quem quiser
-  // juntar usa "Tornar grande" depois; carro que estava em duas vagas avisa que ficou em uma.
-  const eraGrande = ms.size==='large' || !!src.hmergeWith || !!src.mergedMaster || !!src.mergedSlave;
+  // juntar usa "Tornar grande" depois (28/12: sem aviso, pedido do Douglas).
   desfazOrigem();
   ssz='small';
   if(hospedagem) S[destId].hospedagem=hospedagem;
@@ -3558,7 +3557,6 @@ function executarMove(ms, destId, usuario){
   addHistorico(ms.apt,'movimentacao_vaga',destId,'Movido de '+ms.id+' para '+destId,usuarioStr,hospedagem);
   _gsBackupAuto('movimentação de vaga '+ms.id+'→'+destId);   // v1.9.6.3
   refByApt(ms.apt);upd();_refrescarRecargaTodos();setTimeout(positionPilares,150);
-  if(eraGrande) showToast('O carro ficou só na '+destId+'. Para juntar de novo, toque nele e em "Tornar grande".',4500);
 }
 
 // Parte 2 v1.9.4.4: após qualquer movimentação (drag&drop) re-renderiza o ícone de
