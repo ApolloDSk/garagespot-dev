@@ -320,9 +320,15 @@ html.font-large{zoom:1.13}
 .nav-btn{flex:1;padding:7px 4px;font-size:11px;font-weight:700;border:none;border-radius:6px;background:none;color:#555;cursor:pointer;font-family:inherit;transition:background .15s,color .15s;white-space:nowrap}
 .nav-btn:active{background:#f5f4f0}
 .nav-btn.nav-active{background:var(--cp);color:#fff}
+/* v2.6.0.0: com a aba Reservas são 5; no celular o ícone vai para cima do nome, senão o texto encosta na borda */
+@media(max-width:480px){.navbar.nav-5 .nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 1px;font-size:11px;min-height:46px}.navbar.nav-5 .nav-btn .gi{margin:0}}
 
 /* ── PAINEL DO DIA ── */
 .painel-wrap{flex:1;min-height:0;overflow-y:auto;background:#fff;border:1px solid #ccc;border-radius:9px;padding:10px}
+/* v2.6.0.0: módulo Reservas — página própria (www/reservas/), aberta só quando a aba é tocada */
+.reservas-wrap{flex:1;min-height:0;background:#fff;border:1px solid #ccc;border-radius:9px;overflow:hidden;position:relative}
+.reservas-wrap iframe{position:absolute;inset:0;top:0;left:0;width:100%;height:100%;border:0;display:block}
+.reservas-aviso{padding:24px 16px;text-align:center;font-size:14px;color:#52525B;line-height:1.5}
 .painel-sec{margin-bottom:16px}
 .painel-sec-title{font-size:10px;font-weight:700;color:var(--cp);border-bottom:2px solid var(--cp-lt);padding-bottom:3px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
 .painel-stat-row{display:flex;gap:6px;margin-bottom:8px}
@@ -1292,7 +1298,8 @@ function gsIconizar(raiz){
   <!-- NAVBAR -->
   <div class="navbar" id="navbar">
     <button class="nav-btn nav-active" id="nav-painel" onclick="navTo('painel')"><svg class="gi" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Painel</button>
-    <button class="nav-btn" id="nav-mapa" onclick="navTo('mapa')"><svg class="gi" aria-hidden="true"><use href="#i-map"/></svg>Mapa</button>
+    <button class="nav-btn" id="nav-mapa" onclick="navTo('mapa')"><svg class="gi" aria-hidden="true"><use href="#i-map"/></svg><span id="nav-mapa-tx">Mapa</span></button>
+    <button class="nav-btn" id="nav-reservas" onclick="navTo('reservas')" style="display:none"><svg class="gi" aria-hidden="true"><use href="#i-calendar"/></svg>Reservas</button>
     <button class="nav-btn" id="nav-recarga" onclick="navTo('recarga')"><svg class="gi" aria-hidden="true"><use href="#i-bolt"/></svg>Recarga</button>
     <button class="nav-btn" id="nav-gestao" onclick="navTo('gestao')"><svg class="gi" aria-hidden="true"><use href="#i-settings"/></svg>Gestão</button>
   </div>
@@ -1349,6 +1356,7 @@ function gsIconizar(raiz){
     </div>
     <div class="painel-wrap" id="painel-wrap" style="display:none"></div>
     <div class="painel-wrap" id="recarga-wrap" style="display:none;padding:10px"></div>
+    <div class="reservas-wrap" id="reservas-wrap" style="display:none"></div>
 </div>
 
 <!-- v1.9.4.1.3: overlay reusável para expansão dos agrupadores do Painel -->
@@ -1826,7 +1834,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.5.2.5';
+const GS_VERSION = 'v2.6.0.0';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -7407,7 +7415,7 @@ function navTo(v){
   // Parte 3 v1.9.4.6: lupa de busca só aparece na aba Mapa (função de mapa)
   const _bb=document.getElementById('busca-btn'); if(_bb) _bb.style.display = (v==='mapa') ? '' : 'none';
   if(v==='gestao'){ showGestaoMenu(); return; }
-  ['mapa','painel','recarga'].forEach(n=>{
+  ['mapa','painel','recarga','reservas'].forEach(n=>{
     const btn=document.getElementById('nav-'+n); if(btn) btn.classList.toggle('nav-active',n===v);
   });
   const nb=document.getElementById('nav-gestao'); if(nb) nb.classList.remove('nav-active');
@@ -7417,6 +7425,8 @@ function navTo(v){
   if(gi) gi.style.display=v==='mapa'?'':'none';
   if(pw) pw.style.display=v==='painel'?'':'none';
   if(rw) rw.style.display=v==='recarga'?'':'none';
+  const rs=document.getElementById('reservas-wrap'); if(rs) rs.style.display=v==='reservas'?'':'none';
+  if(v==='reservas') gsReservasAbrir();
   if(v==='painel') renderPainelDia();
   if(v==='recarga') renderTelaRecarga();
   if(v==='mapa') setTimeout(positionPilares,100);
@@ -8802,7 +8812,50 @@ let MODULOS = {recarga:true};
 const MODULOS_LS = 'garagespot_modulos';
 function loadModulos(){ try{const m=localStorage.getItem(MODULOS_LS);if(m) MODULOS=Object.assign({recarga:true},JSON.parse(m)||{});}catch(e){} }
 function saveModulos(){ try{localStorage.setItem(MODULOS_LS,JSON.stringify(MODULOS));}catch(e){} }
+// ── MÓDULO RESERVAS (v2.6.0.0, 1ª parte) ──────────────────────────────────
+// O Reserva de Garagem entra como PÁGINA PRÓPRIA (www/reservas/, gerada por scripts/atualizar-reservas.mjs) dentro da aba:
+// regras idênticas às do app separado, sem nome de função ou estilo se misturando com os da garagem, e nada é baixado
+// enquanto a aba não é aberta. Nesta parte os dados ficam SÓ neste dispositivo (ainda não passam pelo servidor).
+// No DEV publicado fica disponível direto; no hotel, só com 'reservas' liberado para a empresa E ligado na Gestão.
+function gsReservasDev(){
+  try{ return window.__gsReservasDev === true || String(location.href||'').toLowerCase().indexOf('garagespot-dev') >= 0; }catch(e){ return false; }
+}
+function gsReservasLiberado(){ return gsReservasDev() || gsModuloLiberado('reservas'); }
+function gsReservasLigado(){
+  if(!gsReservasLiberado()) return false;
+  return gsReservasDev() ? MODULOS.reservas !== false : MODULOS.reservas === true;
+}
+function gsReservasAbrir(){
+  const w=document.getElementById('reservas-wrap'); if(!w || w.querySelector('iframe')) return;
+  w.innerHTML='<div class="reservas-aviso" id="reservas-aviso">Abrindo as reservas…</div>';
+  const f=document.createElement('iframe');
+  f.id='reservas-quadro'; f.title='Reservas de garagem';
+  f.src='reservas/index.html?v='+encodeURIComponent(GS_VERSION);
+  f.onload=function(){
+    let ok=false;
+    try{ ok=!!f.contentWindow.garantirPDFJS; }catch(e){}
+    const a=document.getElementById('reservas-aviso');
+    if(ok){
+      if(a) a.remove();
+      // toque aqui dentro também conta: sem isto o app se acharia parado e trocaria de versão no meio do uso
+      ['pointerdown','keydown'].forEach(function(t){ f.contentWindow.addEventListener(t,_gsMarcarToque,{passive:true}); });
+      return;
+    }
+    f.remove();
+    w.innerHTML='<div class="reservas-aviso">Não foi possível abrir as reservas agora. Confira a internet e tente de novo.<br><button class="b2s azul" style="max-width:260px;margin:14px auto 0" onclick="gsReservasTentarDeNovo()">Tentar de novo</button></div>';
+  };
+  w.appendChild(f);
+}
+function gsReservasTentarDeNovo(){ const w=document.getElementById('reservas-wrap'); if(w) w.innerHTML=''; gsReservasAbrir(); }
+function _gsReservasOcupado(){
+  try{ const f=document.getElementById('reservas-quadro'); return !!(f && f.contentWindow.gsResOcupado && f.contentWindow.gsResOcupado()); }catch(e){ return false; }
+}
 function applyModulos(){
+  const _rsOn=gsReservasLigado(), btnRs=document.getElementById('nav-reservas'), txM=document.getElementById('nav-mapa-tx');
+  if(btnRs) btnRs.style.display=_rsOn?'':'none';
+  document.getElementById('navbar')?.classList.toggle('nav-5',_rsOn);
+  if(txM) txM.textContent=_rsOn?'Garagem':'Mapa';   // decisão de 28/10: "Garagem" no lugar de "Mapa"; módulo desligado = app como antes
+  if(!_rsOn && document.getElementById('reservas-wrap')?.style?.display==='') navTo('painel');
   const btnR=document.getElementById('nav-recarga');
   const _rcOn=MODULOS.recarga && (typeof gsModuloLiberado!=='function' || gsModuloLiberado('recarga'));   // v2.5.0.0: liberado ⊇ ligado
   if(btnR) btnR.style.display=_rcOn?'':'none';
@@ -21741,7 +21794,7 @@ function showConfiguracoesSistema(){
       </div>
       ${_togSwitch('tog-recarga', MODULOS.recarga, "MODULOS.recarga=this.checked;saveModulos();_gsBackupAuto('módulos');applyModulos();const sp=this.nextElementSibling;sp.style.background=this.checked?'#0F6E56':'#ccc';sp.children[0].style.left=this.checked?'23px':'3px';showToast('Recarga '+(this.checked?'ativada':'desativada'))")}
     </div>
-    ${gsModuloLiberado('reservas')?`<div id="cfg-mod-reservas" style="display:flex;align-items:center;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #f0ede8"><div><div style="font-size:13px;font-weight:600">📅 Reservas</div><div style="font-size:11px;color:#999;margin-top:2px">Em construção (Fase 4) — ligar ainda não muda nada</div></div>${_togSwitch('tog-reservas', !!MODULOS.reservas, "MODULOS.reservas=this.checked;saveModulos();_gsBackupAuto('módulos');const sp=this.nextElementSibling;sp.style.background=this.checked?'#0F6E56':'#ccc';sp.children[0].style.left=this.checked?'23px':'3px'")}</div>`:''}
+    ${gsReservasLiberado()?`<div id="cfg-mod-reservas" style="display:flex;align-items:center;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #f0ede8"><div><div style="font-size:13px;font-weight:600">📅 Reservas</div><div style="font-size:11px;color:#999;margin-top:2px">Em construção: por enquanto os dados ficam só neste dispositivo</div></div>${_togSwitch('tog-reservas', gsReservasLigado(), "MODULOS.reservas=this.checked;saveModulos();_gsBackupAuto('módulos');applyModulos();const sp=this.nextElementSibling;sp.style.background=this.checked?'#0F6E56':'#ccc';sp.children[0].style.left=this.checked?'23px':'3px';showToast('Reservas '+(this.checked?'ativada':'desativada'))")}</div>`:''}
     ${gsModuloLiberado('recarga')?`<div class="gestao-menu-item" onclick="_gestaoAbrir('showRecargaCfg')" style="margin-top:8px">⚡ <span>Configurações de recarga</span></div>`:''}
     <div style="font-size:11px;color:#aaa;margin-top:10px;padding:0 2px;line-height:1.5">Módulo desativado oculta o botão da barra. Os dados são preservados.</div>
     <div class="gestao-menu-sep" style="margin-top:14px">Horários da empresa</div>
@@ -29570,6 +29623,7 @@ function _gsAppOcioso(){
   if(on('ov')) return { ok:false, motivo:'modal aberto' };
   if(on('nci-overlay') || (typeof _nciD !== 'undefined' && _nciD)) return { ok:false, motivo:'check-in em andamento' };
   if(document.getElementById('vst-modal-aux')) return { ok:false, motivo:'janela aberta' };
+  if(_gsReservasOcupado()) return { ok:false, motivo:'janela aberta nas reservas' };
   if(on('expansao-overlay')) return { ok:false, motivo:'lista aberta' };
   if((typeof dragState !== 'undefined' && dragState) || on('move-banner')) return { ok:false, motivo:'carro sendo movido' };
   if(typeof MODO_DESIGNACAO !== 'undefined' && MODO_DESIGNACAO) return { ok:false, motivo:'designação em andamento' };

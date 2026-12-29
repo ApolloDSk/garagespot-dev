@@ -1,0 +1,57 @@
+/* Aparência do Reserva de Garagem DENTRO do GarageSpot (aba Reservas). As cores de status são as do Reservas. */
+body.embutido,body.embutido button,body.embutido input,body.embutido select,body.embutido textarea,
+body.embutido .tab,body.embutido .btn,body.embutido .flabel,body.embutido .cval,body.embutido .secao-titulo{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+body.embutido{--bg:#fff;--surface:#fff;--surface2:#F7F7F5;--border:#DDDCD8;--text:#1B2430;--muted:#5F6B7A}
+body.embutido .brand-hotel,body.embutido .brand-title,body.embutido .sep,body.embutido .theme-btn,body.embutido .footer{display:none}
+body.embutido .header{padding:8px 10px}
+body.embutido .slots{gap:8px;width:100%}
+body.embutido .upload-btn{min-height:44px;padding:8px 12px}
+body.embutido .tabbar{padding:0 10px}
+body.embutido .tab{min-height:44px}
+body.embutido .tab.active{color:#0D3B6E;border-bottom-color:#0D3B6E}
+body.embutido .btn{min-height:36px;font-size:12px}
+body.embutido .btn-primary{background:#0D3B6E}
+body.embutido .filtros{padding:8px 10px;gap:8px}
+body.embutido .counters{padding:8px 10px;gap:8px 16px}
+body.embutido .mapa-wrapper{padding:12px 10px 20px}
+body.embutido .leg-abrir{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px;font-size:12px;font-weight:600;color:#0D3B6E;cursor:pointer;min-height:40px}
+body.embutido .leg-abrir::after{content:' \25BE'}
+body.embutido .leg-abrir[aria-expanded="true"]::after{content:' \25B4'}
+body.embutido .legenda{display:none;padding:8px 10px}
+body.embutido .legenda.aberta{display:flex}
+@media(max-width:600px){
+  body.embutido #upload-text{display:inline}
+  body.embutido .slot{flex:1 1 46%;min-width:0}
+  body.embutido .upload-btn{width:100%;justify-content:center;font-size:12px;padding:8px 6px}
+  body.embutido .upload-info{display:block;max-width:none}
+}
+body.embutido .header-left{gap:0}
+body.embutido .header-left>div:first-child{display:none}
+body.embutido .upload-info,body.embutido .db-chip,body.embutido .date-field input[type="text"]{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+body.embutido .tab{white-space:nowrap}
+body.embutido .mapa-controls{position:sticky;left:0;max-width:calc(100vw - 20px)}
+body.embutido .copy-toast{background:#0F6E56;color:#fff}
+body.embutido .busca-box{min-height:40px}
+@media(max-width:600px){
+  body.embutido .slots{align-items:stretch;flex-wrap:nowrap}
+  body.embutido .slot{flex:1 1 0;flex-direction:column;align-items:stretch;gap:4px}
+  body.embutido .upload-btn>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  body.embutido .upload-info{font-size:10.5px;letter-spacing:-.1px;padding:0;border:none;-webkit-mask-image:none;mask-image:none;white-space:normal}
+  body.embutido .tabbar{padding:0 4px;gap:0}
+  body.embutido .tab{flex:1 1 auto;justify-content:center;padding:10px 6px;font-size:13px}
+  body.embutido .db-chip.ok{display:none}
+  body.embutido .filtros{display:grid;grid-template-columns:repeat(20,1fr);gap:6px}
+  body.embutido .filtros .flabel{display:none}
+  body.embutido .filtros .date-field{grid-column:span 7;height:38px;min-width:0}
+  body.embutido .filtros .date-field input[type="text"]{width:100%;min-width:0;padding:5px 4px 5px 8px;font-size:12px}
+  body.embutido .filtros .cal-btn{padding:0 6px}
+  body.embutido .filtros .btn{grid-column:span 4;min-height:38px;padding:5px 2px}
+  body.embutido .filtros .btn-primary{grid-column:span 6}
+  body.embutido #btn-ordem{margin-left:0!important;font-size:0}
+  body.embutido #btn-ordem::before{content:'\21C5  Vagas';font-size:12px}
+  body.embutido .counters{gap:4px 14px}
+  body.embutido .mapa-controls{gap:6px}
+  body.embutido .mapa-controls .busca-box{flex:1 1 100%}
+  body.embutido .mapa-controls #busca-input{flex:1;width:auto;max-width:none;min-width:0}
+  body.embutido .mapa-controls .btn{flex:1 1 0;padding:5px 6px}
+}
