@@ -1858,7 +1858,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.6.1.0';
+const GS_VERSION = 'v2.6.1.1';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -22998,8 +22998,11 @@ function showHistoricoModal(apt, hospedagem, detId, detFp){
     ?'<span style="font-size:12px;color:#bbb;font-style:italic">Sem eventos registrados</span>'
     :'<div class="gs-tl" id="hist-linha">'+cards+'</div>';
   const voltarOnclick = detId ? `showDet('${detId}',${detFp?1:0})` : '';
-  showM(gsJanelaCab('Histórico · Apto ' + apt, voltarOnclick) +
-  `<div style="margin:4px 0;max-height:62vh;overflow-y:auto">${cardsHTML}</div>`);
+  // v2.6.1.1 (pedido do Douglas, 29/12/2026): aberto pelos Detalhes, UM botão só — "Voltar", no mesmo lugar do Fechar de lá.
+  // Antes havia ‹ e ✕ juntos, e o ✕ parecia fechar só o histórico, mas fechava tudo. Sem Detalhes por trás, "Fechar".
+  showM(gsJanelaCab('Histórico · Apto ' + apt, '', {semX:true}) +
+  `<div id="hist-rolagem" style="margin:4px 0 12px;max-height:62vh;overflow-y:auto">${cardsHTML}</div>` +
+  `<button type="button" class="b2-fechar" id="hist-voltar" onclick="${voltarOnclick||'closeOv()'}">${voltarOnclick?'Voltar':'Fechar'}</button>`);
 }
 
 // v2.5.1.0 (F): ícone e cor de cada tipo de registro na linha do tempo — [ícone, cor, fundo claro]
@@ -23032,7 +23035,7 @@ function gsJanelaCab(caminho, voltarJs, opts){
   return '<div class="gs-jan-cab' + (voltarJs ? '' : ' sem-volta') + '"' + (opts.id ? ' id="' + opts.id + '"' : '') + '>' +
     (voltarJs ? '<button type="button" class="gs-jan-volta" title="Voltar" aria-label="Voltar" onclick="' + voltarJs + '">' + gi('chevron-left') + '</button>' : '') +
     '<div class="mt gs-jan-tit"' + (opts.titId ? ' id="' + opts.titId + '"' : '') + '>' + tit + '</div>' +
-    '<button type="button" class="gs-jan-x" title="Fechar" aria-label="Fechar" onclick="' + (opts.fecharJs || 'closeOv()') + '">' + gi('x') + '</button></div>';
+    (opts.semX ? '' : '<button type="button" class="gs-jan-x" title="Fechar" aria-label="Fechar" onclick="' + (opts.fecharJs || 'closeOv()') + '">' + gi('x') + '</button>') + '</div>';
 }
 
 // ── HISTÓRICO DE EVENTOS ─────────────────────────────────────────────────
