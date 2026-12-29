@@ -1858,7 +1858,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.6.1.1';
+const GS_VERSION = 'v2.6.1.2';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -2398,7 +2398,7 @@ function gsVizinhaManualAbrir(idx){
   }
   showM('<div class="mt">⚠️ Vaga com o GS do carro vizinho</div><div class="ms" id="gs-vm-texto" style="margin-bottom:4px">' + corpo + '</div>' + aviso +
     '<div class="ms" style="font-size:11px;color:#666">Resolver à mão: escolha o que está certo na garagem. Nenhuma hospedagem é encerrada ou apagada.</div>' +
-    '<div class="b2-acoes">' + botoes + '<button class="b2t" onclick="closeOv()">Fechar</button></div>');
+    '<div class="b2-acoes">' + botoes + '<button class="b2t" onclick="gsVoltarDetalhes()">Fechar</button></div>');
   // v2.4.3.0: as ações vivem em funções próprias (gsVizinhaReligar/gsVizinhaLiberar) — o cartão de Pendências e
   // o menu da vaga no mapa chamam as MESMAS, sem caminho paralelo
   document.querySelectorAll('#mc .gs-vm-religar').forEach(function(btn){
@@ -2505,7 +2505,7 @@ function _gsEscolherHosp(res, ctx, onEscolha, onCancelar){
   ctx = ctx || {};
   const cands = (res && res.candidatos) ? res.candidatos.slice() : [];
   const _cancelar=function(){
-    try{ closeOv(); }catch(e){}
+    try{ gsVoltarDetalhes(); }catch(e){}
     if(typeof onCancelar==='function') onCancelar();
   };
   // SEM NENHUMA candidata: não há o que perguntar. Bloqueia com mensagem clara.
@@ -3106,7 +3106,7 @@ function gsAlterarDataPrevista(gs){
     '<div class="ms">' + _vtEsc(gs) + ' · Apt ' + _vtEsc(h.apt || '—') + ' · prevista hoje: <strong>' + _vtEsc(ant ? _fmtDataExibicao(ant) : '—') + '</strong></div>' +
     '<label class="fl">Nova data de check-out</label><input class="fi" id="dp-nova" type="date" value="' + _vtEsc(ant) + '">' +
     '<div id="dp-msg" style="min-height:16px;font-size:12px;color:#A32D2D;margin:6px 0"></div>' +
-    '<div class="b2"><button class="bcx" onclick="closeOv()">Cancelar</button><button class="bsv" id="dp-salvar">Salvar</button></div>');
+    '<div class="b2"><button class="bcx" id="dp-cancelar" onclick="gsVoltarDetalhes()">Cancelar</button><button class="bsv" id="dp-salvar">Salvar</button></div>');
   document.getElementById('dp-salvar').onclick = function(){
     const nova = String((document.getElementById('dp-nova') || {}).value || '');
     const msg = document.getElementById('dp-msg');
@@ -3122,7 +3122,7 @@ function gsAlterarDataPrevista(gs){
       addHistorico(h.apt, 'data_prevista', vaga, txt, usuarioStr, gs);
       try{ addLogSistema(txt + ' (' + gs + ', Apt ' + (h.apt || '?') + ')', { aud:true, acao:'data_prevista_alterada', quem:usuarioStr, alvo:gs, origem:'usuario' }); }catch(e){}
       try{ if(vaga) ref(vaga); upd(); _gsPendAtualizarPainel(); }catch(e){}
-      closeOv();
+      gsVoltarDetalhes();   // salvou: volta mostrando a data nova
       showToast('✅ ' + txt, 4000);
     });
   };
@@ -4580,7 +4580,7 @@ window.trocarParaGrande = function(id){
     <div class="mt">🚐 Tornar grande — ${id}</div>
     <div class="ms" style="margin-bottom:10px">Apt. ${apt} · Juntar com qual vaga? Nenhum outro carro é movido.</div>
     ${opHTML}
-    <button class="b2t" onclick="closeOv()">Cancelar</button>`;
+    <button class="b2t" id="tg-cancelar" onclick="gsVoltarDetalhes()">Cancelar</button>`;
   document.getElementById('ov').classList.add('on');
 
   opcoes.forEach((op,i)=>{
@@ -4862,8 +4862,8 @@ function doChk(id){
     ${_temVstPend?`<div class="vst-warn-box">⚠️ Veículo sem vistoria assinada.<br><small style="color:#9B6800">${_vstChk.numero} — pendente de assinatura</small></div>`:`<div class="b2-aviso" id="chk-aviso">O carro sai da vaga e o PDF de fechamento é gerado.</div>`}
     <div class="b2-acoes">
       <button class="b2s verm" id="chk-sim">🚪 ${_temVstPend?'Continuar mesmo assim':'Confirmar check-out'}</button>
-      ${_temVstPend?`<button class="b2c amar" onclick="assinarVistoria('${_vstChk.id}')">✍ Assinar vistoria antes</button>`:''}
-      <button class="b2t" id="chk-cancelar" onclick="closeOv()">Cancelar</button>
+      ${_temVstPend?`<button class="b2c amar" onclick="assinarVistoria('${_vstChk.id}','det')">✍ Assinar vistoria antes</button>`:''}
+      <button class="b2t" id="chk-cancelar" onclick="gsVoltarDetalhes()">Cancelar</button>
     </div>`;
   document.getElementById('ov').classList.add('on');
 
@@ -4970,6 +4970,7 @@ window.doShare = function(id, fp){
 
 function showDet(id, fromPasseio){
   const d = fromPasseio ? PASSEIO[id] : S[id];
+  if(!d){ closeOv(); return; }
   const apt = d.apt || "";   // v1.9.9.2: o apto é CAMPO nos dois casos
   const status = fromPasseio ? 'A passeio' : gsJunta((typeof OB!=='undefined'&&OB.has(id))?'Overbooking':'Na garagem', (RECARGAS[id]&&RECARGAS[id].ativo)?'carregando':'');
   const vagaLbl = fromPasseio ? (d.lastVaga||'—') : id;
@@ -5044,7 +5045,7 @@ function showDet(id, fromPasseio){
     ${_dViz?`<div id="det-vizinha" style="background:#FFF3E0;border:1px solid #E65100;border-radius:7px;padding:7px 10px;font-size:12px;color:#8A3B00;margin-bottom:8px">⚠️ <strong>Este carro não é o da ${_vtEsc(_dViz.de)}</strong> — o GS veio do carro da ${_vtEsc(_dViz.dona||'vaga vizinha')} (defeito da vaga vizinha). Não faça check-out nem passeio por aqui.<div class="gs-viz-acoes" style="display:flex;flex-direction:column;gap:6px;margin-top:6px">${_gsVizinhaBotoesHTML(_dViz,'padding:6px 8px;font-size:12px;width:100%')}</div></div>`:''}
     ${_atrasado?`<div id="m-atrasado" class="b2-alerta gs-atraso">${gi('alarm')}<div class="gs-atraso-tx"><strong>Check-out atrasado</strong><span class="det-sep"> · </span>previsto ${_vtEsc(_fmtDataExibicao(_hD2.saida_prevista))}</div><button type="button" class="b2s amar-v gs-atraso-bt" id="m-atr-data">Alterar data</button></div>`:''}
     ${(!fromPasseio && isDup(d.apt))?`<div id="m-dup" style="background:#FFF3E0;border:1px solid #E65100;border-radius:7px;padding:7px 10px;font-size:12px;color:#8A3B00;margin-bottom:8px">⚠️ Apt. ${_vtEsc(d.apt)} também está em outra vaga</div>`:''}
-    ${_vstPendAssin?`<div style="background:#FCEBEB;border:1px solid #E8A8A8;border-radius:7px;padding:7px 10px;font-size:11px;color:#A32D2D;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>⚠️ Assinatura da vistoria pendente</span><button style="font-size:10px;padding:3px 8px;border:none;background:#A32D2D;color:#fff;border-radius:5px;cursor:pointer;font-family:inherit" onclick="assinarVistoria('${_vstDet.id||_vstDet.numero}')">Coletar</button></div>`:''}
+    ${_vstPendAssin?`<div style="background:#FCEBEB;border:1px solid #E8A8A8;border-radius:7px;padding:7px 10px;font-size:11px;color:#A32D2D;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>⚠️ Assinatura da vistoria pendente</span><button style="font-size:10px;padding:3px 8px;border:none;background:#A32D2D;color:#fff;border-radius:5px;cursor:pointer;font-family:inherit" onclick="assinarVistoria('${_vstDet.id||_vstDet.numero}','det')">Coletar</button></div>`:''}
     <button type="button" class="gs-hist-btn" id="det-hist" onclick="showHistoricoModal('${apt}','${hospedagemNum}','${id}',${fromPasseio?1:0})">${gi('history')}Histórico · ${_nHistDet} ${_nHistDet===1?'registro':'registros'}</button>
     <div id="det-linhas" style="margin:8px 0 10px">${rows.map(([l,v,ac])=>`<div class="dr"><span class="dl">${l}</span>${ac||''}<span class="dv">${_vtEsc(v)}</span></div>`).join('')}</div>
     <div id="att-det-area"></div>
@@ -5056,6 +5057,7 @@ function showDet(id, fromPasseio){
       <button type="button" class="b2-fechar" id="m-fechar" onclick="closeOv()">Fechar</button>
     </div>`;
   document.getElementById('ov').classList.add('on');
+  _gsDetAtras = {id:id, fp:!!fromPasseio, gs:String(hospedagemNum), apt:String(apt), vst:null};
   document.getElementById('btn-edit').onclick=()=>showEdit(id, fromPasseio);
   // v2.4.5.0 (Bloco B): o documento desta hospedagem, com salvar/compartilhar — não vai ao Drive
   // v2.6.1.0: um botão só (o "Compartilhar" fazia o mesmo documento). Carro antigo, sem hospedagem ativa: o caminho de antes.
@@ -5257,7 +5259,7 @@ function showEdit(id, fromPasseio){
       try { if(typeof renderAgrupadoresPainel==='function' && document.getElementById('painel-wrap')?.style?.display!=='none') renderAgrupadoresPainel(); } catch(e){}
       _gsBackupAuto('edição de hospedagem '+(hospNum||novoApt));   // v1.9.6.3
       showToast('✓ Dados atualizados',2500);
-      showDet(fromPasseio?novoApt:id, fromPasseio);
+      showDet(id, fromPasseio);   // v2.6.1.2: a chave do passeio é o GS, não o apto (editar carro a passeio travava ao salvar)
     });
   };
 }
@@ -5385,8 +5387,8 @@ function showPasseioCheckout(gs){
     <div class="b2-aviso" id="pco-aviso">O carro sai da lista de passeio e o PDF de fechamento é gerado.</div>
     <div class="b2-acoes">
       <button class="b2s verm" id="pco-sim">🚪 ${_temVstPendP?'Continuar mesmo assim':'Confirmar check-out'}</button>
-      ${_temVstPendP?`<button class="b2c amar" onclick="assinarVistoria('${_vstP.id}')">✍ Assinar vistoria antes</button>`:''}
-      <button class="b2t" onclick="closeOv()">Cancelar</button>
+      ${_temVstPendP?`<button class="b2c amar" onclick="assinarVistoria('${_vstP.id}','det')">✍ Assinar vistoria antes</button>`:''}
+      <button class="b2t" id="pco-cancelar" onclick="gsVoltarDetalhes()">Cancelar</button>
     </div>`);
   document.getElementById('pco-sim').onclick=function(){
     confirmarUsuario('realizando o check-out',function(usuario){
@@ -5401,7 +5403,7 @@ function showPasseioCheckout(gs){
           '<div class="b2-aviso">Não foi possível identificar a hospedagem deste carro' +
           (apt?(' (Apt. '+_vtEsc(apt)+')'):'')+'.<br><br>O check-out foi <strong>cancelado</strong> e o carro ' +
           'continua na lista de passeio — nada foi perdido. Procure o gestor.</div>' +
-          '<button class="b2t" onclick="closeOv()">Fechar</button>');
+          '<button class="b2t" onclick="gsVoltarDetalhes()">Fechar</button>');
         try{ addLogSistema('Check-out do passeio BLOQUEADO — hospedagem não identificada (apto '+(apt||'?')+', chave '+gs+')',
           {aud:true, acao:'checkout_passeio_bloqueado', alvo:gs}); }catch(e){}
         return;
@@ -5779,8 +5781,28 @@ function executarRestore(){
   }catch(e){ closeOv(); }
 }
 
+// v2.6.1.2 (pedido do Douglas, 29/12/2026) — QUEM ABRIU PELOS DETALHES VOLTA PARA OS DETALHES. Cancelar ou fechar uma janela
+// (PDF, check-out, passeio, "quem está…?", tornar grande, alterar data, vistorias, recarga) devolve a tela do carro em vez de
+// jogar no mapa. `showDet` guarda de onde veio; `closeOv` (fechar de verdade) esquece. Se o carro saiu dali nesse meio-tempo
+// (o outro tablet), fecha. REGRA: janela nova aberta pelos Detalhes usa `gsVoltarDetalhes()` no Cancelar/Fechar, nunca `closeOv()`.
+let _gsDetAtras=null;   // {id, fp, gs, vst}
+function gsVoltarDetalhes(){
+  const a=_gsDetAtras;
+  _rcRetomar=null;   // cancelou: a ação que esperava o fim da recarga também está cancelada
+  try{
+    const d=a ? (a.fp?PASSEIO[a.id]:S[a.id]) : null;
+    if(d && (a.fp || d.status==='occupied') && String(d.hospedagem||'')===a.gs && String(d.apt||'')===a.apt){ showDet(a.id, a.fp); return true; }
+  }catch(e){ console.warn('[detalhes] voltar:', e && e.message); }
+  closeOv(); return false;
+}
+// da vistoria: volta à lista de vistorias, se foi por ela que se entrou
+function gsVoltarVistorias(){
+  const v=_gsDetAtras && _gsDetAtras.vst;
+  if(v){ abrirMenuVistorias(v[0], v[1], v[2]); return; }
+  gsVoltarDetalhes();
+}
 function showM(h){if(typeof _gestaoVoltarSoltoTirar==='function')_gestaoVoltarSoltoTirar();document.getElementById('mc').innerHTML=h;document.getElementById('ov').classList.add('on');}
-window.closeOv=function(){try{gsMarcarVaga('');}catch(e){}document.getElementById('ov').classList.remove('on');document.getElementById('mc').innerHTML='';if(typeof _gestaoVoltarSoltoTirar==='function')_gestaoVoltarSoltoTirar();if(typeof _gestaoEsconderBack==='function')_gestaoEsconderBack();if(typeof _gestaoPararVoltar==='function')_gestaoPararVoltar();};
+window.closeOv=function(){_gsDetAtras=null;try{gsMarcarVaga('');}catch(e){}document.getElementById('ov').classList.remove('on');document.getElementById('mc').innerHTML='';if(typeof _gestaoVoltarSoltoTirar==='function')_gestaoVoltarSoltoTirar();if(typeof _gestaoEsconderBack==='function')_gestaoEsconderBack();if(typeof _gestaoPararVoltar==='function')_gestaoPararVoltar();};
 
 // Parte 4 v1.9.4.6: botão flutuante "← Gestão" persistente (sobrevive a re-renders do #mc)
 // mostrado enquanto uma opção de Gestão está aberta; retorna ao menu principal de Gestão.
@@ -6118,7 +6140,7 @@ function _gsPinTecladoHTML(comFechar, cancelarJs){
   for(let n = 1; n <= 9; n++) h += '<button class="pin-key" onclick="pinKey(\'' + n + '\')">' + n + '</button>';
   h += '<span class="pin-key-vazio" aria-hidden="true"></span><button class="pin-key" onclick="pinKey(\'0\')">0</button>' +
        '<button class="pin-key del" onclick="pinDel()" title="Apagar" aria-label="Apagar">' + gi('backspace') + '</button></div>';
-  if(comFechar) h += '<button type="button" class="b2t pin-cancelar" onclick="' + (cancelarJs || 'closeOv()') + '">Cancelar</button>';
+  if(comFechar) h += '<button type="button" class="b2t pin-cancelar" onclick="' + (cancelarJs || 'gsVoltarDetalhes()') + '">Cancelar</button>';
   return h;
 }
 // permissão negada: diz o MOTIVO (área, função) e quem resolve; fica na trilha
@@ -6185,7 +6207,7 @@ function _gsEntrarGestao(callback){
           '<div class="usr-cargo-lbl">' + _vtEsc(gsUsrFuncaoTexto(u)) + (gsUsrPrecisaTrocarPin(u) ? ' · troca para PIN de 6 dígitos' : (!_usrTemPin(u) ? ' · sem PIN' : '')) + '</div></div></div>';
       }).join('') + '</div>' +
       '<div class="b2-aviso" style="margin-top:8px">Não está na lista? A área Gestão é liberada por um gestor, no cadastro do funcionário.</div>' +
-      _gsSenhaEmergenciaHTML() + '<button class="b2t" onclick="closeOv()">Cancelar</button>';
+      _gsSenhaEmergenciaHTML() + '<button class="b2t" onclick="gsVoltarDetalhes()">Cancelar</button>';
     document.getElementById('ov').classList.add('on');
     lista.forEach(function(u){ const el = document.getElementById('ge-usr-' + u.id); if(el) el.onclick = function(){ escolher(u); }; });
     _gsSenhaEmergenciaLigar(function(){ try{ window.pinKey = function(){}; window.pinDel = function(){}; }catch(e){} callback({ nome:'senha de emergência', id:null, cargo:'', via:'emergencia' }); });
@@ -6414,7 +6436,7 @@ function confirmarUsuario(acao, callback, area){
       ${avisoHTML}
       <div class="usr-list">${listaHTML}</div>
       ${verMaisHTML}
-      <button class="bcx" onclick="closeOv()" style="width:100%;margin-top:8px">Cancelar</button>`;
+      <button class="bcx" id="cu-cancelar" onclick="gsVoltarDetalhes()" style="width:100%;margin-top:8px">Cancelar</button>`;
     document.getElementById('ov').classList.add('on');
     window._cuExpandir=()=>mostrarLista(true);
     bindClicks(itens);
@@ -9332,6 +9354,7 @@ function _listarVistoriasDaHosp(gs,apt){
 
 window.abrirMenuVistorias = function(apt, gs, fp){
   const fromPasseio=fp===1||fp===true;
+  const _dDet=!!_gsDetAtras; if(_dDet) _gsDetAtras.vst=[apt, gs, fp];   // v2.6.1.2
   const vis=_listarVistoriasDaHosp(gs,apt);
   function fmtData(ts){
     if(!ts) return '—';
@@ -9355,15 +9378,15 @@ window.abrirMenuVistorias = function(apt, gs, fp){
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="font-weight:700;font-size:13px;color:#185FA5">'+_vtEsc(numero)+'</span>'+
         '<span style="font-size:11px;color:#888;flex:1">'+fmtData(v.ts_criada||v.ts_criacao)+'</span>'+status+'</div>'+
         '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
-        '<button class="bsv" style="font-size:11px;padding:6px 10px" onclick="closeOv();verVistoria(\''+_vtEsc(v.id||numero)+'\')">Visualizar</button>'+
-        '<button class="bsv" style="font-size:11px;padding:6px 10px;background:#555" onclick="closeOv();gerarPDFVistoria(\''+_vtEsc(v.id||numero)+'\')">📤 PDF</button>'+
-        (pend?'<button class="bsv" style="font-size:11px;padding:6px 10px;background:#A32D2D" onclick="closeOv();assinarVistoria(\''+_vtEsc(v.id||numero)+'\')">✍ Coletar assinatura</button>':'')+
+        '<button class="bsv" style="font-size:11px;padding:6px 10px" onclick="verVistoria(\''+_vtEsc(v.id||numero)+'\')">Visualizar</button>'+
+        '<button class="bsv" style="font-size:11px;padding:6px 10px;background:#555" onclick="gerarPDFVistoria(\''+_vtEsc(v.id||numero)+'\')">📤 PDF</button>'+
+        (pend?'<button class="bsv" style="font-size:11px;padding:6px 10px;background:#A32D2D" onclick="assinarVistoria(\''+_vtEsc(v.id||numero)+'\',\'lista\')">✍ Coletar assinatura</button>':'')+
         '</div></div>';
     });
   }
   html+='<div style="margin-top:10px;border-top:1px solid #eee;padding-top:10px">'+
     '<button class="bsv" style="width:100%;padding:12px;font-size:13px;font-weight:700;background:#185FA5;color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit" onclick="closeOv();_iniciarNovaVistoriaAdicional(\''+_vtEsc(apt)+'\',\''+_vtEsc(gs)+'\')">+ Nova vistoria</button>'+
-    '<button class="bcx" style="width:100%;margin-top:6px" onclick="closeOv()">Fechar</button>'+
+    '<button class="bcx" style="width:100%;margin-top:6px" id="vsm-voltar" onclick="gsVoltarDetalhes()">'+(_dDet?'Voltar':'Fechar')+'</button>'+
     '</div>';
   showM(html);
 };
@@ -9474,11 +9497,11 @@ function verVistoria(id){
       ${!assinada?`<button class="bsv" style="background:#0F6E56" onclick="assinarVistoria('${id}')">✍ ${v.assinatura_pendente?'Coletar assinatura':'Assinar'}</button>`:''}
       <button class="bsv" onclick="gerarPDFVistoria('${id}')">📤 PDF</button>
       ${isNci?'':`<button style="font-size:12px;padding:6px 14px;border:1.5px solid #ccc;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit" onclick="editarVistoria('${id}')">✏️ Editar</button>`}
-      <button class="bcx" onclick="closeOv()">Fechar</button>
+      <button class="bcx" id="vst-ver-voltar" onclick="gsVoltarVistorias()">${_gsDetAtras?'Voltar':'Fechar'}</button>
     </div>`);
 }
 
-function assinarVistoria(id){
+function assinarVistoria(id, volta){   // volta: 'det' = Detalhes · 'lista' = lista de vistorias · nada = a vistoria
   const v=VISTORIAS[id]; if(!v) return;
   const mc=document.getElementById('mc');
   mc.innerHTML=`
@@ -9496,7 +9519,7 @@ function assinarVistoria(id){
       <button class="bcx" onclick="_vstLimparSig()">🗑 Limpar</button>
       <button class="bsv" id="vst-sig-ok2">✅ Confirmar Assinatura</button>
     </div>
-    <button class="bcx" style="margin-top:6px;width:100%" onclick="verVistoria('${id}')">← Voltar</button>`;
+    <button class="bcx" style="margin-top:6px;width:100%" id="vst-sig-voltar" onclick="${volta==='det'?'gsVoltarDetalhes()':volta==='lista'?'gsVoltarVistorias()':`verVistoria('${id}')`}">← Voltar</button>`;
   document.getElementById('ov').classList.add('on');
   try{ _gsAssinMostrarFotos(v); }catch(eF){ console.warn('[ASSIN] fotos acima da assinatura:', eF); }
   const canvas=_vstSetupCanvas('vst-sig2-canvas');
@@ -9520,7 +9543,7 @@ function assinarVistoria(id){
         const vagaId2=Object.keys(S).find(k=>S[k].apt===v.apt&&S[k].status==='occupied');
         if(vagaId2) refVistoria(vagaId2);
       }
-      closeOv();
+      gsVoltarDetalhes();   // assinou: volta aos Detalhes (se veio de lá), já sem o aviso
       // Bug H v1.9.4.1.4: atualizar badge de Pendências no Painel
       if(typeof renderAgrupadoresPainel==='function') renderAgrupadoresPainel();
       showToast('Vistoria '+id+' assinada');
@@ -12148,7 +12171,7 @@ function abrirDetalhesAguardando(gs){
       <div style="font-size:11px;font-weight:700;color:#185FA5;margin:8px 0 4px;text-transform:uppercase;letter-spacing:.4px">Anexos (${anexos.length})</div>
       <div class="anx-lista">${anxLista}</div>`,
     // v2.4.5.0 (Bloco B): "Gerar PDF" também para a hospedagem sem vaga
-    botoes:[].concat(_hhjAtiva(gs) ? [{label:'📄 Gerar PDF', action:function(){ gerarPdfHospedagem(gs); }}] : [],
+    botoes:[].concat(_hhjAtiva(gs) ? [{label:'📄 Gerar PDF', action:function(){ gerarPdfHospedagem(gs, function(){ if(HOSPEDAGENS[gs] && HOSPEDAGENS[gs].status==='aguardando_designacao' && !HOSPEDAGENS[gs].checkout_ts) abrirDetalhesAguardando(gs); }); }}] : [],
                      [{label:'Fechar',cls:'primary',action:'close'}])
   });
 }
@@ -18186,15 +18209,17 @@ async function gerarRelatorioHospedadosAgora(){
 // Detalhes → "Gerar PDF" (Bloco B): o documento daquela hospedagem ativa — o mesmo conteúdo da seção do
 // relatório —, com salvar e compartilhar. NÃO vai ao Drive. O nome não começa com `GS` de propósito: a
 // varredura do histórico (`_gdHistClassificar`) nunca o confunde com um PDF de fechamento.
-async function gerarPdfHospedagem(gs){
+async function gerarPdfHospedagem(gs, aoFechar){
   if(!gs || !_hhjAtiva(gs)){ showToast('Hospedagem encerrada ou não encontrada', 3000); return; }
+  const _atras = (_gsDetAtras && _gsDetAtras.gs === String(gs)) ? _gsDetAtras : null;   // v2.6.1.2: aberto pelos Detalhes → volta para eles
   showM('<div class="mt">📄 Gerar PDF · ' + _vtEsc(gs) + '</div><div class="ms">Montando o documento…</div>');
   let doc = null;
   try{ doc = await _hhjGerarDoc(gs); }catch(e){ console.warn('[PDF] documento da hospedagem:', e && e.message); }
-  if(!doc){ closeOv(); showToast('⚠️ Não foi possível gerar o PDF', 4000); return; }
+  if(!doc){ gsVoltarDetalhes(); showToast('⚠️ Não foi possível gerar o PDF', 4000); return; }
   const h = HOSPEDAGENS[gs] || {};
   await _pdfEntregar('Hospedagem em andamento', doc, _hhjNome(gs).replace(/^_/, '').replace(/\.pdf$/, ''),
-    gs + ' · Apt ' + (h.apt || '—') + ' · não vai ao Drive');
+    gs + ' · Apt ' + (h.apt || '—') + ' · não vai ao Drive',
+    _atras ? function(){ _gsDetAtras = _atras; gsVoltarDetalhes(); } : (aoFechar || null), (_atras || aoFechar) ? 'Voltar' : '');
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -19283,13 +19308,14 @@ function _rcAvisoTravado(achado, acaoTxt, retomar){
     if(b) b.onclick = function(){
       // A ação original fica guardada e é retomada quando o encerramento
       // terminar de verdade (incluindo a entrega do comprovante).
-      _rcRetomar = (typeof retomar === 'function') ? retomar : null;
-      closeOv();
+      const _atras = _gsDetAtras;   // v2.6.1.2: cancelar o encerramento, ou a ação retomada, ainda volta aos Detalhes
+      _rcRetomar = (typeof retomar === 'function') ? function(){ _gsDetAtras = _atras; retomar(); } : null;
+      closeOv(); _gsDetAtras = _atras;
       showRecargaFinalizar(vagaId);
     };
     const c = document.getElementById('rct-cancelar');
     // Cancelar o encerramento = cancelar a ação. Nada pela metade.
-    if(c) c.onclick = function(){ _rcRetomar = null; closeOv(); };
+    if(c) c.onclick = function(){ gsVoltarDetalhes(); };
   }, 0);
 }
 
@@ -20404,7 +20430,7 @@ function _rcRenderEncerrar(vagaId, r, usuario, usuarioStr, emAtraso, now){
       _renderOpcao('outro','Outro horário') +
     '</div>' +
     '<div class="b2" style="margin-top:12px">' +
-      '<button class="b2t" onclick="closeOv()">Cancelar</button>' +
+      '<button class="b2t" id="rcf-cancelar" onclick="gsVoltarDetalhes()">Cancelar</button>' +
       '<button class="b2s verde" id="rc-enc-confirmar" >✓ Confirmar e encerrar</button>' +
     '</div>');
 
@@ -23505,7 +23531,7 @@ function _gdPastasHospedagem(apt, checkinTs){
 // chama precisa seguir a vida (o encerramento de recarga, por exemplo, ainda tem a
 // fila para verificar); prender o fluxo num clique deixaria o chamador pendurado.
 // O que depende da escolha vai em `aoFechar`, disparado quando o modal sai da tela.
-function _pdfEntregar(titulo, conteudo, nomeBase, subtitulo, aoFechar){
+function _pdfEntregar(titulo, conteudo, nomeBase, subtitulo, aoFechar, rotuloFechar){
   return new Promise(function(resolve){
     let _salvo = null, _fechou = false;
     function fechar(){
@@ -23519,7 +23545,7 @@ function _pdfEntregar(titulo, conteudo, nomeBase, subtitulo, aoFechar){
       '<div class="ag" id="pdfe-acoes" style="display:none">' +
         '<button class="bsv" id="pdfe-salvar">💾 Salvar</button>' +
         '<button class="bsv" id="pdfe-share" style="margin-top:4px">📤 Salvar e compartilhar</button>' +
-        '<button class="bcx" id="pdfe-fechar" style="margin-top:4px">Fechar</button>' +
+        '<button class="bcx" id="pdfe-fechar" style="margin-top:4px">' + _vtEsc(rotuloFechar || 'Fechar') + '</button>' +
       '</div>');
     (async function(){
       try{ _salvo = await salvarPDFNoDispositivo(titulo, conteudo, nomeBase); }
