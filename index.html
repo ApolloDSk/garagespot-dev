@@ -974,6 +974,30 @@ td.pulse-novo{animation:pulse-vaga 2s ease-out 1}
 .gs-hist-btn{display:flex;align-items:center;gap:8px;width:100%;background:#EEF4FB;border:1px solid #C9DBEF;border-radius:10px;padding:9px 11px;margin:10px 0 4px;color:var(--gs-primaria);font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;text-align:left}
 .gs-hist-btn::after{content:'\203A';margin-left:auto;font-size:18px;line-height:1;font-weight:400;opacity:.7}
 .gs-hist-btn:active{filter:brightness(.95)}
+/* v2.6.1.0 — Detalhes com as ações: ícones no topo, Passeio/Check-out em cor SUAVE (cor cheia fica para CONFIRMAR) e
+   Fechar como botão cinza. O rodapé fica sempre à vista: em tela baixa (ou com as fotos abertas) quem rola é o meio. */
+#det-titulo{margin-bottom:10px;align-items:center}
+#det-linhas .dl{flex-shrink:0}
+#det-linhas .dv{text-align:right;margin-left:14px;min-width:0;overflow-wrap:anywhere}
+#det-linhas .det-troca+.dv{margin-left:0}
+#m-atrasado{gap:8px;padding:9px 10px}
+#m-atrasado .gs-atraso-tx{font-size:12px}
+#m-atrasado strong{display:block;white-space:nowrap}
+#m-atrasado .det-sep{display:none}
+#m-atrasado .gs-atraso-bt{padding:8px 10px !important}
+.det-ic{width:44px;height:44px;flex-shrink:0;border:1px solid #D6DCE4;border-radius:10px;background:#fff;color:var(--gs-primaria);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;position:relative;font-family:inherit}
+.det-ic:active{background:#EEF4FB}
+.det-ic svg{width:20px;height:20px}
+.det-ic-n{position:absolute;top:-6px;right:-6px;background:#185FA5;color:#fff;border-radius:9px;font-size:11px;font-weight:700;line-height:1.3;padding:1px 6px}
+.det-troca{margin:-2px 10px -2px auto;background:#FFF8E6;border:1px solid #BA7517;color:#633806;font-size:12px;font-weight:600;padding:4px 10px;border-radius:7px;cursor:pointer;font-family:inherit;position:relative}
+.det-troca.peq{background:#EEF6FF;border-color:#378ADD;color:#185FA5}
+.det-troca::before{content:'';position:absolute;inset:-9px -8px}
+.det-pe{position:sticky;bottom:-18px;background:#fff;margin:0 -18px -18px;padding:2px 18px 18px;z-index:3}
+.det-pe .b2c{min-height:54px;padding:10px 8px;border-radius:12px;font-size:16px;white-space:nowrap;gap:8px}
+.det-pe .b2c.verm{border-color:#D64545;color:#A32020}
+.det-pe .b2-fechar{margin-top:8px}
+.b2-fechar{width:100%;min-height:46px;background:#EEF1F5;border:none;border-radius:12px;color:#3A4757;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.b2-fechar:active{background:#E1E6ED}
 /* H — cabeçalho padrão das janelas: ‹ à esquerda, caminho no título, ✕ à direita */
 .gs-jan-cab{display:flex;align-items:center;gap:4px;margin:-4px -6px 10px;min-height:36px}
 .gs-jan-volta,.gs-jan-x{background:none;border:none;cursor:pointer;color:#5B6573;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:inherit;padding:0}
@@ -1834,7 +1858,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.6.0.0';
+const GS_VERSION = 'v2.6.1.0';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -4429,58 +4453,17 @@ function saveV(id,apt,model,color,plate,guest,obs,isCheckin,usuario,saidaPrevist
   }
 }
 
-function showMenu(id){
+// v2.6.1.0 (pedido da operação, 29/12/2026): tocar no carro abre DIRETO os Detalhes, com Passeio e Check-out
+// embaixo — não existe mais o menu do meio (Passeio / Detalhes / Check-out).
+function showMenu(id){ showDet(id, 0); }
+
+// Tornar grande / pequeno: na linha da Vaga dos Detalhes. Só nas fileiras A e B; "grande" só se houver direção.
+function _gsTrocaTamanhoHTML(id){
   const d=S[id];
-  const mc=document.getElementById('mc');
-  const info=[d.model,d.color,d.plate].filter(Boolean).join(' · ')||'Sem detalhes adicionais';
-  const dupWarn=isDup(d.apt)?`<div style="background:#FFF3E0;border:1px solid #E65100;border-radius:6px;padding:6px 10px;font-size:11px;color:#BF360C;margin-bottom:8px">⚠️ Apt. ${d.apt} também está em outra vaga</div>`:'';
-
-  // Lógica dos botões de trocar tamanho
-  const isAB = id.endsWith('A') || id.endsWith('B');
-  let trocaBtn = '';
-  if(isAB){
-    const num = id.slice(0,-1);
-    const isLarge = d.size==='large' || d.mergedMaster;
-    const hasHMerge = !!d.hmergeWith;
-
-    if(isLarge || hasHMerge){
-      // Grande ou mesclado horizontalmente → botão tornar pequeno
-      trocaBtn = `<button onclick="trocarParaPequeno('${id}')" style="position:absolute;top:0;right:0;background:#EEF6FF;border:1px solid #378ADD;color:#185FA5;font-size:10px;padding:3px 8px;border-radius:5px;cursor:pointer;font-family:inherit;font-weight:600">🚗 Tornar pequeno</button>`;
-    } else {
-      // Carro pequeno — verifica se há alguma opção de tornar grande
-      // v2.4.7.4 (C): aparece sempre que houver uma direção — livre ou ocupada (o modal explica)
-      if(_gsGrandeOpcoes(id).length){
-        trocaBtn = `<button onclick="trocarParaGrande('${id}')" style="position:absolute;top:0;right:0;background:#FFF8E6;border:1px solid #BA7517;color:#633806;font-size:10px;padding:3px 8px;border-radius:5px;cursor:pointer;font-family:inherit;font-weight:600">🚐 Tornar grande</button>`;
-      }
-    }
-  }
-
-  // v2.4.2.0 (Bloco D): check-out atrasado → aviso e as duas ações no próprio modal
-  const _hM=d.hospedagem?HOSPEDAGENS[d.hospedagem]:null;
-  // v2.4.7.0 (B2): caixa vermelha clara com as duas ações SÓLIDAS (check-out vermelho, alterar data amarelo)
-  // v2.5.1.0 (D): o aviso fica só com "Alterar data" — o Check-out já está logo abaixo (antes aparecia duas vezes)
-  const atrasoHTML=(gsCheckoutEstado(_hM)==='atrasado')?`<div id="m-atrasado" class="b2-alerta gs-atraso">${gi('alarm')}<div class="gs-atraso-tx"><strong>Check-out atrasado</strong> · previsto ${_vtEsc(_fmtDataExibicao(_hM.saida_prevista))}</div><button type="button" class="b2s amar-v gs-atraso-bt" id="m-atr-data">${gi('calendar','gi-l')}Alterar data</button></div>`:'';
-  // v2.4.3.0: vaga com o GS do carro vizinho → aviso e resolução no próprio menu (check-out e passeio ficam travados)
-  const _mViz=(typeof gsVizinhaDaVaga==='function')?gsVizinhaDaVaga(id):null;
-  const vizHTML=_mViz?`<div id="m-vizinha" style="background:#FFF3E0;border:1px solid #E65100;border-radius:6px;padding:6px 10px;font-size:12px;color:#8A3B00;margin-bottom:8px">⚠️ <strong>Vaga com o GS do carro vizinho</strong>: este carro (${_vtEsc(_gsCarroTexto(d))}) está com o ${_vtEsc(_mViz.de)}, que é do carro da ${_vtEsc(_mViz.dona||'vaga vizinha')}. <strong>Não faça check-out nem passeio por aqui.</strong><div class="gs-viz-acoes" style="display:flex;flex-direction:column;gap:6px;margin-top:6px">${_gsVizinhaBotoesHTML(_mViz,'padding:6px 8px;font-size:12px;width:100%')}</div></div>`:'';
-  mc.innerHTML=`
-    <div class="mt" id="m-titulo" style="position:relative;padding-right:${trocaBtn?'110px':'0'}">${_vtEsc(gsTituloCarro(d.apt, d.model, d.color))}${trocaBtn}</div>
-    <div class="gs-tit-sub" id="m-sub">${_vtEsc(gsJunta('Vaga '+id, (typeof OB!=='undefined'&&OB.has(id))?'overbooking':'na garagem', (RECARGAS[id]&&RECARGAS[id].ativo)?'carregando':''))}</div>
-    ${atrasoHTML}
-    ${vizHTML}
-    ${dupWarn}
-    <div class="b2-acoes">
-      <button class="b2s amar-v b2-seta" id="m-out">${gi('carro-saindo')}Passeio</button>
-      <button class="b2s prim b2-seta" id="m-det">${gi('info-circle')}Detalhes</button>
-      <button class="b2s verm b2-seta" id="m-chk">${gi('door-exit')}Check-out</button>
-    </div>
-    <button class="b2t" id="m-fechar" onclick="closeOv()">Fechar</button>`;
-  document.getElementById('ov').classList.add('on');
-  document.getElementById('m-out').onclick=()=>doOut(id);
-  document.getElementById('m-det').onclick=()=>showDet(id);
-  document.getElementById('m-chk').onclick=()=>doChk(id);
-  if(_mViz){ try{ _gsVizinhaLigarBotoes(document.getElementById('m-vizinha')); }catch(e){} }
-  const _mad=document.getElementById('m-atr-data'); if(_mad) _mad.onclick=()=>gsAlterarDataPrevista(d.hospedagem);
+  if(!d || !(id.endsWith('A') || id.endsWith('B'))) return '';
+  if(d.size==='large' || d.mergedMaster || d.hmergeWith) return `<button type="button" class="det-troca peq" id="m-troca" onclick="trocarParaPequeno('${id}')">Tornar pequeno</button>`;
+  // v2.4.7.4 (C): aparece sempre que houver uma direção — livre ou ocupada (o modal explica)
+  return _gsGrandeOpcoes(id).length ? `<button type="button" class="det-troca" id="m-troca" onclick="trocarParaGrande('${id}')">Tornar grande</button>` : '';
 }
 
 // v2.4.7.4 (C) — TORNAR PEQUENO VOLTA O CARRO A UMA VAGA SÓ E NÃO MEXE EM NENHUM OUTRO CARRO.
@@ -4981,13 +4964,14 @@ window.doShare = function(id, fp){
   const _hShare=dv.hospedagem?HOSPEDAGENS[dv.hospedagem]:null;
   const hist=dv.hospedagem?_gsHistoricoDaHospedagem(apt, dv.hospedagem, (_hShare&&_hShare.checkin_ts)||null):getHistorico(apt);
   const anexos=getAnexos(id,fromPasseio);
-  compartilharPDF(apt,dv,hist,anexos);
+  // v2.6.1.0: o carro ainda está aqui — o documento não pode se chamar "Comprovante de Check-out"
+  compartilharPDF(apt,dv,hist,anexos,null,{titulo:'Hospedagem em andamento', eyebrow:'Documento provisório', semSelo:true});
 };
 
 function showDet(id, fromPasseio){
   const d = fromPasseio ? PASSEIO[id] : S[id];
   const apt = d.apt || "";   // v1.9.9.2: o apto é CAMPO nos dois casos
-  const status = fromPasseio ? 'A passeio' : 'Na garagem';
+  const status = fromPasseio ? 'A passeio' : gsJunta((typeof OB!=='undefined'&&OB.has(id))?'Overbooking':'Na garagem', (RECARGAS[id]&&RECARGAS[id].ativo)?'carregando':'');
   const vagaLbl = fromPasseio ? (d.lastVaga||'—') : id;
   const mc=document.getElementById('mc');
 
@@ -5024,7 +5008,7 @@ function showDet(id, fromPasseio){
     : [
         ['Apartamento',  apt],
         ['Hospedagem',   hospedagemNum||'—'],
-        ['Vaga',         vagaLbl],
+        ['Vaga',         vagaLbl, _gsTrocaTamanhoHTML(id)],
         ['Modelo / Cor', modelCor],
         ['Placa',        d.plate||'—'],
         ['Hóspede',      d.guest||'—'],
@@ -5045,26 +5029,40 @@ function showDet(id, fromPasseio){
   const _vstPendAssin = _vstDet && _vstDet.assinatura_pendente && !_vstDet.ts_assinada;
   // v2.4.3.0: detalhe da vaga com o GS do carro vizinho — avisa e oferece a resolução (era o que o Douglas via na 4B)
   const _dViz = (!fromPasseio && typeof gsVizinhaDaVaga === 'function') ? gsVizinhaDaVaga(id) : null;
+  // v2.4.2.0 (Bloco D) / v2.5.1.0 (D): check-out atrasado → aviso só com "Alterar data" (o Check-out está embaixo)
+  const _hD2 = hospedagemNum ? HOSPEDAGENS[hospedagemNum] : null;
+  const _atrasado = !fromPasseio && gsCheckoutEstado(_hD2)==='atrasado';
+  const _pdfAtiva = !!(hospedagemNum && _hhjAtiva(hospedagemNum));
+  const _fpN = fromPasseio?1:0;
   mc.innerHTML=`
-    ${_dViz?`<div id="det-vizinha" style="background:#FFF3E0;border:1px solid #E65100;border-radius:7px;padding:7px 10px;font-size:12px;color:#8A3B00;margin-bottom:8px">⚠️ <strong>Este carro não é o da ${_vtEsc(_dViz.de)}</strong> — o GS veio do carro da ${_vtEsc(_dViz.dona||'vaga vizinha')} (defeito da vaga vizinha). Não faça check-out por esta vaga.<div class="gs-viz-acoes" style="display:flex;flex-direction:column;gap:6px;margin-top:6px">${_gsVizinhaBotoesHTML(_dViz,'padding:6px 8px;font-size:12px;width:100%')}</div></div>`:''}
-    ${_vstPendAssin?`<div style="background:#FCEBEB;border:1px solid #E8A8A8;border-radius:7px;padding:7px 10px;font-size:11px;color:#A32D2D;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>⚠️ Assinatura da vistoria pendente</span><button style="font-size:10px;padding:3px 8px;border:none;background:#A32D2D;color:#fff;border-radius:5px;cursor:pointer;font-family:inherit" onclick="assinarVistoria('${_vstDet.id||_vstDet.numero}')">Coletar</button></div>`:''}
     <div class="mt gs-det-cab" id="det-titulo">
       <span class="gs-det-tit">${_vtEsc(gsTituloCarro(apt, d.model, d.color))}</span>
-      <button class="share-btn" onclick="doShare('${id}',${fromPasseio?1:0})" title="Compartilhar" style="flex-shrink:0"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" fill="none"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
-      <button class="attach-btn" onclick="toggleAnexosDet('${id}',${fromPasseio?1:0})" title="Anexos (vistorias + fotos)" style="margin-left:0">📎 ${nAnexos>0?`<span class="attach-badge">${nAnexos}</span>`:''}</button>
+      <button type="button" class="det-ic" id="det-gerar-pdf" title="PDF: salvar ou compartilhar" aria-label="PDF: salvar ou compartilhar"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" fill="none"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+      <button type="button" class="det-ic" id="det-anexos" onclick="toggleAnexosDet('${id}',${_fpN})" title="Anexos (vistorias + fotos)" aria-label="Anexos">${gi('paperclip')}${nAnexos>0?`<span class="det-ic-n">${nAnexos}</span>`:''}</button>
+      <button type="button" class="det-ic" id="btn-edit" title="Editar" aria-label="Editar">${gi('pencil')}</button>
     </div>
+    ${_dViz?`<div id="det-vizinha" style="background:#FFF3E0;border:1px solid #E65100;border-radius:7px;padding:7px 10px;font-size:12px;color:#8A3B00;margin-bottom:8px">⚠️ <strong>Este carro não é o da ${_vtEsc(_dViz.de)}</strong> — o GS veio do carro da ${_vtEsc(_dViz.dona||'vaga vizinha')} (defeito da vaga vizinha). Não faça check-out nem passeio por aqui.<div class="gs-viz-acoes" style="display:flex;flex-direction:column;gap:6px;margin-top:6px">${_gsVizinhaBotoesHTML(_dViz,'padding:6px 8px;font-size:12px;width:100%')}</div></div>`:''}
+    ${_atrasado?`<div id="m-atrasado" class="b2-alerta gs-atraso">${gi('alarm')}<div class="gs-atraso-tx"><strong>Check-out atrasado</strong><span class="det-sep"> · </span>previsto ${_vtEsc(_fmtDataExibicao(_hD2.saida_prevista))}</div><button type="button" class="b2s amar-v gs-atraso-bt" id="m-atr-data">Alterar data</button></div>`:''}
+    ${(!fromPasseio && isDup(d.apt))?`<div id="m-dup" style="background:#FFF3E0;border:1px solid #E65100;border-radius:7px;padding:7px 10px;font-size:12px;color:#8A3B00;margin-bottom:8px">⚠️ Apt. ${_vtEsc(d.apt)} também está em outra vaga</div>`:''}
+    ${_vstPendAssin?`<div style="background:#FCEBEB;border:1px solid #E8A8A8;border-radius:7px;padding:7px 10px;font-size:11px;color:#A32D2D;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>⚠️ Assinatura da vistoria pendente</span><button style="font-size:10px;padding:3px 8px;border:none;background:#A32D2D;color:#fff;border-radius:5px;cursor:pointer;font-family:inherit" onclick="assinarVistoria('${_vstDet.id||_vstDet.numero}')">Coletar</button></div>`:''}
     <button type="button" class="gs-hist-btn" id="det-hist" onclick="showHistoricoModal('${apt}','${hospedagemNum}','${id}',${fromPasseio?1:0})">${gi('history')}Histórico · ${_nHistDet} ${_nHistDet===1?'registro':'registros'}</button>
-    <div style="margin:8px 0 10px">${rows.map(([l,v])=>`<div class="dr"><span class="dl">${l}</span><span class="dv">${v}</span></div>`).join('')}</div>
+    <div id="det-linhas" style="margin:8px 0 10px">${rows.map(([l,v,ac])=>`<div class="dr"><span class="dl">${l}</span>${ac||''}<span class="dv">${_vtEsc(v)}</span></div>`).join('')}</div>
     <div id="att-det-area"></div>
-    ${hospedagemNum && _hhjAtiva(hospedagemNum)?`<button class="bcx" id="det-gerar-pdf" style="width:100%;margin-top:8px">📄 Gerar PDF</button>`:''}
-    <div style="display:flex;gap:7px;margin-top:8px">
-      <button class="bcx" style="flex:1" onclick="closeOv()">Fechar</button>
-      <button class="bcx" style="flex:1;color:#185FA5;border-color:#185FA5" id="btn-edit">✏️ Editar</button>
+    <div class="det-pe" id="det-acoes">
+      <div class="b2-lado">
+        ${fromPasseio?'':`<button type="button" class="b2c amar" id="m-out">${gi('carro-saindo')}Passeio</button>`}
+        <button type="button" class="b2c verm" id="m-chk">${gi('door-exit')}Check-out</button>
+      </div>
+      <button type="button" class="b2-fechar" id="m-fechar" onclick="closeOv()">Fechar</button>
     </div>`;
   document.getElementById('ov').classList.add('on');
   document.getElementById('btn-edit').onclick=()=>showEdit(id, fromPasseio);
   // v2.4.5.0 (Bloco B): o documento desta hospedagem, com salvar/compartilhar — não vai ao Drive
-  const _bPdf = document.getElementById('det-gerar-pdf'); if(_bPdf) _bPdf.onclick = function(){ gerarPdfHospedagem(hospedagemNum); };
+  // v2.6.1.0: um botão só (o "Compartilhar" fazia o mesmo documento). Carro antigo, sem hospedagem ativa: o caminho de antes.
+  document.getElementById('det-gerar-pdf').onclick = function(){ if(_pdfAtiva) gerarPdfHospedagem(hospedagemNum); else doShare(id, _fpN); };
+  const _bOut = document.getElementById('m-out'); if(_bOut) _bOut.onclick = function(){ doOut(id); };
+  document.getElementById('m-chk').onclick = function(){ if(fromPasseio) showPasseioCheckout(id); else doChk(id); };
+  const _bAtr = document.getElementById('m-atr-data'); if(_bAtr) _bAtr.onclick = function(){ gsAlterarDataPrevista(hospedagemNum); };
   if(_dViz){ try{ _gsVizinhaLigarBotoes(document.getElementById('det-vizinha')); }catch(e){} }
 }
 
@@ -24547,7 +24545,7 @@ function buildRelTurnoDoc(evts, deVal, ateVal, turnosSel){
   return doc;
 }
 
-async function compartilharPDF(apt,dv,hist,anexos,snapshotCheckout){
+async function compartilharPDF(apt,dv,hist,anexos,snapshotCheckout,opts){
   const hospNum=dv.hospedagem||((hist||[]).find(e=>e.tipo==='checkin')?.hospedagem)||'';
   try{ await _gsArqHidratar(['h_'+hospNum, dv.vaga?('v_'+dv.vaga):'']); }catch(e){}   // v1.9.9.5
   const nome=fmtNomeArquivo(apt,dv.guest,
@@ -24555,7 +24553,7 @@ async function compartilharPDF(apt,dv,hist,anexos,snapshotCheckout){
     (hist||[]).slice().reverse().find(e=>e.tipo==='checkout')?.ts,
     hospNum);
   // Bug Q v1.9.4.1.7: passar snapshot de anexos capturado antes da deleção
-  const doc=buildRegistroDoc(apt,dv,hist,snapshotCheckout);
+  const doc=buildRegistroDoc(apt,dv,hist,snapshotCheckout,null,opts);
   if(doc) await gerarECompartilharPDF('Registro de Movimentacao',doc,nome);
   else await gerarECompartilharPDF('Registro de Movimentacao',buildRegistroHTML(apt,dv,hist,anexos),nome);
 }
