@@ -1894,7 +1894,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.7.0.0';
+const GS_VERSION = 'v2.7.0.1';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -9031,7 +9031,7 @@ function gsReservaAbrir(id, voltar){
   const s=_gsReservaSit(r), hoje=_hojeLocalISO(), feito=_gsReservaGS(r,{}), futura=r.e>hoje;
   const aviso=feito||r.hosp?'<div class="b2-aviso">'+gi('circle-check')+'O check-in já foi feito'+(feito?' ('+_vtEsc(feito)+')':'')+'.</div>'
     :r.nu?'<div class="b2-aviso">'+gi('info-circle')+'Não vai usar garagem: '+_vtEsc(r.nu.motivo||'')+'. Marcado por '+_vtEsc(r.nu.quem||'—')+(r.nu.em?' em '+_dtLocal(new Date(r.nu.em)):'')+'.</div>'
-    :r.over?'<div class="b2-alerta" id="res-over">'+gi('alert-triangle')+'<div><strong>Overbooking: não há vaga garantida.</strong> Fale com a recepção antes de receber o carro.</div></div>'
+    :r.over?'<div class="b2-alerta" id="res-over">'+gi('alert-triangle')+'<div><strong>Overbooking: não há vaga garantida.</strong> Verifique com a recepção antes de receber o carro.</div></div>'
     :r.st==='aguardando'?'<div class="b2-aviso" id="res-aguard">'+gi('hourglass')+'A garagem desta reserva ainda não foi confirmada pela recepção.</div>':'';
   let bts='';
   if(!feito && !r.hosp && !futura){
