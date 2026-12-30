@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reserva de Garagem — Hotel Gumz</title>
 <script src="./embutido.js"></script>
+<script src="./ponte.js"></script>
 <style>
 
 :root {
@@ -5558,6 +5559,7 @@ async function init(){
 }
 // Expõe a promessa de init() p/ que os testes aguardem o boot COMPLETO (evita corrida com
 // o fim do init quando um teste dispara import/ajuste logo após o app abrir). Inócuo em produção.
+if(window.gsEncaixar)window.gsEncaixar();
 window.__appReady=init();
 </script>
 </body>
