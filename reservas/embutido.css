@@ -55,3 +55,6 @@ body.embutido .busca-box{min-height:40px}
   body.embutido .mapa-controls #busca-input{flex:1;width:auto;max-width:none;min-width:0}
   body.embutido .mapa-controls .btn{flex:1 1 0;padding:5px 6px}
 }
+body.embutido .aviso-grandes{margin:8px 10px 10px;padding:9px 12px;border:1px solid #E0A526;border-radius:8px;background:#FFF6DC;color:#5F4300;font-size:12.5px;line-height:1.4}
+body.embutido .avisos-garagem{display:flex;align-items:center;gap:8px;width:calc(100% - 20px);margin:10px 10px 0;padding:10px 12px;border:1px solid #378ADD;border-radius:8px;background:#EEF6FF;color:#134A86;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+body.embutido .avisos-garagem::after{content:'\203A';margin-left:auto;font-size:20px;line-height:1}

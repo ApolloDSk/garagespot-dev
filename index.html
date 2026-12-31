@@ -989,9 +989,40 @@ td.pulse-novo{animation:pulse-vaga 2s ease-out 1}
 .det-ic:active{background:#EEF4FB}
 .det-ic svg{width:20px;height:20px}
 .det-ic-n{position:absolute;top:-6px;right:-6px;background:#185FA5;color:#fff;border-radius:9px;font-size:11px;font-weight:700;line-height:1.3;padding:1px 6px}
-.det-troca{margin:-2px 10px -2px auto;background:#FFF8E6;border:1px solid #BA7517;color:#633806;font-size:12px;font-weight:600;padding:4px 10px;border-radius:7px;cursor:pointer;font-family:inherit;position:relative}
+.det-troca{margin:-2px 9px -2px auto;background:#FFF8E6;border:1px solid #BA7517;color:#633806;font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:6px;white-space:nowrap;cursor:pointer;font-family:inherit;position:relative}
 .det-troca.peq{background:#EEF6FF;border-color:#378ADD;color:#185FA5}
-.det-troca::before{content:'';position:absolute;inset:-9px -8px}
+.det-troca::before{content:'';position:absolute;inset:-12px -4px}
+.det-troca+.det-troca{margin-left:0}
+.det-troca:not(:last-of-type){margin-right:6px}
+/* v2.8.0.0 — outras garagens */
+#gar-abas{margin:0;flex:none}
+#gar-lista{flex:1;min-height:0;overflow-y:auto;padding:6px 2px}
+.gar-vaga{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;background:#fff;border:1px solid #D0D5DB;border-radius:8px;padding:12px;margin-bottom:8px;min-height:58px;cursor:pointer;font-family:inherit}
+.gar-vaga>span:first-child{font-size:11px;color:#5A6B7D;min-width:44px}
+.gar-vaga .gar-livre{color:#6B7683;font-size:13px}
+.gar-vaga.ocup{background:#E6F1FB;border-color:#378ADD}
+.gar-vaga.dup{background:#FFE0B2;border-color:#E65100}
+.gar-vaga .co-lbl,.gar-vaga .ic-tag-atrasado{margin-left:auto;font-size:11px}
+.gar-ops small{display:block;font-size:11px;font-weight:400}
+.expansao-overlay.on ~ .ovbg{z-index:600}
+/* v2.8.0.0 — Reservas Hoje */
+.rh-item{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;border:none;font-family:inherit;cursor:pointer}
+.rh-item>span:first-child{flex:1;min-width:0}
+.rh-item>span>span{display:block;overflow:hidden;text-overflow:ellipsis}
+.rh-selo{flex-shrink:0;font-size:10.5px;font-weight:600;border-radius:8px;padding:4px 9px;background:#E6F1FB;color:#0C447C}
+.rh-selo.aguard{background:#FFF6DC;color:#7A5600}.rh-selo.over{background:#FFE5E5;color:#B02525}.rh-selo.nao{background:#EEF1F5;color:#4A5563}.rh-selo.aut{background:#E8F4EC;color:#1F6B3F}
+#rh-lista{margin-top:14px}
+#res-over{display:flex;align-items:flex-start;gap:8px}
+#rh-abas .toggle-item{padding:8px 4px;font-size:11.5px}
+.dif-perg{font-size:13px;color:#1B2430;line-height:1.45;margin:10px 0 0}
+.av-rec{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #EEF0F3;font-size:13px;line-height:1.4}
+.av-rec>div{flex:1;min-width:0}.av-rec small{display:block;color:#6B7684;font-size:11px;margin-top:2px}.av-rec .b2c{width:auto;flex-shrink:0;min-height:42px;padding:0 12px}
+.av-rec .b2c::after{content:none}
+.gar-ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.b2-op{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.b2-op .b2c{width:100%;justify-content:flex-start;text-align:left}
+.b2-op .b2c>span{flex:1;min-width:0}
+.b2-op small{display:block;font-size:11px;font-weight:400;color:#5A6B7D;margin-top:2px;white-space:normal}
 .det-pe{position:sticky;bottom:-18px;background:#fff;margin:0 -18px -18px;padding:2px 18px 18px;z-index:3}
 .det-pe .b2c{min-height:54px;padding:10px 8px;border-radius:12px;font-size:16px;white-space:nowrap;gap:8px}
 .det-pe .b2c.verm{border-color:#D64545;color:#A32020}
@@ -999,29 +1030,7 @@ td.pulse-novo{animation:pulse-vaga 2s ease-out 1}
 .b2-fechar{width:100%;min-height:46px;background:#EEF1F5;border:none;border-radius:12px;color:#3A4757;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
 .b2-fechar:active{background:#E1E6ED}
 /* v2.7.0.0 — reservas de hoje no Painel */
-.res-conts{display:flex;gap:6px;margin-bottom:6px}
-.res-cont{flex:1;min-width:0;border:1.5px solid;border-radius:10px;background:#fff;padding:6px 2px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer}
-.res-cont span{display:block;font-size:20px;font-weight:700;line-height:1.15}
-.res-cont.conf{background:#EEF6FF;border-color:#378ADD;color:#185FA5}
-.res-cont.aguard{background:#FFF8E6;border-color:#E0A526;color:#6B4200}
-.res-cont.over{background:#FCEBEB;border-color:#E39A9A;color:#8E1F1F}
-.res-li{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:7px 2px;background:none;border:none;border-bottom:1px solid #EEF0F3;text-align:left;font-family:inherit;color:#1B2430;cursor:pointer}
-.res-li:active{background:#F3F7FC}
-.res-ap{flex:0 0 46px;font-size:17px;font-weight:700;color:var(--gs-primaria);text-align:center}
-.res-tx{flex:1;min-width:0;font-size:12px;color:#5A6478;line-height:1.35}
-.res-tx strong{display:block;font-size:14px;color:#1B2430;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.res-sit{flex-shrink:0;font-size:11px;font-weight:600;border-radius:7px;padding:3px 7px;background:#EEF6FF;color:#185FA5}
-.res-sit.aguard{background:#FFF3D1;color:#6B4200}.res-sit.over{background:#FCEBEB;color:#8E1F1F}.res-sit.nao{background:#EEF1F5;color:#4A5563}
-.res-todas,.res-vazio{width:100%;min-height:44px;border:none;background:none;color:#185FA5;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.res-vazio{border:1px dashed #9DB8D6;border-radius:10px;padding:10px;font-weight:500}
-.res-nada{padding:12px 2px;font-size:13px;color:#5A6478;text-align:center}
 .res-data{font-size:11px;color:#6B7684;text-align:center;padding-top:4px}.res-data.velha{color:#8A4B00}
-.res-cheg{margin-left:auto;font-size:11px;font-weight:600;color:#0F6E56}
-.res-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 4px}
-.res-chip{flex-shrink:0;min-height:36px;border:1px solid #C9D3DF;border-radius:18px;flex-grow:1;background:#fff;color:#3A4757;font-family:inherit;font-size:12px;font-weight:600;padding:0 11px;cursor:pointer}
-.res-chip.on{background:var(--gs-primaria);border-color:var(--gs-primaria);color:#fff}
-.res-lista{max-height:46vh;overflow-y:auto;margin-bottom:10px}
-.res-sec{font-size:11.5px;font-weight:700;color:#5A6478;padding:10px 2px 2px}
 .res-mots{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .res-mot{min-height:46px;border:1.5px solid #D6DCE4;border-radius:10px;background:#fff;font-family:inherit;font-size:14px;color:#1B2430;text-align:left;padding:0 12px;cursor:pointer}
 .res-mot.on{border-color:var(--gs-primaria);background:#EEF4FB;font-weight:600}
@@ -1391,6 +1400,8 @@ function gsIconizar(raiz){
   </div>
   <div class="garage-wrap" id="garage-wrap">
     <div class="garage-inner" id="garage-inner">
+      <div class="toggle-filtros" id="gar-abas" style="display:none"></div>
+      <div id="gar-lista" style="display:none"></div>
       <div class="map-container">
         <div class="map-rel" id="map-rel">
           <table id="gtable"></table>
@@ -1894,7 +1905,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 // v1.9.6.2: SEM rebuild de APK — alarme persistente e espelhamento contínuo são
 // 100% HTML/JS (o plugin de notificações já está no vc27, com as permissões e os
 // receivers no manifesto). O versionCode CONTINUA 27 de propósito.
-const GS_VERSION = 'v2.7.0.1';
+const GS_VERSION = 'v2.8.0.0';
 try{ document.getElementById('gs-ab-ver').textContent = GS_VERSION; }catch(e){}   // v2.5.1.0: rodapé da abertura
 // v1.9.9.4: volta a 29 — é SÓ exibição e tem de bater com o APK instalado (vc29).
 const GS_VERSION_CODE = 33;
@@ -2566,7 +2577,7 @@ function _gsEscolherHosp(res, ctx, onEscolha, onCancelar){
     }catch(e){}
     const src=p||(vg?S[vg]:null)||h;
     const veic=[src.model,src.color,src.plate].filter(Boolean).join(' · ')||'Sem detalhes';
-    const onde=p?'A passeio':(vg?('Vaga '+vg):(h.vaga_inicial?('Vaga '+h.vaga_inicial):'Sem vaga'));
+    const onde=p?'A passeio':(vg?(gsVagaRotulo(vg)):(h.vaga_inicial?(gsVagaRotulo(h.vaga_inicial)):'Sem vaga'));
     const hosp=src.guest||h.guest||h.hospede||'';
     return '<strong>'+_vtEsc(gs)+'</strong> · Apt. '+_vtEsc(String(h.apt||src.apt||ctx.apt||'—'))+
            '<br><span style="font-size:11px;opacity:.85">'+_vtEsc(veic)+' · '+_vtEsc(onde)+
@@ -2944,6 +2955,22 @@ const OB=new Set(['CORREDOR 01','CORREDOR 02','CORREDOR 03','6D','7D','8D','9D']
 const D_NORMAL=new Set(['1D','2D','3D','4D','5D']);
 const FIXED=new Set(['CORREDOR 01','CORREDOR 02','CORREDOR 03','2E','3E','4E']);
 let TOTAL=0;
+// v2.8.0.0 — OUTRAS GARAGENS (Dalcelis e Rua 1950). Cada vaga delas é uma vaga de verdade em `S` (mesmos detalhes, passeio,
+// check-out, documentos, backup e servidor); só não é desenhada no mapa do hotel nem entra na conta de vagas livres dele.
+const GS_GARAGENS=[
+  {id:'hotel',nome:'Hotel',vagas:null},
+  {id:'dalcelis',nome:'Dalcelis',vagas:['Dalcelis 1','Dalcelis 2','Dalcelis 3','Dalcelis 4']},
+  {id:'rua1950',nome:'Rua 1950',vagas:['Rua 1950']}
+];
+let _gsGarAtual='hotel';
+// chave PRÓPRIA: outra garagem é função da garagem, não do módulo Reservas (que é opcional). Por enquanto só no DEV.
+function gsGaragensLigado(){ return window.__gsGaragens === undefined ? gsReservasDev() : !!window.__gsGaragens; }
+function gsVagaGaragem(id){ return GS_GARAGENS.find(function(g){ return g.vagas && g.vagas.indexOf(id)>=0; }) || GS_GARAGENS[0]; }
+function gsVagaFora(id){ return gsVagaGaragem(id).id!=='hotel'; }
+function gsVagaNome(id){ const g=gsVagaGaragem(id); return !g.vagas ? String(id||'') : (g.vagas.length===1 ? g.nome : g.nome+', vaga '+(g.vagas.indexOf(id)+1)); }
+function gsVagaRotulo(id){ return gsVagaFora(id) ? gsVagaNome(id) : 'Vaga '+id; }          // começo de linha: "Vaga 3C" | "Dalcelis, vaga 1"
+function gsVagaDe(id){ return gsVagaFora(id) ? gsVagaNome(id) : 'Hotel, vaga '+id; }
+function gsVagaEm(id){ return (gsVagaGaragem(id).id==='rua1950'?'na ':'no ')+gsVagaDe(id); }
 
 // Proporções relativas das colunas (do Excel) — serão usadas como fr no CSS
 // A:12.4  B:13  C:12.7  D:12.1  E:11.1  F:10.7  G:12.1  H:11.4  I:11.7  J:11.1  K:1.7  L:12.6
@@ -2979,6 +3006,9 @@ function initState(){
     TOTAL++;
     if(!OB.has(cell[0])) totalNormal++;
   }));
+  if(gsGaragensLigado()) GS_GARAGENS.forEach(function(g){ (g.vagas||[]).forEach(function(id){
+    S[id]={status:'free',apt:'',model:'',color:'',plate:'',guest:'',obs:'',size:'small',overbook:false,mergedMaster:false,mergedSlave:false,hmergeWith:null,hospedagem:'',fora:true};
+  }); });
   // Total exibido = apenas vagas normais (sem overbooking)
   document.getElementById('st').textContent=totalNormal;
 }
@@ -3173,6 +3203,7 @@ function gsAtrasadoCheckout(gs){
 }
 function ref(id){
   const d=S[id],td=getTd(id);
+  if(d && d.fora){ gsGaragensDesenhar(); return; }   // v2.8.0.0: vaga de outra garagem é uma linha da lista, não do mapa
   if(!td)return;
   if(d.mergedSlave){td.style.display='none';return;}
   td.style.display='';
@@ -3351,7 +3382,7 @@ function _atualizarBarraPasseio(v){
 function _calcIndicadores(){
   let naGaragem=0, livresBrutas=0, obOcup=0, obLivre=0;
   Object.entries(S).forEach(([id,d])=>{
-    if(d.mergedSlave) return;
+    if(d.mergedSlave || d.fora) return;   // v2.8.0.0: os números de cima são da garagem do hotel
     if(d.overbook){
       if(d.status==='occupied') obOcup++; else obLivre++;
     } else {
@@ -3622,7 +3653,7 @@ function executarMove(ms, destId, usuario){
   ssz='small';
   if(hospedagem) S[destId].hospedagem=hospedagem;
   saveV(destId,ms.apt,ms.model,ms.color,ms.plate,ms.guest,ms.obs);
-  addHistorico(ms.apt,'movimentacao_vaga',destId,'Movido de '+ms.id+' para '+destId,usuarioStr,hospedagem);
+  addHistorico(ms.apt,'movimentacao_vaga',destId,gsVagaGaragem(ms.id)===gsVagaGaragem(destId)?'Movido de '+ms.id+' para '+destId:'Mudança de garagem: '+gsVagaDe(ms.id)+' para '+gsVagaDe(destId),usuarioStr,hospedagem);
   _gsBackupAuto('movimentação de vaga '+ms.id+'→'+destId);   // v1.9.6.3
   refByApt(ms.apt);upd();_refrescarRecargaTodos();setTimeout(positionPilares,150);
 }
@@ -3854,6 +3885,10 @@ function clkV(id){
   if(_nciFechandoGuard){ console.log('[BUG T] clkV bloqueado pelo escudo'); return; }
   // v1.9.4.3.2: se estamos em modo "escolher destino do remanejamento de recarga", consome o toque
   if(typeof _rcConsumirRemanejamento === 'function' && _rcConsumirRemanejamento(id)) return;
+  if(_gsPick){   // v2.8.0.0: sem servidor ligado o seletor de vaga também funciona
+    if(S[id].status==='free'){ const cb=_gsPick.cb; _gsPickCancelar(); cb(id); } else showToast('Escolha uma vaga livre',2500);
+    return;
+  }
   cur=id;
   // Bug T v1.9.4.4: se MODO_DESIGNACAO foi perdido (reload/recriação do webview
   // Android, GC, etc.), RESTAURAR do backup persistente — SEM depender do banner
@@ -4494,6 +4529,84 @@ function saveV(id,apt,model,color,plate,guest,obs,isCheckin,usuario,saidaPrevist
 function showMenu(id){ showDet(id, 0); }
 
 // Tornar grande / pequeno: na linha da Vaga dos Detalhes. Só nas fileiras A e B; "grande" só se houver direção.
+// ── v2.8.0.0 — GARAGENS: sub-abas, lista e "Mudar de garagem" ─────────────────
+function gsGaragemAba(g){
+  _gsGarAtual=gsGaragensLigado() && GS_GARAGENS.some(function(x){ return x.id===g; }) ? g : 'hotel';
+  gsGaragensDesenhar(true);
+}
+let _gsGarT=0;
+function gsGaragensDesenhar(ja){
+  if(!ja){ if(!_gsGarT) _gsGarT=setTimeout(function(){ _gsGarT=0; gsGaragensDesenhar(true); },0); return; }
+  const abas=document.getElementById('gar-abas'), lista=document.getElementById('gar-lista'); if(!abas || !lista) return;
+  const on=gsGaragensLigado(), hotel=!on || _gsGarAtual==='hotel';
+  abas.style.display=on?'':'none';
+  document.querySelectorAll('#garage-inner .map-container, #garage-inner .leg').forEach(function(e){ e.style.display=hotel?'':'none'; });
+  lista.style.display=hotel?'none':'';
+  if(!on) return;
+  abas.innerHTML=GS_GARAGENS.map(function(g){
+    const n=(g.vagas||[]).filter(function(v){ return S[v] && S[v].status==='occupied'; }).length;
+    return '<div class="toggle-item'+(g.id===_gsGarAtual?' ativo':'')+'" data-gar="'+g.id+'" role="button">'+g.nome+(n?' ('+n+')':'')+'</div>';
+  }).join('');
+  abas.querySelectorAll('[data-gar]').forEach(function(b){ b.onclick=function(){ gsGaragemAba(b.dataset.gar); if(b.dataset.gar==='hotel') setTimeout(positionPilares,60); }; });
+  if(hotel) return;
+  const g=GS_GARAGENS.find(function(x){ return x.id===_gsGarAtual; });
+  lista.innerHTML=g.vagas.map(function(id,i){
+    const d=S[id], num=g.vagas.length===1?'Vaga':'Vaga '+(i+1);
+    if(!d || d.status!=='occupied') return '<button type="button" class="gar-vaga" data-vg="'+id+'"><span>'+num+'</span><span class="gar-livre">Livre</span></button>';
+    const h=HOSPEDAGENS[d.hospedagem]||null, est=gsCheckoutEstado(h);
+    return '<button type="button" class="gar-vaga ocup'+(isDup(d.apt)?' dup':'')+'" data-vg="'+id+'"><span>'+num+'</span><span><span class="exp-item-titulo" style="display:block">'+_vtEsc(gsJunta('Apt '+d.apt,[d.model,d.color].filter(Boolean).join(' ')))+
+      '</span><span class="exp-item-sub" style="display:block">'+_vtEsc(gsJunta(d.hospedagem,d.guest,h&&h.saida_prevista?'até '+_gsDM(h.saida_prevista):''))+'</span></span>'+
+      (est==='dia'?'<span class="co-lbl">check-out</span>':est==='atrasado'?'<span class="ic-tag-atrasado">Atrasado</span>':'')+'</button>';
+  }).join('');
+  lista.querySelectorAll('[data-vg]').forEach(function(b){ b.onclick=function(){ clkV(b.dataset.vg); }; });
+}
+function _gsVagasLivres(g){ return (g.vagas||Object.keys(S).filter(function(v){ return !S[v].fora && !S[v].overbook; })).filter(function(v){ return S[v] && S[v].status==='free' && !S[v].mergedSlave; }); }
+function _gsMudarGaragemHTML(id){
+  return gsGaragensLigado() && S[id] && S[id].status==='occupied' ? '<button type="button" class="det-troca peq" id="m-garagem" onclick="gsMudarGaragem(\''+id+'\')">Mudar de garagem</button>' : '';
+}
+// botões grandes de escolha: [ícone, título, linha de baixo, ação]
+function _gsOpcoes(l){ return '<div class="b2-op">'+l.map(function(o,i){ return '<button type="button" class="b2c azul" data-op="'+i+'"'+(o[4]?' disabled':'')+'>'+gi(o[0])+'<span>'+_vtEsc(o[1])+(o[2]?'<small>'+_vtEsc(o[2])+'</small>':'')+'</span></button>'; }).join('')+'</div>'; }
+function _gsOpcoesLigar(l){ document.querySelectorAll('#mc [data-op]').forEach(function(b){ b.onclick=function(){ l[+b.dataset.op][3](); }; }); }
+// escolher garagem → vaga. `o`: {tit, txt, sem:id da garagem que não entra, soFora, voltar, cb(vaga)}
+function gsEscolherGaragem(o){
+  const l=GS_GARAGENS.filter(function(g){ return g.id!==o.sem && !(o.soFora && !g.vagas); }).map(function(g){
+    const n=_gsVagasLivres(g).length, t=g.vagas?g.vagas.length:0;
+    return ['map-pin',g.nome,n?n+(n===1?' vaga livre':' vagas livres')+(t?' de '+t:''):'Sem vaga livre',function(){
+      if(!g.vagas){ _gsEscolherVagaNoMapa(o.txtMapa||'Toque na vaga de destino',o.cb); return; }
+      if(g.vagas.length===1){ o.cb(g.vagas[0]); return; }
+      _gsEscolherVagaDe(g,o);
+    },!n];
+  });
+  showM('<div class="mt">'+_vtEsc(o.tit)+'</div><div class="ms">'+o.txt+'</div>'+_gsOpcoes(l)+'<button type="button" class="b2-fechar" id="gar-voltar">'+(o.voltarTx||'Voltar')+'</button>');
+  _gsOpcoesLigar(l); document.getElementById('gar-voltar').onclick=o.voltar;
+}
+function _gsEscolherVagaDe(g,o){
+  showM('<div class="mt">'+_vtEsc('Vaga no '+g.nome)+'</div><div class="ms">'+o.txtVaga+'</div><div class="gar-ops">'+g.vagas.map(function(v,i){
+    const livre=S[v] && S[v].status==='free'; return '<button type="button" class="b2c '+(livre?'azul':'cinza')+'" data-vd="'+v+'"'+(livre?'':' disabled')+'><span>Vaga '+(i+1)+(livre?'':'<small>Apt '+_vtEsc(S[v]?S[v].apt:'')+'</small>')+'</span></button>'; }).join('')+
+    '</div><button type="button" class="b2-fechar" id="gar-voltar">Voltar</button>');
+  document.querySelectorAll('#mc [data-vd]').forEach(function(b){ b.onclick=function(){ o.cb(b.dataset.vd); }; });
+  document.getElementById('gar-voltar').onclick=function(){ gsEscolherGaragem(o); };
+}
+function gsMudarGaragem(id){
+  const d=S[id]; if(!d || d.status!=='occupied') return;
+  if(!_rcLiberado(id,'mudar de garagem',function(){ gsMudarGaragem(id); })) return;
+  const gs=d.hospedagem, carro=_vtEsc(gsJunta('Apt '+d.apt,[d.model,d.color].filter(Boolean).join(' '))), det=function(){ showDet(id,0); };
+  gsEscolherGaragem({ tit:'Mudar de garagem', txt:carro+'<br>Está '+_vtEsc(gsVagaEm(id))+'. Para qual garagem vai?', txtVaga:carro+'<br>Escolha para qual vaga ele vai.',
+    txtMapa:'Toque na vaga para o Apt '+d.apt, sem:gsVagaGaragem(id).id, voltar:det, voltarTx:'Cancelar',
+    cb:function(dest){
+      const s=S[id], x=S[dest];
+      if(!s || s.status!=='occupied' || s.hospedagem!==gs){ closeOv(); showToast('Este carro não está mais nesta vaga',3500); return; }
+      if(!x || x.status!=='free'){ showToast('Esta vaga não está mais livre',3500); return; }
+      const ms={id:id,apt:s.apt,model:s.model,color:s.color,plate:s.plate,guest:s.guest,obs:s.obs||'',size:s.size||'small'};
+      confirmarUsuario('mudando de garagem',function(u){
+        if(!S[dest] || S[dest].status!=='free' || !S[id] || S[id].hospedagem!==gs){ closeOv(); showToast('A vaga mudou enquanto isso. Confira e tente de novo.',4000); return; }
+        executarMove(ms,dest,u); closeOv();
+        if(document.getElementById('nav-mapa').classList.contains('nav-active')) gsGaragemAba(gsVagaGaragem(dest).id);
+        showToast('✅ Apt '+ms.apt+' agora está '+gsVagaEm(dest),3500);
+      });
+    } });
+}
+
 function _gsTrocaTamanhoHTML(id){
   const d=S[id];
   if(!d || !(id.endsWith('A') || id.endsWith('B'))) return '';
@@ -4894,7 +5007,7 @@ function doChk(id){
   // v2.4.7.0 (padrão B2): título com GS e apto, subtítulo modelo · cor · vaga, aviso sem caixa, ação vermelha sólida
   mc.innerHTML=`
     <div class="mt" id="chk-titulo">Check-out — ${_gsRotuloHosp(_gsChkModal, aptKey)}</div>
-    <div class="ms" id="chk-sub">${_vtEsc([d.model,d.color,'Vaga '+id].filter(Boolean).join(' · '))}</div>
+    <div class="ms" id="chk-sub">${_vtEsc([d.model,d.color,gsVagaRotulo(id)].filter(Boolean).join(' · '))}</div>
     ${_temVstPend?`<div class="vst-warn-box">⚠️ Veículo sem vistoria assinada.<br><small style="color:#9B6800">${_vstChk.numero} — pendente de assinatura</small></div>`:`<div class="b2-aviso" id="chk-aviso">O carro sai da vaga e o PDF de fechamento é gerado.</div>`}
     <div class="b2-acoes">
       <button class="b2s verm" id="chk-sim">🚪 ${_temVstPend?'Continuar mesmo assim':'Confirmar check-out'}</button>
@@ -5034,7 +5147,7 @@ function showDet(id, fromPasseio){
         ['Apartamento', apt],
         ['Hospedagem',  hospedagemNum||'—'],
         ..._resDet,
-        ['Última vaga',  vagaLbl],
+        ['Última vaga',  gsVagaNome(vagaLbl)],
         ['Modelo / Cor', modelCor],
         ['Placa',        d.plate||'—'],
         ['Hóspede',      d.guest||'—'],
@@ -5048,7 +5161,7 @@ function showDet(id, fromPasseio){
         ['Apartamento',  apt],
         ['Hospedagem',   hospedagemNum||'—'],
         ..._resDet,
-        ['Vaga',         vagaLbl, _gsTrocaTamanhoHTML(id)],
+        ['Vaga',         gsVagaNome(vagaLbl), _gsTrocaTamanhoHTML(id)+_gsMudarGaragemHTML(id)],
         ['Modelo / Cor', modelCor],
         ['Placa',        d.plate||'—'],
         ['Hóspede',      d.guest||'—'],
@@ -5204,6 +5317,7 @@ function showEdit(id, fromPasseio){
       // 2) Aplicar na HOSPEDAGEM (fonte de verdade do PDF/nome) + data de saída
       if(hosp){
         hosp.apt=novoApt; hosp.model=model; hosp.color=color; hosp.plate=plate; hosp.guest=guest; hosp.obs=obs;
+        if(saida!==(saidaAtual||'')) hosp.saida_em=Date.now();   // v2.8.0.0
         hosp.saida_prevista=saida;
         saveHospedagens();
       }
@@ -7029,13 +7143,13 @@ function showHistoricoUsuario(userId){
         <input type="date" id="huf-ate" value="${filtroAte||td}" style="border:1px solid #ddd;border-radius:6px;padding:4px 8px;font-size:11px;font-family:inherit" onchange="window._hufFilter()">
         <select id="huf-tipo" style="border:1px solid #ddd;border-radius:6px;padding:4px 8px;font-size:11px;font-family:inherit;flex:1" onchange="window._hufFilter()">
           <option value="">Todos os tipos</option>
-          ${tipos.map(t=>`<option value="${t}" ${filtroTipo===t?'selected':''}>${tLabel[t]||t}</option>`).join('')}
+          ${tipos.map(t=>`<option value="${t}" ${filtroTipo===t?'selected':''}>${tLabel[t]||_movLabel(t)}</option>`).join('')}
         </select>
       </div>
       <div style="max-height:45vh;overflow-y:auto">
         ${evts.length===0?'<div style="color:#bbb;font-size:12px;text-align:center;padding:20px">Nenhuma ação no período</div>'
           :evts.slice(0,100).map(ev=>`<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #f0efea">
-            <span style="background:${tColor[ev.tipo]||'#888'};color:#fff;border-radius:4px;padding:2px 5px;font-size:9px;font-weight:700;white-space:nowrap;flex-shrink:0;margin-top:2px">${tLabel[ev.tipo]||ev.tipo}</span>
+            <span style="background:${tColor[ev.tipo]||'#888'};color:#fff;border-radius:4px;padding:2px 5px;font-size:9px;font-weight:700;white-space:nowrap;flex-shrink:0;margin-top:2px">${tLabel[ev.tipo]||_movLabel(ev.tipo)}</span>
             <div style="flex:1;min-width:0">
               <div style="font-size:12px;color:#111">Apt. ${ev.apt}${ev.hospedagem?' · '+ev.hospedagem:''} · Vaga ${ev.vaga||'—'}</div>
               <div style="font-size:10px;color:#888">${fmtDt(ev.ts)}${ev.extra?' · '+ev.extra:''}</div>
@@ -7457,6 +7571,7 @@ function gsBuscaIr(i){
     // a lista sai da frente (a pesquisa fica aberta: tocar no campo traz a lista de volta) e o mapa fica livre
     if(res) res.classList.remove('on');
     try{ if(inp) inp.blur(); }catch(e){}
+    if(gsGaragensLigado()) gsGaragemAba(gsVagaGaragem(v).id);
     _buscaDestacar([v]);
     gsBuscaPiscar(v);
     // NENHUM menu abre: quem quiser o menu toca no carro, como sempre
@@ -7490,7 +7605,7 @@ function navTo(v){
   if(v==='reservas'){ gsReservasAbrir(); _gsReservasAvisar(); }
   if(v==='painel') renderPainelDia();
   if(v==='recarga') renderTelaRecarga();
-  if(v==='mapa') setTimeout(positionPilares,100);
+  if(v==='mapa'){ gsGaragemAba('hotel'); setTimeout(positionPilares,100); }   // v2.8.0.0: entra sempre pela garagem do hotel
   // v1.9.4.3.2: barra "A passeio" só no Mapa (independente do toggle)
   if(typeof _atualizarBarraPasseio==='function') _atualizarBarraPasseio(v);
   // v1.9.4.1: banner de designação só aparece no mapa
@@ -7518,6 +7633,19 @@ function renderPainelDia(){
 
   function fmtHr(ts){ if(!ts) return '—'; const d=new Date(ts); return _hLocal(d); }
 
+  // v2.8.0.0: com as reservas ligadas, este cartão vira "Feito hoje" (só o que JÁ foi feito) e troca de lugar
+  const _cartaoHoje=`    <div class="grupo-card" id="grupo-hoje" data-grupo="hoje" onclick="abrirExpansao('hoje','tudo')">
+      <div class="grupo-chevron">›</div>
+      <div class="grupo-titulo">
+        <div class="grupo-icon">📊</div>
+        <div class="grupo-titulo-texto">${_rsPn?'Feito hoje':'Hoje'}</div>
+      </div>
+      <div class="grupo-tiles-2col">
+        <div class="grupo-tile azul" onclick="event.stopPropagation();abrirExpansao('hoje','checkin')"><div class="grupo-tile-num" id="hoje-checkins">0</div><div class="grupo-tile-label">Check-ins</div></div>
+        <div class="grupo-tile laranja" onclick="event.stopPropagation();abrirExpansao('hoje','checkout')"><div class="grupo-tile-num" id="hoje-checkouts">0</div><div class="grupo-tile-label">Check-outs</div></div>
+        <div class="grupo-tile verde grupo-tile-full" onclick="event.stopPropagation();abrirExpansao('hoje','tudo')"><div class="grupo-tile-num" id="hoje-movtotais">0</div><div class="grupo-tile-label">Movimentações</div></div>
+      </div>
+    </div>`;
   pw.innerHTML=`
 
   <!-- SEÇ1: OCUPAÇÃO ATUAL (GARAGEM AGORA — PRESERVADO) -->
@@ -7547,7 +7675,6 @@ function renderPainelDia(){
     </div>
   </div>
 
-  ${_rsPn?'<div class="painel-sec" id="painel-reservas" style="margin-bottom:12px"></div>':''}
   <!-- SEÇ2: NOVO CHECK-IN (PRESERVADO) -->
   <div style="margin-bottom:12px">
     <button onclick="novoCheckin()" style="width:100%;padding:13px;border:none;border-radius:10px;background:var(--cp);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;gap:8px">
@@ -7557,18 +7684,7 @@ function renderPainelDia(){
 
   <!-- v1.9.4.1.3: AGRUPADORES EM 2 COLUNAS — LINHA 1 -->
   <div class="grupos-grid">
-    <div class="grupo-card" id="grupo-hoje" data-grupo="hoje" onclick="abrirExpansao('hoje','tudo')">
-      <div class="grupo-chevron">›</div>
-      <div class="grupo-titulo">
-        <div class="grupo-icon">📊</div>
-        <div class="grupo-titulo-texto">Hoje</div>
-      </div>
-      <div class="grupo-tiles-2col">
-        <div class="grupo-tile azul" onclick="event.stopPropagation();abrirExpansao('hoje','checkin')"><div class="grupo-tile-num" id="hoje-checkins">0</div><div class="grupo-tile-label">Check-ins</div></div>
-        <div class="grupo-tile laranja" onclick="event.stopPropagation();abrirExpansao('hoje','checkout')"><div class="grupo-tile-num" id="hoje-checkouts">0</div><div class="grupo-tile-label">Check-outs</div></div>
-        <div class="grupo-tile verde grupo-tile-full" onclick="event.stopPropagation();abrirExpansao('hoje','tudo')"><div class="grupo-tile-num" id="hoje-movtotais">0</div><div class="grupo-tile-label">Movimentações</div></div>
-      </div>
-    </div>
+    ${_rsPn?_gsReservasCartao():_cartaoHoje}
     <div class="grupo-card" id="grupo-pendencias" data-grupo="pendencias" onclick="abrirExpansao('pendencias')">
       <div class="grupo-badge" id="pendencias-badge" style="display:none">0</div>
       <div class="grupo-chevron">›</div>
@@ -7580,6 +7696,7 @@ function renderPainelDia(){
         <div class="grupo-tile amarelo"><div class="grupo-tile-num" id="pend-semvaga">0</div><div class="grupo-tile-label">Sem vaga</div></div>
         <div class="grupo-tile vermelho"><div class="grupo-tile-num" id="pend-semassin">0</div><div class="grupo-tile-label">Sem assin.</div></div>
         <div class="grupo-tile vermelho"><div class="grupo-tile-num" id="pend-atrasados">0</div><div class="grupo-tile-label">Check-out atrasado</div></div>
+        ${_rsPn?'<div class="grupo-tile amarelo grupo-tile-full" id="pend-dif-tile" style="display:none;order:9"><div class="grupo-tile-num" id="pend-dif">0</div><div class="grupo-tile-label">Diferenças com o relatório do hotel</div></div>':''}
       </div>
     </div>
   </div>
@@ -7598,7 +7715,8 @@ function renderPainelDia(){
         <div class="grupo-tile laranja grupo-tile-full" onclick="event.stopPropagation();abrirExpansao('hospedados','passeio')"><div class="grupo-tile-num" id="hosp-passeio">0</div><div class="grupo-tile-label">A passeio</div></div>
       </div>
     </div>
-    <div class="grupo-card" id="grupo-recarga" data-grupo="recarga" onclick="navTo('recarga')">
+    ${_rsPn?_cartaoHoje:''}
+    <div class="grupo-card" id="grupo-recarga" data-grupo="recarga" onclick="navTo('recarga')"${_rsPn?' style="grid-column:1/-1"':''}>
       <div class="grupo-chevron">›</div>
       <div class="grupo-titulo">
         <div class="grupo-icon">⚡</div>
@@ -7665,7 +7783,8 @@ function renderAgrupadoresPainel(){
   const startDay=(function(){ const d=new Date(); d.setHours(0,0,0,0); return d.getTime(); })();
   const hojeISO=_hojeLocalISO();   // v1.9.4.14: dia LOCAL, não UTC
 
-  let checkinsHoje=0, checkoutsHoje=0, movtotaisHoje=0;
+  const _rsPn=gsReservasLigado();
+  let checkinsHoje=0, checkoutsHoje=0, checkoutsFeitos=0, movtotaisHoje=0;
   let semVaga=0, semAssin=0, atrasados=0;
   let hospTotal=0, hospNaGaragem=0, hospPasseio=0;
   // v2.4.7.4 (C): "Sem vaga" = aguardando vaga + ativas que PERDERAM a vaga (órfãs). Até a v2.4.7.3
@@ -7678,6 +7797,7 @@ function renderAgrupadoresPainel(){
     const h=HOSPEDAGENS[gs]; if(!h || gsSrvForaHosp(gs)) continue;
     // Check-ins do dia (independente de ainda estar ativo)
     if(h.checkin_ts && h.checkin_ts >= startDay) checkinsHoje++;
+    if(h.checkout_ts && h.checkout_ts >= startDay) checkoutsFeitos++;
     const ativa=(h.checkout_ts==null||h.checkout_ts===undefined);
     if(!ativa) continue;
     hospTotal++;
@@ -7730,7 +7850,8 @@ function renderAgrupadoresPainel(){
 
   const set=function(id,n){ const el=document.getElementById(id); if(el) el.textContent=n; };
   set('hoje-checkins', checkinsHoje);
-  set('hoje-checkouts', checkoutsTotalHoje);
+  set('hoje-checkouts', _rsPn?checkoutsFeitos:checkoutsTotalHoje);
+  let difs=0; if(_rsPn){ try{ difs=gsDiferencas().length; }catch(e){ console.warn('[diferenças]',e&&e.message); } set('pend-dif',difs); const tD=document.getElementById('pend-dif-tile'); if(tD) tD.style.display=difs?'':'none'; }
   set('hoje-movtotais', movtotaisHoje);
   set('pend-semvaga', semVaga);
   set('pend-semassin', semAssin);
@@ -7745,7 +7866,7 @@ function renderAgrupadoresPainel(){
   // v2.3.0.0 (Bloco G): UM escritor só do selo — com o servidor ligado ele soma TODOS os tipos
   // abertos (pendências do servidor + hospedagens sem vaga), igual em todos os aparelhos.
   // Antes, este ponto gravava só as locais e apagava o que `_gsPendAtualizarPainel` tinha somado.
-  const totalPend=semVaga+semAssin+atrasados+(typeof gsPendConflitos==='function'?gsPendConflitos():0)
+  const totalPend=semVaga+semAssin+atrasados+difs+(typeof gsPendConflitos==='function'?gsPendConflitos():0)
     +(typeof gsVizinhaManuais==='function'?gsVizinhaManuais().length:0);   // v2.4.2.2 (Bloco A): vaga com o GS do vizinho (o informativo não conta)   // v2.4.1.0: + check-out atrasado
   try{ const tS=document.getElementById('pend-servidor'); if(tS) tS.textContent=(typeof gsPendConflitos==='function'?gsPendConflitos():0); }catch(e){}
   const grupoPend=document.getElementById('grupo-pendencias');
@@ -7774,9 +7895,12 @@ function abrirExpansao(grupo, filtroInicial){
   _expansaoGrupoAtual=grupo;
   _expansaoFiltroAtual=filtroInicial||'tudo';
   switch(grupo){
+    case 'reservas':
+      _gsReservasExpansao(titulo,sub,corpo,_expansaoFiltroAtual);
+      break;
     case 'hoje':
-      titulo.textContent='📊 Hoje';
-      sub.textContent='Movimentações do dia';
+      titulo.textContent=gsReservasLigado()?'📊 Feito hoje':'📊 Hoje';
+      sub.textContent=gsReservasLigado()?'O que já foi feito no dia':'Movimentações do dia';
       corpo.innerHTML=renderExpansaoHoje(_expansaoFiltroAtual);
       bindHandlersHoje();
       break;
@@ -7880,14 +8004,14 @@ function renderExpansaoHoje(filtro){
 
   // Check-ins
   if(filtro==='tudo'||filtro==='checkin'){
-    html+='<div class="exp-secao-titulo">CHECK-INS DO DIA ('+checkins.length+')</div>';
+    html+='<div class="exp-secao-titulo">'+(gsReservasLigado()?'CHECK-INS FEITOS':'CHECK-INS DO DIA')+' ('+checkins.length+')</div>';
     if(checkins.length===0){
       html+='<div class="exp-empty">Nenhum check-in registrado hoje</div>';
     } else {
       for(const h of checkins){
         const hora=_fmtHrPainel(h.checkin_ts);
         const vagaId=_vagaIdDoGs(h._gs);
-        const vagaLbl=vagaId?('Vaga '+vagaId):(h.status==='aguardando_designacao'?'Aguardando vaga':(h.vaga_inicial?'Vaga '+h.vaga_inicial:'—'));
+        const vagaLbl=vagaId?(gsVagaRotulo(vagaId)):(h.status==='aguardando_designacao'?'Aguardando vaga':(h.vaga_inicial?gsVagaRotulo(h.vaga_inicial):'—'));
         const veic=[h.model,h.color].filter(Boolean).join(' ')||'—';
         const clickAttr=vagaId
           ?(' onclick="closeOv&&closeOv();fecharExpansao();showDet(\''+_vtEsc(vagaId)+'\',0)"')
@@ -7900,8 +8024,15 @@ function renderExpansaoHoje(filtro){
     }
   }
 
+  if(gsReservasLigado()){   // v2.8.0.0: aqui só o que já foi feito (o que falta fazer está em "Reservas Hoje" e em Pendências)
+    if(filtro==='tudo'||filtro==='checkout'){
+      const feitos=Object.keys(HOSPEDAGENS).filter(function(g){ const h=HOSPEDAGENS[g]; return h && h.checkout_ts>=startDay && !gsSrvForaHosp(g); }).sort(function(a,b){ return HOSPEDAGENS[b].checkout_ts-HOSPEDAGENS[a].checkout_ts; });
+      html+='<div class="exp-secao-titulo">CHECK-OUTS FEITOS ('+feitos.length+')</div>'+(feitos.map(function(g){ const h=HOSPEDAGENS[g];
+        return '<div class="exp-item clicavel" onclick="showHistoricoModal(\''+_vtEsc(String(h.apt||''))+'\',\''+_vtEsc(g)+'\')"><div class="exp-item-titulo">Apt '+_vtEsc(h.apt||'—')+' · '+_vtEsc([h.model,h.color].filter(Boolean).join(' ')||'—')+'</div><div class="exp-item-sub">'+_vtEsc(gsJunta(g,h.usuario_checkout,_fmtHrPainel(h.checkout_ts)))+'</div></div>'; }).join('')||'<div class="exp-empty">Nenhum check-out feito hoje</div>');
+    }
+  }
   // Check-outs (hoje + atrasados agrupados por data)
-  if(filtro==='tudo'||filtro==='checkout'){
+  else if(filtro==='tudo'||filtro==='checkout'){
     const totalCO=checkoutsHoje.length+checkoutsAtrasados.length;
     html+='<div class="exp-secao-titulo">CHECK-OUTS ('+totalCO+')</div>';
     if(totalCO===0){
@@ -7911,7 +8042,7 @@ function renderExpansaoHoje(filtro){
         html+='<div class="exp-secao-titulo" style="margin-top:8px;font-weight:700;color:#185FA5">HOJE</div>';
         for(const h of checkoutsHoje){
           const vagaId=_vagaIdDoGs(h._gs);
-          const vagaLbl=vagaId?('Vaga '+vagaId):(h.vaga_inicial?'Vaga '+h.vaga_inicial:'—');
+          const vagaLbl=vagaId?(gsVagaRotulo(vagaId)):(h.vaga_inicial?gsVagaRotulo(h.vaga_inicial):'—');
           const veic=[h.model,h.color].filter(Boolean).join(' ')||'—';
           const click=vagaId
             ?('onclick="fecharExpansao();_iniciarCheckout(\''+_vtEsc(vagaId)+'\',true)"')
@@ -7936,7 +8067,7 @@ function renderExpansaoHoje(filtro){
           html+='<div class="exp-secao-titulo" style="margin-top:8px;color:#BA7517">'+label+'</div>';
           for(const h of porData[data]){
             const vagaId=_vagaIdDoGs(h._gs);
-            const vagaLbl=vagaId?('Vaga '+vagaId):(h.vaga_inicial?'Vaga '+h.vaga_inicial:'—');
+            const vagaLbl=vagaId?(gsVagaRotulo(vagaId)):(h.vaga_inicial?gsVagaRotulo(h.vaga_inicial):'—');
             const veic=[h.model,h.color].filter(Boolean).join(' ')||'—';
             html+='<div class="exp-item clicavel" onclick="_modalCheckoutAtrasado(\''+_vtEsc(h._gs||'')+'\')">'+
               '<div class="exp-item-titulo">Apt '+_vtEsc(h.apt||'—')+' · '+_vtEsc(veic)+'</div>'+
@@ -7962,8 +8093,8 @@ function renderExpansaoHoje(filtro){
         const click=(isDesignacao&&e.vaga)?(' onclick="fecharExpansao();navTo(\'mapa\');executarBusca(\''+_vtEsc(e._apt)+'\')"'):'';
         const cls=click?' clicavel':'';
         html+='<div class="exp-item'+cls+'"'+click+'>'+
-          '<div class="exp-item-titulo">'+_vtEsc(tLabel[e.tipo]||e.tipo)+' · Apt '+_vtEsc(e._apt||'')+'</div>'+
-          '<div class="exp-item-sub">'+(e.vaga?'Vaga '+_vtEsc(e.vaga)+' · ':'')+_vtEsc(_gsEvQuem(e))+' · '+hora+'</div>'+
+          '<div class="exp-item-titulo">'+_vtEsc(/^Mudança de garagem/.test(e.extra||'')?'Mudança de garagem':tLabel[e.tipo]||_movLabel(e.tipo))+' · Apt '+_vtEsc(e._apt||'')+'</div>'+
+          '<div class="exp-item-sub">'+(e.vaga?_vtEsc(gsVagaRotulo(e.vaga))+' · ':'')+_vtEsc(_gsEvQuem(e))+' · '+hora+'</div>'+
           '</div>';
       }
     }
@@ -8027,7 +8158,7 @@ window._abrirDatePickerNovaData = function(gs){
       const hosp=HOSPEDAGENS[gs];
       if(hosp){
         const ant=hosp.saida_prevista;
-        hosp.saida_prevista=v;
+        hosp.saida_prevista=v; hosp.saida_em=Date.now();
         if(typeof saveHospedagens==='function') saveHospedagens();
         try{ _gsSyncAcao('checkout_nova_data', gs); }catch(eS){}   // v2.1.0.0 ação explícita
         if(typeof addHistorico==='function'){
@@ -8071,11 +8202,12 @@ function renderExpansaoPendencias(){
   }
   atrasadosCo.sort(function(a,b){ return String(a.saida_prevista).localeCompare(String(b.saida_prevista)); });
   const vizHtml=(typeof _gsVizinhaPendHTML==='function')?_gsVizinhaPendHTML():'';   // v2.4.2.2 (Bloco A)
-  if(semVaga.length===0 && semAssin.length===0 && atrasadosCo.length===0 && !vizHtml){
+  const difHtml=gsReservasLigado()?_gsDiferencasHTML():'';   // v2.8.0.0
+  if(semVaga.length===0 && semAssin.length===0 && atrasadosCo.length===0 && !vizHtml && !difHtml){
     return '<div class="exp-empty exp-empty-success">✓ Nenhuma pendência no momento</div>';
   }
 
-  let html=vizHtml;
+  let html=vizHtml+difHtml;
   if(atrasadosCo.length>0){
     html+='<div class="exp-secao-titulo" id="pend-atrasados-titulo">CHECK-OUT ATRASADO ('+atrasadosCo.length+')</div>';
     for(const h of atrasadosCo){
@@ -8083,7 +8215,7 @@ function renderExpansaoPendencias(){
       const veic=[h.model,h.color].filter(Boolean).join(' ')||'—';
       html+='<div class="card-co-atrasado card-pend-assin" style="cursor:pointer" data-gs="'+_vtEsc(h._gs||'')+'" data-vaga="'+_vtEsc(vagaId||'')+'" data-action="card-assin">'+
         '<div class="cav-titulo">⏰ Apt '+_vtEsc(h.apt||'—')+' · '+_vtEsc(veic)+'</div>'+
-        '<div class="cav-subtitulo">'+_vtEsc(h._gs||'')+' · '+(vagaId?'Vaga '+_vtEsc(vagaId):(PASSEIO[h._gs]?'A passeio':'Sem vaga'))+' · saída prevista '+_vtEsc(_fmtDataExibicao(h.saida_prevista))+' · toque para abrir</div>'+
+        '<div class="cav-subtitulo">'+_vtEsc(h._gs||'')+' · '+(vagaId?_vtEsc(gsVagaRotulo(vagaId)):(PASSEIO[h._gs]?'A passeio':'Sem vaga'))+' · saída prevista '+_vtEsc(_fmtDataExibicao(h.saida_prevista))+' · toque para abrir</div>'+
         // v2.4.2.0 (Bloco D): as duas ações direto na pendência
         '<div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="bcx co-atr-chk b2-pilha" style="flex:1;font-size:12px" onclick="event.stopPropagation();gsAtrasadoCheckout(\''+_vtEsc(h._gs||'')+'\')"><span class="b2-ic">🚪</span> <span class="b2-tx">Fazer check-out</span></button>'+
         '<button type="button" class="bcx co-atr-data b2-pilha" style="flex:1;font-size:12px" onclick="event.stopPropagation();fecharExpansao();gsAlterarDataPrevista(\''+_vtEsc(h._gs||'')+'\')"><span class="b2-ic">📅</span> <span class="b2-tx">Alterar data prevista</span></button></div>'+
@@ -8111,7 +8243,7 @@ function renderExpansaoPendencias(){
     html+='<div class="exp-secao-titulo">ASSINATURA PENDENTE ('+semAssin.length+')</div>';
     for(const item of semAssin){
       const h=item.hospedagem, v=item.vistoria;
-      const vaga=h.vaga_inicial?('Vaga '+h.vaga_inicial):'Aguardando vaga';
+      const vaga=h.vaga_inicial?(gsVagaRotulo(h.vaga_inicial)):'Aguardando vaga';
       const veic=[h.model,h.color].filter(Boolean).join(' ')||'—';
       const vagaId=_vagaIdDoGs(h._gs);
       html+='<div class="card-pend-assin" style="cursor:pointer" data-gs="'+_vtEsc(h._gs||'')+'" data-vaga="'+_vtEsc(vagaId||'')+'" data-action="card-assin">'+
@@ -8126,6 +8258,7 @@ function renderExpansaoPendencias(){
 
 function bindHandlersPendencias(){
   const corpo=document.getElementById('exp-corpo'); if(!corpo) return;
+  corpo.querySelectorAll('[data-dif]').forEach(function(b){ b.onclick=function(){ gsDiferencaAbrir(b.dataset.dif); }; });
   // v1.9.4.1.5: toque no card "aguardando vaga" → Detalhes
   corpo.querySelectorAll('.card-aguardando-vaga[data-action="card"]').forEach(function(card){
     card.addEventListener('click',function(e){
@@ -8212,9 +8345,9 @@ function renderExpansaoHospedados(filtro){
       tagAg='<span class="tag-aguardando">⏳ Aguardando vaga</span>';
     } else {
       const vagaKey=_vagaIdDoGs(h.numero);
-      if(vagaKey){ vaga='Vaga '+vagaKey; vagaIdEl=vagaKey; }
+      if(vagaKey){ vaga=gsVagaRotulo(vagaKey); vagaIdEl=vagaKey; }
       else if(PASSEIO[h.numero]) vaga='A passeio';
-      else if(h.vaga_inicial) vaga='Vaga '+h.vaga_inicial;
+      else if(h.vaga_inicial) vaga=gsVagaRotulo(h.vaga_inicial);
     }
     const veic=[h.model,h.color,h.plate].filter(Boolean).join(' · ')||'—';
     const click=vagaIdEl
@@ -8919,19 +9052,234 @@ try{ RESERVAS_RESUMO=JSON.parse(localStorage.getItem(GS_RESERVAS_LS)||'null'); }
 function gsReservasReceber(txt){
   try{ RESERVAS_RESUMO=JSON.parse(txt); }catch(e){ return; }
   try{ localStorage.setItem(GS_RESERVAS_LS,txt); }catch(e){}   // sem espaço: vale o que está na memória
-  _gsReservasBloco();
+  _gsReservasBloco(); try{ renderAgrupadoresPainel(); }catch(e){}
 }
 function gsReservasVinculos(){
   const lim=Date.now()-60*864e5, out=[];
   Object.keys(HOSPEDAGENS||{}).forEach(function(gs){
     const h=HOSPEDAGENS[gs]; if(!h || !h.apt || !h.checkin_ts || (h.checkout_ts && h.checkout_ts<lim)) return;
-    let lugar='aguardando vaga';
+    let lugar='aguardando vaga', fora=false;
     if(PASSEIO[gs]) lugar='a passeio';
-    else { const v=Object.keys(S).find(function(k){ return S[k].status==='occupied' && S[k].hospedagem===gs && !S[k].hmergeCoberta; }); if(v) lugar='vaga '+v; }
+    else { const v=Object.keys(S).find(function(k){ return S[k].status==='occupied' && S[k].hospedagem===gs && !S[k].hmergeCoberta; }); if(v) { fora=gsVagaFora(v); lugar=fora?gsVagaNome(v):'vaga '+v; } }
     out.push({ gs:gs, apto:String(h.apt), nome:h.guest||'', veic:[h.model,h.color].filter(Boolean).join(' '), tipo:h.size==='large'?'G':'P',
-      entrada:_localISO(new Date(h.checkin_ts)), saida:h.saida_prevista||'', saiu:h.checkout_ts||0, lugar:h.checkout_ts?'':lugar, res:h.reserva||null });
+      entrada:_localISO(new Date(h.checkin_ts)), saida:h.saida_prevista||'', saiu:h.checkout_ts||0, lugar:h.checkout_ts?'':lugar, fora:fora&&!h.checkout_ts, res:h.reserva||null });
   });
   return out;
+}
+// ── v2.8.0.0 — DADOS DO RESERVAS IGUAIS EM TODOS OS DISPOSITIVOS ─────────────
+// Cada registro é uma chave da configuração da empresa no servidor: `res|tipo|id|dispositivo` = {t: hora, v: dado}. Um
+// dispositivo só escreve nas chaves DELE; quem lê fica com a mais nova. Assim nunca há conflito e não precisou de SQL novo.
+// tipos: pdf (relatórios), aj (ajustes), ct (telefones), mn (reservas manuais), ev (mensagens), ge (modelos), ly (desenho do
+// mapa), lz (limpeza), so (solução de uma diferença). Guardado como TEXTO: comparar é barato mesmo com o PDF inteiro.
+const GS_RES_LS='garagespot_res_dados', GS_RES_DISP_LS='gs-srv-res-disp', GS_RES_NOVO_LS='garagespot_res_novo';   // `gs-srv-*` nunca vai em backup
+let RES_DADOS=null, _gsResVer=0, _gsResCache=null, _gsResT=0, _gsResAvisado=false;
+function _gsResCarregar(){ try{ RES_DADOS=JSON.parse(localStorage.getItem(GS_RES_LS)||'{}')||{}; }catch(e){ RES_DADOS={}; } _gsResVer++; return RES_DADOS; }
+function _gsResDados(){ return RES_DADOS || _gsResCarregar(); }
+function _gsResDisp(){ let d=''; try{ d=localStorage.getItem(GS_RES_DISP_LS)||''; if(!d){ d=Math.random().toString(36).slice(2,8); localStorage.setItem(GS_RES_DISP_LS,d); } }catch(e){} return d||'x'; }
+function _gsResPersistir(ja){
+  clearTimeout(_gsResT); _gsResT=0;
+  if(!ja){ _gsResT=setTimeout(function(){ _gsResPersistir(true); },300); return; }
+  try{ localStorage.setItem(GS_RES_LS,JSON.stringify(RES_DADOS||{})); }
+  catch(e){ if(!_gsResAvisado){ _gsResAvisado=true; addLogSistema('Reservas: sem espaço neste dispositivo para guardar a cópia dos dados ('+(e&&e.name)+')'); } }
+}
+window.addEventListener('pagehide',function(){ if(_gsResT) _gsResPersistir(true); });
+function _gsResLer(k){ try{ return JSON.parse(_gsResDados()[k]).valor; }catch(e){ return null; } }
+// chamado pelo quadro (sinc.js) e pelas telas daqui
+function gsResGravar(tipo, id, t, v){
+  if(!gsReservasLigado()) return;
+  const k='res|'+tipo+'|'+id+'|'+_gsResDisp(), a=_gsResLer(k); if(a && a.t>t) return;
+  _gsResDados()[k]=JSON.stringify({ valor:{ t:t, v:v===undefined?null:v } });
+  _gsResVer++; _gsResPersistir(); try{ _gsSyncMarcarSuja('config'); }catch(e){}
+}
+// o que vale hoje: {'tipo|id': {t, v}}
+function gsResEfetivo(){
+  if(_gsResCache && _gsResCache.ver===_gsResVer && RES_DADOS) return _gsResCache.m;
+  const m={}, log={};
+  Object.keys(_gsResDados()).forEach(function(k){
+    const p=k.split('|'), id=p[1]+'|'+p.slice(2,-1).join('|'), r=_gsResLer(k); if(!r) return;
+    if(p[1]==='aj' && r.v && r.v.historico && r.v.historico.length) (log[id]=log[id]||[]).push(r.v.historico);
+    if(!m[id] || r.t>m[id].t) m[id]=r;
+  });
+  // dois dispositivos mexeram na mesma reserva: vale a última alteração, mas o registro de quem fez o quê soma os dois
+  Object.keys(log).forEach(function(id){
+    if(log[id].length<2 || !m[id].v) return;
+    const vistos={}, l=[].concat.apply([],log[id]).filter(function(e){ const s=JSON.stringify(e); if(vistos[s]) return false; vistos[s]=1; return true; });
+    m[id]={ t:m[id].t, v:Object.assign({},m[id].v,{ historico:l.sort(function(a,b){ return String(a.dataHora).localeCompare(String(b.dataHora)); }).slice(-40) }) };
+  });
+  _gsResCache={ ver:_gsResVer, m:m }; return m;
+}
+function _gsResRecebido(k, d){   // veio do servidor
+  const v=d && d.valor; if(!v || !v.t) return false;
+  const a=_gsResLer(k); if(a && a.t>v.t) return false;
+  const txt=JSON.stringify({ valor:v }); if(_gsResDados()[k]===txt) return false;
+  RES_DADOS[k]=txt; _gsResVer++;
+  // relatório mais novo de outro dispositivo: a cópia antiga DESTE não precisa mais ocupar espaço
+  const p=k.split('|');
+  if(p[1]==='pdf' && v.v){ const meu='res|pdf|'+p[2]+'|'+_gsResDisp(), m=_gsResLer(meu); if(meu!==k && m && m.v && m.t<v.t){ RES_DADOS[meu]=JSON.stringify({ valor:{ t:m.t, v:null } }); try{ _gsSyncMarcarSuja('config'); }catch(e){} } }
+  _gsResPersistir();
+  if(p[1]!=='so') try{ localStorage.setItem(GS_RES_NOVO_LS,'1'); }catch(e){}
+  _gsResEntregar(); return true;
+}
+let _gsResEntregaT=0;
+function _gsResEntregar(){   // leva ao quadro das Reservas o que chegou (abre por trás, se preciso)
+  clearTimeout(_gsResEntregaT);
+  _gsResEntregaT=setTimeout(function(){
+    _gsReservasAvisar();
+    let novo=false; try{ novo=localStorage.getItem(GS_RES_NOVO_LS)==='1'; }catch(e){}
+    if(!novo || !gsReservasLigado()) return;
+    gsReservasGarantir().then(function(w){
+      if(!w.gsSincPronto) return;               // ainda abrindo: ele mesmo busca tudo ao terminar
+      return w.gsSincReceber().then(function(){ try{ localStorage.removeItem(GS_RES_NOVO_LS); }catch(e){} });
+    }).catch(function(e){ console.warn('[reservas] receber:',e&&e.message); });
+  },400);
+}
+function gsResQuadroPronto(){ try{ localStorage.removeItem(GS_RES_NOVO_LS); }catch(e){} }
+// v2.8.0.0 — backup: entra o que for mais novo (nada do dispositivo é desfeito)
+function _gsResDoBackup(txt){
+  let v={}, n=0; try{ v=JSON.parse(txt||'{}')||{}; }catch(e){ return 0; }
+  Object.keys(v).forEach(function(k){ if(k.indexOf('res|')!==0) return; let d=null; try{ d=JSON.parse(v[k]); }catch(e){} const a=_gsResLer(k); if(!d || !d.valor || (a && a.t>=d.valor.t)) return; _gsResDados()[k]=v[k]; n++; });
+  if(n){ _gsResVer++; _gsResPersistir(true); try{ localStorage.setItem(GS_RES_NOVO_LS,'1'); _gsSyncMarcarSuja('config'); }catch(e){} _gsResEntregar(); }
+  return n;
+}
+
+// ── DIFERENÇAS ENTRE O RELATÓRIO DO HOTEL (comandas) E A GARAGEM ────────────
+// O relatório NUNCA faz check-in, check-out nem apaga nada: vira pergunta em Pendências. Só se compara o que aconteceu ANTES
+// da emissão dele. A resposta vale até a data escolhida, porque sobem vários relatórios por dia.
+function _gsNomeIgual(a, b){
+  const n=function(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').split(/\s+/).filter(function(x){ return x.length>2; }); };
+  const x=n(a), y=n(b); if(x.length<2 || y.length<2) return false;
+  return x[0]===y[0] && x[x.length-1]===y[y.length-1];
+}
+function _gsSolucao(chave){ const r=gsResEfetivo()['so|'+chave]; return r && r.v && r.v.ate>=_hojeLocalISO() ? r.v : null; }
+function gsDiferencas(){
+  const R=RESERVAS_RESUMO, em=R && R.hosp && R.hosp.em, hoje=_hojeLocalISO(), out=[];
+  if(!gsReservasLigado()) return out;
+  const ativas=Object.keys(HOSPEDAGENS||{}).filter(function(g){ const h=HOSPEDAGENS[g]; return h && !h.checkout_ts && h.status!=='duplicada' && h.apt && !gsSrvForaHosp(g); });
+  // "só hoje" venceu: pergunta de novo se o carro continua na garagem de fora
+  ativas.forEach(function(g){ const m=HOSPEDAGENS[g].marcado; if(m && m.ate && m.ate<hoje) out.push({ tipo:'conferir', chave:'c|'+g, gs:g }); });
+  if(!em || !Array.isArray(R.com)) return out;
+  const usada={}, soltas=[];
+  R.com.filter(function(c){ return !c.moto && c.apto && c.s>=hoje; }).forEach(function(c){
+    const l=ativas.filter(function(g){ return !usada[g] && gsAptoNorm(HOSPEDAGENS[g].apt)===gsAptoNorm(c.apto); });
+    const g=l.find(function(x){ return _gsNomeIgual(HOSPEDAGENS[x].guest,c.nome); })||l[0];
+    if(!g){ soltas.push(c); return; }
+    usada[g]=1; const h=HOSPEDAGENS[g];
+    if(h.saida_prevista && h.saida_prevista!==c.s && Math.max(h.checkin_ts||0,h.saida_em||0)<em) out.push({ tipo:'saida', chave:'s|'+g+'|'+c.s, gs:g, c:c });
+  });
+  const antigas=ativas.filter(function(g){ return !usada[g] && HOSPEDAGENS[g].checkin_ts<em; });
+  soltas.forEach(function(c){
+    const g=antigas.find(function(x){ return !usada[x] && _gsNomeIgual(HOSPEDAGENS[x].guest,c.nome); });
+    if(g){ const ch='m|'+g+'|'+gsAptoNorm(c.apto); if(!_gsSolucao(ch)){ usada[g]=1; out.push({ tipo:'apto', chave:ch, gs:g, c:c }); return; } }
+    // saiu da garagem DEPOIS de o relatório ser emitido, ou já marcada como "não vai usar garagem": não é diferença
+    const saiu=Object.keys(HOSPEDAGENS).filter(function(x){ const h=HOSPEDAGENS[x]; return h && h.checkout_ts && gsAptoNorm(h.apt)===gsAptoNorm(c.apto) && _localISO(new Date(h.checkout_ts))>=c.e; }).sort(function(a,b){ return HOSPEDAGENS[b].checkout_ts-HOSPEDAGENS[a].checkout_ts; })[0];
+    if(saiu && HOSPEDAGENS[saiu].checkout_ts>em) return;
+    if((R.itens||[]).some(function(r){ return r.nu && gsAptoNorm(r.apto)===gsAptoNorm(c.apto) && r.e<=hoje && r.s>=hoje; })) return;
+    out.push({ tipo:'sem', chave:'a|'+gsAptoNorm(c.apto)+'|'+c.e+'|'+(c.idx||1), c:c, saiu:saiu||'' });
+  });
+  antigas.forEach(function(g){ if(!usada[g]) out.push({ tipo:'fora', chave:'b|'+g, gs:g }); });
+  const ap=function(d){ return parseInt(d.gs?HOSPEDAGENS[d.gs].apt:d.c.apto)||9999; };
+  return out.filter(function(d){ return !_gsSolucao(d.chave); }).sort(function(a,b){ return ap(a)-ap(b); });
+}
+function _gsDifTexto(d){
+  const h=d.gs?HOSPEDAGENS[d.gs]:null, v=d.gs?_vagaIdDoGs(d.gs):'', onde=v?gsVagaRotulo(v):d.gs&&PASSEIO[d.gs]?'A passeio':'Sem vaga';
+  const tit=h?gsJunta('Apt '+gsAptoMostra(h.apt),[h.model,h.color].filter(Boolean).join(' ')||h.guest):gsJunta('Apt '+gsAptoMostra(d.c.apto),d.c.nome);
+  return [tit, d.tipo==='sem'?'Hospedado no hotel, mas sem check-in na garagem'
+    :d.tipo==='fora'?(!v?onde:gsVagaFora(v)?gsVagaEm(v).replace(/^n/,'N'):'Na vaga '+v)+', mas não consta nas comandas'
+    :d.tipo==='apto'?'No relatório, este hóspede está no apto '+gsAptoMostra(d.c.apto)
+    :d.tipo==='saida'?'Saída '+_gsDM(h.saida_prevista)+' na garagem e '+_gsDM(d.c.s)+' no relatório'
+    :'Marcado '+(v?gsVagaEm(v):'em outra garagem')+' só até '+_gsDM(h.marcado.ate), onde, v];
+}
+function _gsDiferencasHTML(){
+  let l=[]; try{ l=gsDiferencas(); }catch(e){ console.warn('[diferenças]',e&&e.message); }
+  return l.length?'<div class="exp-secao-titulo" id="pend-dif-titulo">DIFERENÇAS COM O RELATÓRIO DO HOTEL ('+l.length+')</div>'+l.map(function(d){ const t=_gsDifTexto(d);
+    return '<button type="button" class="exp-item rh-item clicavel" data-dif="'+_vtEsc(d.chave)+'"><span><span class="exp-item-titulo">'+_vtEsc(t[0])+'</span><span class="exp-item-sub">'+_vtEsc(t[1])+'</span></span></button>'; }).join(''):'';
+}
+function gsDiferencaAbrir(chave){
+  const d=gsDiferencas().find(function(x){ return x.chave===chave; });
+  if(!d){ closeOv(); showToast('Esta diferença já foi resolvida',3000); _gsDifAtualizar(); return; }
+  const h=d.gs?HOSPEDAGENS[d.gs]:null, t=_gsDifTexto(d), onde=t[2], v=t[3], eu=function(){ gsDiferencaAbrir(chave); }, em=_dtLocal(new Date(RESERVAS_RESUMO.hosp?RESERVAS_RESUMO.hosp.em:0));
+  const lin=function(a,b){ return '<div class="dr"><span class="dl">'+a+'</span><span class="dv">'+_vtEsc(b)+'</span></div>'; };
+  const sair=['door-exit','O veículo já saiu','Fazer check-out',function(){ _gsDetAtras={voltar:eu}; if(v) doChk(v); else if(PASSEIO[d.gs]) showPasseioCheckout(d.gs); else abrirDetalhesAguardando(d.gs); }];
+  const editar=function(campo,valor){ const id=v||(PASSEIO[d.gs]?d.gs:''); if(!id){ closeOv(); abrirDetalhesAguardando(d.gs); return; } showEdit(id,!v); const e=document.getElementById(campo); if(e) e.value=valor; document.getElementById('e-save').click(); };
+  let linhas='', perg='', ops=[];
+  if(d.tipo==='sem'){
+    linhas=lin('Hospedado até',_fmtDataExibicao(d.c.s))+lin('Na garagem',d.saiu?'Check-out em '+_dtLocal(HOSPEDAGENS[d.saiu].checkout_ts):'Sem check-in'); perg='Onde está o veículo?';
+    ops=[['carro-entrando','Fazer check-in',gsGaragensLigado()?'Hotel, Dalcelis ou Rua 1950':'Vistoria e escolha da vaga',function(){ _gsDetAtras={voltar:eu}; novoCheckin({ pre:d.c }); }]];
+    if(gsGaragensLigado()) ops.push(['map-pin','Está em outra garagem','Só marcar, sem fotos nem assinatura',function(){
+      const tx=_vtEsc(t[0]);
+      gsEscolherGaragem({ tit:'Em qual garagem está?', txt:tx, txtVaga:tx+'<br>Escolha a vaga em que ele está.', soFora:true, voltar:eu, cb:function(vaga){ _gsAteQuando(d,[['Garagem escolhida',gsVagaNome(vaga)]],d.c.s,eu,function(ate,u){ _gsMarcarFora(d,vaga,ate,u); }); } }); }]);
+    ops.push(['ban','Não há veículo','Avisa a recepção',function(){ _gsAteQuando(d,[['Resposta','Não há veículo']],d.c.s,eu,function(ate,u){ _gsSolucaoGravar(d,ate,u,'Não há veículo',t[0]+': tem garagem na comanda, mas não há veículo.'); }); }]);
+  } else if(d.tipo==='fora'){
+    linhas=lin('Vaga',v?gsVagaNome(v):onde)+lin('Hospedagem',d.gs)+lin('Hóspede',h.guest||'—')+lin('Comandas de '+em,'Não consta');
+    ops=[sair,['home','Continua hospedado','Avisa a recepção para verificar a comanda',function(){ _gsAteQuando(d,[['Resposta','Continua hospedado']],h.saida_prevista,eu,function(ate,u){ _gsSolucaoGravar(d,ate,u,'Continua hospedado',t[0]+' ('+onde+'): está na garagem, mas não consta nas comandas.'); }); }]];
+  } else if(d.tipo==='apto'){
+    linhas=lin('Hóspede',h.guest||'—')+lin('Apto na garagem',gsAptoMostra(h.apt))+lin('Apto no relatório',gsAptoMostra(d.c.apto))+lin('Vaga',v?gsVagaNome(v):onde); perg='O hóspede mudou de apartamento?';
+    ops=[['arrows-exchange','Sim, mudou para o '+gsAptoMostra(d.c.apto),'Atualiza o apto do carro',function(){ editar('e-apt',gsAptoMostra(d.c.apto)); }],
+      ['ban','Não, são pessoas diferentes','',function(){ _gsSolucaoPedir(d,d.c.s,'Não é o mesmo hóspede',eu); }]];
+  } else if(d.tipo==='saida'){
+    linhas=lin('Hóspede',h.guest||'—')+lin('Saída na garagem',_fmtDataExibicao(h.saida_prevista))+lin('Saída no relatório',_fmtDataExibicao(d.c.s)); perg='Qual data vale?';
+    ops=[['calendar','Usar a do relatório',_fmtDataExibicao(d.c.s),function(){ editar('e-saida',d.c.s); }],['clock','Manter a da garagem',_fmtDataExibicao(h.saida_prevista),function(){ _gsSolucaoPedir(d,d.c.s>h.saida_prevista?d.c.s:h.saida_prevista,'Mantida a saída da garagem',eu); }]];
+  } else {
+    linhas=lin('Garagem',v?gsVagaNome(v):onde)+lin('Hospedagem',d.gs)+lin('Hóspede',h.guest||'—'); perg='O veículo continua lá?';
+    ops=[['map-pin','Continua lá','',function(){ _gsAteQuando(d,[['Garagem',v?gsVagaNome(v):onde]],h.saida_prevista,eu,function(ate,u){ h.marcado=Object.assign({},h.marcado,{ate:ate}); saveHospedagens(); _gsDifRegistrar(d,u,'continua '+(v?gsVagaEm(v):'na garagem')+' até '+_gsDM(ate)); }); }]];
+    if(v) ops.push(['arrows-exchange','Mudou de garagem','',function(){ gsMudarGaragem(v); }]);
+    ops.push(sair);
+  }
+  showM('<div class="mt" id="dif-tit">'+_vtEsc(t[0])+'</div><div id="dif-linhas">'+linhas+'</div>'+(perg?'<div class="dif-perg">'+perg+'</div>':'')+_gsOpcoes(ops)+'<button type="button" class="b2-fechar" id="dif-fechar" onclick="closeOv()">Fechar</button>');
+  _gsOpcoesLigar(ops);
+}
+// "Até quando manter esta solução?" → pede quem respondeu → fn(ate, pessoa)
+function _gsAteQuando(d, linhas, saida, voltar, fn){
+  const hoje=_hojeLocalISO(), eu=function(){ _gsAteQuando(d,linhas,saida,voltar,fn); }, ir=function(ate){ return function(){ _gsDetAtras={voltar:eu}; confirmarUsuario('resolvendo a pendência',function(u){ fn(ate,u); }); }; };
+  const ops=[]; if(saida && saida>hoje) ops.push(['calendar','Até a saída',_fmtDataExibicao(saida),ir(saida)]); ops.push(['clock','Só hoje','Pergunta de novo amanhã',ir(hoje)]);
+  showM('<div class="mt">'+_vtEsc(_gsDifTexto(d)[0])+'</div>'+linhas.map(function(l){ return '<div class="dr"><span class="dl">'+_vtEsc(l[0])+'</span><span class="dv">'+_vtEsc(l[1])+'</span></div>'; }).join('')+
+    '<div class="dif-perg">Até quando manter esta solução? Enquanto ela valer, os próximos relatórios não vão perguntar de novo.</div>'+_gsOpcoes(ops)+'<button type="button" class="b2-fechar" id="ate-voltar">Voltar</button>');
+  _gsOpcoesLigar(ops); document.getElementById('ate-voltar').onclick=voltar;
+}
+function _gsSolucaoPedir(d, ate, resp, voltar){ _gsDetAtras={voltar:voltar}; confirmarUsuario('resolvendo a pendência',function(u){ _gsSolucaoGravar(d,ate,u,resp,''); }); }
+function _gsSolucaoGravar(d, ate, u, resp, aviso){
+  const t=Date.now(); gsResGravar('so',d.chave,t,{ tipo:d.tipo, resp:resp, ate:ate, quem:u?u.nome:'—', em:t, tit:_gsDifTexto(d)[0], aviso:aviso||'' });
+  _gsDifRegistrar(d,u,resp+' (vale até '+_gsDM(ate)+')',aviso);
+}
+function _gsDifRegistrar(d, u, tx, aviso){
+  const quem=u?gsJunta(u.nome,u.cargo):'—', tit=_gsDifTexto(d)[0];
+  addLogSistema('Diferença com o relatório, '+tit+': '+tx,{ aud:true, acao:'diferenca_relatorio', alvo:d.gs||('apto '+d.c.apto), quem:quem, origem:'usuario' });
+  if(d.gs) addHistorico(HOSPEDAGENS[d.gs].apt,'conferencia_relatorio',_vagaIdDoGs(d.gs)||'',tx,quem,d.gs);
+  closeOv(); _gsDifAtualizar(); showToast('✅ '+(aviso?'Registrado. A recepção será avisada.':'Registrado'),3000);
+}
+function _gsDifAtualizar(){
+  try{ renderAgrupadoresPainel(); }catch(e){}
+  if(_expansaoEstaAberta() && _expansaoGrupoAtual==='pendencias') abrirExpansao('pendencias');
+  _gsReservasAvisar();
+}
+// "Está em outra garagem": hospedagem sem fotos nem assinatura, na vaga escolhida (dá para completar depois em Editar)
+function _gsMarcarFora(d, vaga, ate, u){
+  if(!S[vaga] || S[vaga].status!=='free'){ closeOv(); showToast('Esta vaga não está mais livre',3500); return; }
+  const apt=gsAptoMostra(d.c.apto), antes=Object.assign({},HOSPEDAGENS);
+  ssz='small'; saveV(vaga,apt,'','','',d.c.nome||'','',true,u,d.c.s);
+  const gs=Object.keys(HOSPEDAGENS).find(function(g){ return !antes[g]; }); if(!gs) return;
+  HOSPEDAGENS[gs].marcado={ ate:ate, quem:u?u.nome:'—', em:Date.now() };
+  const r=((RESERVAS_RESUMO && RESERVAS_RESUMO.itens)||[]).find(function(x){ return gsAptoNorm(x.apto)===gsAptoNorm(apt) && x.e===d.c.e && !_gsReservaGS(x,{}); }); if(r) HOSPEDAGENS[gs].reserva=_gsReservaVinculo(r);
+  saveHospedagens(); addHistorico(apt,'conferencia_relatorio',vaga,'Marcado '+gsVagaEm(vaga)+', sem fotos nem assinatura (estava nas comandas do hotel)',u?gsJunta(u.nome,u.cargo):'—',gs);
+  addLogSistema('Diferença com o relatório: apto '+apt+' marcado '+gsVagaEm(vaga)+' ('+gs+')',{ aud:true, acao:'diferenca_relatorio', alvo:gs, quem:u?gsJunta(u.nome,u.cargo):'—', origem:'usuario' });
+  _gsDifAtualizar(); showToast('✅ Apt '+apt+' marcado '+gsVagaEm(vaga),3500);
+}
+// avisos da garagem para a recepção: aparecem na aba Reservas até alguém marcar como verificado
+function gsAvisosRecepcao(){
+  const m=gsResEfetivo(), hoje=_hojeLocalISO();
+  return Object.keys(m).filter(function(k){ const v=m[k].v; return k.indexOf('so|')===0 && v && v.aviso && !v.ok && v.ate>=hoje; }).map(function(k){ return { chave:k.slice(3), v:m[k].v }; }).sort(function(a,b){ return b.v.em-a.v.em; });
+}
+function gsAvisosAbrir(){
+  const l=gsAvisosRecepcao(); if(!l.length){ closeOv(); return; }
+  showM('<div class="mt">Avisos da garagem</div>'+l.map(function(a,i){ return '<div class="av-rec"><div>'+_vtEsc(a.v.aviso)+'<small>'+_vtEsc(gsJunta(a.v.quem,_dtLocal(a.v.em)))+'</small></div><button type="button" class="b2c azul" data-av="'+i+'">Verificado</button></div>'; }).join('')+'<button type="button" class="b2-fechar" onclick="closeOv()">Fechar</button>');
+  document.querySelectorAll('#mc [data-av]').forEach(function(b){ b.onclick=function(){
+    const a=l[+b.dataset.av]; _gsDetAtras={voltar:gsAvisosAbrir};
+    confirmarUsuario('verificando o aviso',function(u){
+      gsResGravar('so',a.chave,Date.now(),Object.assign({},a.v,{ ok:{ quem:u?u.nome:'—', em:Date.now() } }));
+      addLogSistema('Aviso da garagem verificado: '+a.v.aviso,{ aud:true, acao:'aviso_verificado', alvo:a.v.tit||'', quem:u?gsJunta(u.nome,u.cargo):'—', origem:'usuario' });
+      _gsReservasAvisar(); gsAvisosAbrir();
+    },'reservas');
+  }; });
 }
 let _gsReservasAvisoT=0;
 function _gsReservasAvisar(){   // a garagem mudou: Painel e quadro acompanham
@@ -8958,7 +9306,7 @@ function gsReservasGarantir(){   // abre o quadro por trás, se preciso, e esper
 function _gsReservaGS(r, usados){
   const l=Object.keys(HOSPEDAGENS||{}).filter(function(gs){ return !usados[gs]; });
   return l.find(function(gs){ const v=HOSPEDAGENS[gs].reserva; return v && (v.id===r.id || (v.nro && !/^AUTO/.test(v.nro) && v.nro===r.nro && (v.idx||1)===r.idx)); }) ||
-    (r.apto ? l.find(function(gs){ const h=HOSPEDAGENS[gs]; if(h.reserva || !h.checkin_ts || String(h.apt)!==r.apto) return false; const d=_localISO(new Date(h.checkin_ts)); return d>=r.e && d<r.s; }) : '') || '';
+    (r.apto ? l.find(function(gs){ const h=HOSPEDAGENS[gs]; if(h.reserva || !h.checkin_ts || gsAptoNorm(h.apt)!==gsAptoNorm(r.apto)) return false; const d=_localISO(new Date(h.checkin_ts)); return d>=r.e && d<r.s; }) : '') || '';
 }
 function gsReservasDoDia(){
   const hoje=_hojeLocalISO(), o=new Date(); o.setDate(o.getDate()-1); const ontem=_localISO(o);
@@ -8977,80 +9325,107 @@ function gsReservasDoDia(){
   return d;
 }
 function _gsReservaPorId(id){ return ((RESERVAS_RESUMO && RESERVAS_RESUMO.itens)||[]).find(function(r){ return r.id===id; })||null; }
-function _gsReservaTipo(r){ return r.tipo==='m'?'Moto':(r.tipo==='g'?'Carro grande':'Carro pequeno'); }
-function _gsReservaSit(r){ return r.nu?['nao','Não vai usar']:r.over?['over','Overbooking']:r.st==='aguardando'?['aguard','Aguardando']:['conf','Confirmada']; }
+function _gsReservaTipo(r){ return r.tipo==='m'?'Moto':r.grande?'Carro grande':'Carro'; }   // v2.8.0.0: "grande" só quando está escrito na reserva
+function _gsReservaSit(r){ return r.nu?['nao','Não vai usar']:r.over?(r.aut?['aut','Autorizado']:['over','Overbooking']):r.st==='aguardando'?['aguard','Verificar garagem']:['conf','Confirmada']; }
 function _gsDM(iso){ return String(iso||'').split('-').reverse().slice(0,2).join('/'); }
-function _gsReservaLinha(r, semSit, comEntrada){
-  const s=_gsReservaSit(r);
-  return '<button type="button" class="res-li" data-res="'+_vtEsc(r.id)+'"><span class="res-ap">'+_vtEsc(r.apto||'—')+'</span><span class="res-tx"><strong>'+_vtEsc(r.nome)+'</strong><span>'+
-    _vtEsc(gsJunta(_gsReservaTipo(r)+(r.tot>1?' '+r.seq+' de '+r.tot:''),(comEntrada?'entrada '+_gsDM(r.e):'até '+_gsDM(r.s))))+'</span></span>'+(semSit?'':'<span class="res-sit '+s[0]+'">'+s[1]+'</span>')+'</button>';
+// v2.8.0.0 — apartamentos do hotel (lista do Douglas, 30/12/2026): bloco e categoria; 001 a 005 são os de família
+function gsAptoNorm(a){ a=String(a==null?'':a).trim(); return /^\d+$/.test(a) ? String(+a) : a.toLowerCase(); }   // o PDF escreve "3", a equipe "003"
+function gsAptoMostra(a){ a=String(a==null?'':a).trim(); return /^\d{1,2}$/.test(a) ? ('00'+(+a)).slice(-3) : a; }
+function gsAptoInfo(a){
+  const n=/^\d+$/.test(String(a||'').trim()) ? +a : 0, em=function(l){ return l.some(function(x){ return n>=x[0] && n<=x[1]; }); };
+  const bloco=em([[1,4],[121,131],[232,246],[347,361],[462,472]])?'A':em([[5,5],[269,280],[381,392]])?'B':'';
+  return { bloco:bloco, cat:!bloco?'':n<=5?'Família':bloco==='A'?'Standard':'Superior' };
 }
-function _gsReservasLigarLinhas(raiz, voltar){ raiz.querySelectorAll('[data-res]').forEach(function(b){ b.onclick=function(){ gsReservaAbrir(b.dataset.res, voltar); }; }); }
+// cartão do Painel: quatro números, só o que ainda falta fazer hoje
+function _gsReservasCartao(){
+  const t=function(cor,id,l,f){ return '<div class="grupo-tile '+cor+'" data-filtro="'+f+'" onclick="event.stopPropagation();abrirExpansao(\'reservas\',\''+f+'\')"><div class="grupo-tile-num" id="'+id+'">0</div><div class="grupo-tile-label">'+l+'</div></div>'; };
+  return '<div class="grupo-card" id="grupo-reservas" data-grupo="reservas" onclick="abrirExpansao(\'reservas\',\'tudo\')"><div class="grupo-chevron">›</div><div class="grupo-titulo"><div class="grupo-icon">'+gi('calendar')+'</div><div class="grupo-titulo-texto">Reservas Hoje</div></div><div class="grupo-tiles-2col">'+
+    t('azul','rh-conf','Garagem confirmada','conf')+t('amarelo','rh-aguard','Verificar garagem','aguard')+t('vermelho','rh-over','Overbooking','over')+t('laranja','rh-saem','Check-outs','saem')+'</div><div class="res-data velha" id="rh-aviso" style="display:none"></div></div>';
+}
+function gsCheckoutsDoDia(){   // só os que ainda serão dados hoje; passado o horário, vai para "Check-out atrasado" em Pendências
+  return Object.keys(HOSPEDAGENS||{}).filter(function(g){ return !gsSrvForaHosp(g) && HOSPEDAGENS[g] && gsCheckoutEstado(HOSPEDAGENS[g])==='dia'; });
+}
+function _gsReservasRelatorio(){   // frase sobre o relatório usado; `velha` = pede o de hoje
+  const res=RESERVAS_RESUMO && RESERVAS_RESUMO.res;
+  if(!res) return { tx:'Importe o relatório de reservas na aba Reservas.', velha:true };
+  return { tx:res.em?'Relatório de '+_dtLocal(new Date(res.em)):'', velha:!!(res.em && _localISO(new Date(res.em))<_hojeLocalISO()) };
+}
 function _gsReservasBloco(){
-  const el=document.getElementById('painel-reservas'); if(!el) return;
-  if(!RESERVAS_RESUMO || !RESERVAS_RESUMO.res){
-    el.innerHTML='<div class="painel-sec-title">'+gi('calendar')+' Reservas de hoje</div><button type="button" class="res-vazio" id="res-importar">Nenhuma listagem importada neste dispositivo. Toque para importar o PDF.</button>';
-    document.getElementById('res-importar').onclick=function(){ navTo('reservas'); }; return;
-  }
-  const d=gsReservasDoDia(), chegam=d.conf.concat(d.aguard,d.over).sort(function(a,b){ return (parseInt(a.apto)||9999)-(parseInt(b.apto)||9999)||a.idx-b.idx; }), MAX=5;
-  const t=function(k,n,l){ return '<button type="button" class="res-cont '+k+'" data-filtro="'+k+'"><span>'+n+'</span>'+l+'</button>'; };
-  const em=RESERVAS_RESUMO.res.em, velha=em && _localISO(new Date(em))<d.hoje;
-  el.innerHTML='<div class="painel-sec-title">'+gi('calendar')+' Reservas de hoje'+(d.chegaram?'<span class="res-cheg">'+d.chegaram+' já '+(d.chegaram===1?'chegou':'chegaram')+'</span>':'')+'</div>'+
-    '<div class="res-conts">'+t('conf',d.conf.length,d.conf.length===1?'Confirmada':'Confirmadas')+t('aguard',d.aguard.length,'Aguardando')+t('over',d.over.length,'Overbooking')+'</div>'+
-    (chegam.length?chegam.slice(0,MAX).map(function(r){ return _gsReservaLinha(r); }).join(''):'<div class="res-nada">'+(d.chegaram?'Todas as reservas de hoje já chegaram.':'Nenhuma reserva com garagem para hoje.')+'</div>')+
-    ((chegam.length>MAX||d.nao.length||d.ontem.length)?'<button type="button" class="res-todas" id="res-todas">'+(chegam.length>MAX?'Ver todas as '+chegam.length:'Ver lista completa')+(d.ontem.length?' · '+d.ontem.length+' de ontem sem check-in':'')+'</button>':'')+
-    (em?'<div class="res-data'+(velha?' velha':'')+'">Listagem de '+_dtLocal(new Date(em))+(velha?' · importe a de hoje para ver as mudanças':'')+'</div>':'');
-  _gsReservasLigarLinhas(el);
-  el.querySelectorAll('[data-filtro]').forEach(function(b){ b.onclick=function(){ gsReservasLista(b.dataset.filtro); }; });
-  const bt=document.getElementById('res-todas'); if(bt) bt.onclick=function(){ gsReservasLista(''); };
+  if(!document.getElementById('grupo-reservas')) return;
+  const d=gsReservasDoDia(), set=function(i,n){ const e=document.getElementById(i); if(e) e.textContent=n; }, rel=_gsReservasRelatorio(), av=document.getElementById('rh-aviso');
+  set('rh-conf',d.conf.length); set('rh-aguard',d.aguard.length); set('rh-over',d.over.length); set('rh-saem',gsCheckoutsDoDia().length);
+  if(av){ av.style.display=rel.velha?'':'none'; av.textContent=rel.velha&&RESERVAS_RESUMO&&RESERVAS_RESUMO.res?rel.tx+'. Importe o de hoje.':rel.tx; }
+  if(_expansaoEstaAberta() && _expansaoGrupoAtual==='reservas' && _gsRHRedesenhar) _gsRHRedesenhar();
 }
-// lista completa do dia, com busca por apto ou nome
-function gsReservasLista(filtro, termo){
-  const d=gsReservasDoDia(); let f=filtro||'';
-  const chip=function(k,n,l){ return '<button type="button" class="res-chip'+(f===k?' on':'')+'" data-f="'+k+'">'+l+' '+n+'</button>'; };
-  showM(gsJanelaCab('Reservas de hoje','',{semX:true})+
-    '<input class="fi" id="res-busca" type="search" placeholder="Apartamento ou nome" autocomplete="off" value="'+_vtEsc(termo||'')+'">'+
-    '<div class="res-chips" id="res-chips"></div><div class="res-lista" id="res-lista"></div><button type="button" class="b2-fechar" id="res-fechar" onclick="closeOv()">Fechar</button>');
-  const busca=document.getElementById('res-busca');
-  const norm=function(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); };
+// tela que abre dos quadrados, no mesmo padrão das outras listas do Painel
+let _gsRHBusca='', _gsRHRedesenhar=null;
+function gsReservasLista(filtro){ abrirExpansao('reservas',filtro||'tudo'); }
+function _gsReservasExpansao(titulo, sub, corpo, filtro){
+  let f=({conf:1,aguard:1,over:1,saem:1})[filtro]?filtro:'tudo'; _gsRHBusca='';
+  const abas=[['tudo','Tudo'],['conf','Confirmadas'],['aguard','Verificar'],['over','Overbooking'],['saem','Check-outs']];
+  titulo.innerHTML=gi('calendar')+' Reservas Hoje';
+  corpo.innerHTML='<div class="toggle-filtros" id="rh-abas">'+abas.map(function(a){ return '<div class="toggle-item" data-f="'+a[0]+'" role="button">'+a[1]+'</div>'; }).join('')+'</div>'+
+    '<div class="rcp-busca-wrap"><span class="rcp-busca-ico">'+gi('search')+'</span><input class="rcp-busca-input" id="rh-busca" type="search" placeholder="Buscar por apto, hóspede ou reserva..." autocomplete="off"></div><div id="rh-lista"></div>';
+  const norm=function(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }, busca=document.getElementById('rh-busca');
   const desenhar=function(){
-    const q=norm(busca.value).trim(), bate=function(r){ return !q || (/^\d+$/.test(q)?(r.apto.indexOf(q)===0||r.nro.indexOf(q)===0):norm(r.nome).indexOf(q)>=0); };
-    const bloco=function(k,tit,l){ l=l.filter(bate); return (!f||f===k)&&l.length?'<div class="res-sec">'+tit+' ('+l.length+')</div>'+l.map(function(r){ return _gsReservaLinha(r,true,k==='ontem'); }).join(''):''; };
-    document.getElementById('res-chips').innerHTML=chip('',d.total,'Todas')+chip('conf',d.conf.length,'Confirmadas')+chip('aguard',d.aguard.length,'Aguardando')+chip('over',d.over.length,'Overbooking');
-    const l=document.getElementById('res-lista');
-    l.innerHTML=(bloco('conf','Confirmadas',d.conf)+bloco('aguard','Aguardando',d.aguard)+bloco('over','Overbooking',d.over)+
-      (f?'':bloco('ontem','De ontem, sem check-in',d.ontem)+bloco('nao','Não vão usar garagem',d.nao)))||'<div class="res-nada">Nenhuma reserva '+(q?'encontrada para essa busca.':'aqui.')+'</div>';
-    _gsReservasLigarLinhas(l,function(){ gsReservasLista(f,busca.value); });
-    document.querySelectorAll('#res-chips [data-f]').forEach(function(b){ b.onclick=function(){ f=b.dataset.f; desenhar(); }; });
+    const d=gsReservasDoDia(), l=document.getElementById('rh-lista'); if(!l) return;
+    sub.textContent=gsJunta(_gsDM(d.hoje),d.total+' a chegar'+(d.chegaram?', '+d.chegaram+(d.chegaram===1?' já chegou':' já chegaram'):''));
+    document.querySelectorAll('#rh-abas [data-f]').forEach(function(b){ b.classList.toggle('ativo',b.dataset.f===f); });
+    const q=norm(busca.value).trim(), bate=function(apto,nro,tx){ return !q || (/^\d+$/.test(q)?gsAptoMostra(apto).indexOf(q)>=0||String(nro||'').indexOf(q)===0:norm(tx).indexOf(q)>=0); };
+    const linha=function(at,tit,sb,selo){ return '<button type="button" class="exp-item rh-item clicavel" '+at+'><span><span class="exp-item-titulo">'+_vtEsc(tit)+'</span><span class="exp-item-sub">'+_vtEsc(sb)+'</span></span>'+(selo?'<span class="rh-selo '+selo[0]+'">'+selo[1]+'</span>':'')+'</button>'; };
+    const res=function(r){ return linha('data-res="'+_vtEsc(r.id)+'"',gsJunta(r.apto?'Apt '+gsAptoMostra(r.apto):'Sem apto',r.nome),gsJunta(gsAptoInfo(r.apto).cat,'até '+_gsDM(r.s),r.tipo==='m'?'moto':r.tot>1?'veículo '+r.seq+' de '+r.tot:''),_gsReservaSit(r)); };
+    const sai=function(g){ const h=HOSPEDAGENS[g], v=_vagaIdDoGs(g); return linha('data-saem="'+_vtEsc(g)+'"',gsJunta('Apt '+gsAptoMostra(h.apt),[h.model,h.color].filter(Boolean).join(' ')),gsJunta(gsAptoInfo(h.apt).cat,v?gsVagaRotulo(v):PASSEIO[g]?'A passeio':'Sem vaga',g)); };
+    const blocos=function(itens,apto,fn,pre){ return [['A',(pre||'')+'BLOCO A'],['B',(pre||'')+'BLOCO B'],['',(pre||'')+'OUTROS APARTAMENTOS']].map(function(b){ const x=itens.filter(function(i){ return gsAptoInfo(apto(i)).bloco===b[0]; }); return x.length?'<div class="exp-secao-titulo">'+b[1]+' ('+x.length+')</div>'+x.map(fn).join(''):''; }).join(''); };
+    const apR=function(r){ return r.apto; }, apG=function(g){ return HOSPEDAGENS[g].apt; }, por=function(a,b){ return (parseInt(a)||9999)-(parseInt(b)||9999); };
+    const filtra=function(x){ return x.filter(function(r){ return bate(r.apto,r.nro,r.nome); }).sort(function(a,b){ return por(a.apto,b.apto)||a.idx-b.idx; }); };
+    const chegam=filtra(f==='tudo'?d.conf.concat(d.aguard,d.over):f==='saem'?[]:d[f]);
+    const saem=(f==='tudo'||f==='saem')?gsCheckoutsDoDia().filter(function(g){ const h=HOSPEDAGENS[g]; return bate(h.apt,g,gsJunta(h.guest,h.model,h.plate,g)); }).sort(function(a,b){ return por(apG(a),apG(b)); }):[];
+    const nao=f==='tudo'?filtra(d.nao):[], rel=_gsReservasRelatorio();
+    l.innerHTML=(blocos(chegam,apR,res)+(f==='saem'?blocos(saem,apG,sai):saem.length?'<div class="exp-secao-titulo">CHECK-OUTS DO DIA ('+saem.length+')</div>'+saem.map(sai).join(''):'')+
+      (nao.length?'<div class="exp-secao-titulo">NÃO VÃO USAR GARAGEM ('+nao.length+')</div>'+nao.map(res).join(''):'')||'<div class="exp-empty">'+(q?'Nada encontrado para essa busca':f==='saem'?'Nenhum check-out para fazer hoje':f==='tudo'?'Nada para fazer hoje':'Nenhuma reserva aqui')+'</div>')+
+      (rel.tx?'<div class="res-data'+(rel.velha?' velha':'')+'">'+_vtEsc(rel.tx)+(rel.velha&&RESERVAS_RESUMO&&RESERVAS_RESUMO.res?'. Importe o de hoje para ver as mudanças.':'')+'</div>':'');
+    l.querySelectorAll('[data-res]').forEach(function(b){ b.onclick=function(){ gsReservaAbrir(b.dataset.res); }; });
+    l.querySelectorAll('[data-saem]').forEach(function(b){ b.onclick=function(){ const g=b.dataset.saem, v=_vagaIdDoGs(g); if(v) showDet(v,0); else if(PASSEIO[g]) showPasseioDetail(g); else abrirDetalhesAguardando(g); }; });
   };
-  busca.oninput=desenhar; desenhar();
+  document.querySelectorAll('#rh-abas [data-f]').forEach(function(b){ b.onclick=function(){ f=b.dataset.f; _expansaoFiltroAtual=f; desenhar(); }; });
+  busca.oninput=desenhar; _gsRHRedesenhar=desenhar; desenhar();
 }
-function gsReservaAbrir(id, voltar){
-  const r=_gsReservaPorId(id); if(!r){ closeOv(); showToast('Esta reserva não está mais na listagem',3500); return; }
+function gsReservaAbrir(id){
+  const r=_gsReservaPorId(id); if(!r){ closeOv(); showToast('Esta reserva não está mais no relatório',3500); return; }
   const lin=function(a,b){ return b?'<div class="dr"><span class="dl">'+a+'</span><span class="dv">'+_vtEsc(b)+'</span></div>':''; };
-  const s=_gsReservaSit(r), hoje=_hojeLocalISO(), feito=_gsReservaGS(r,{}), futura=r.e>hoje;
-  const aviso=feito||r.hosp?'<div class="b2-aviso">'+gi('circle-check')+'O check-in já foi feito'+(feito?' ('+_vtEsc(feito)+')':'')+'.</div>'
+  const s=_gsReservaSit(r), hoje=_hojeLocalISO(), feito=_gsReservaGS(r,{}), futura=r.e>hoje, chegou=feito||r.hosp, inf=gsAptoInfo(r.apto);
+  const aviso=chegou?'<div class="b2-aviso">'+gi('circle-check')+'O check-in já foi feito'+(feito?' ('+_vtEsc(feito)+')':'')+'.</div>'
     :r.nu?'<div class="b2-aviso">'+gi('info-circle')+'Não vai usar garagem: '+_vtEsc(r.nu.motivo||'')+'. Marcado por '+_vtEsc(r.nu.quem||'—')+(r.nu.em?' em '+_dtLocal(new Date(r.nu.em)):'')+'.</div>'
-    :r.over?'<div class="b2-alerta" id="res-over">'+gi('alert-triangle')+'<div><strong>Overbooking: não há vaga garantida.</strong> Verifique com a recepção antes de receber o carro.</div></div>'
-    :r.st==='aguardando'?'<div class="b2-aviso" id="res-aguard">'+gi('hourglass')+'A garagem desta reserva ainda não foi confirmada pela recepção.</div>':'';
+    :r.over&&r.aut?'<div class="b2-aviso" id="res-aut">'+gi('circle-check')+'Check-in autorizado por '+_vtEsc(r.aut.quem||'—')+(r.aut.em?' em '+_dtLocal(new Date(r.aut.em)):'')+'.</div>'
+    :r.over?'<div class="b2-alerta" id="res-over">'+gi('alert-triangle')+'<div><strong>Verifique com a recepção.</strong> O check-in depende de autorização no mapa de reservas.</div></div>'
+    :r.st==='aguardando'?'<div class="b2-aviso" id="res-aguard">'+gi('hourglass')+'A garagem desta reserva ainda não foi confirmada. Verifique com a recepção.</div>':'';
   let bts='';
-  if(!feito && !r.hosp && !futura){
+  if(!chegou && !futura){
     if(r.nu) bts='<button type="button" class="b2c azul" id="res-desfazer">'+gi('refresh')+'Desfazer: vai usar garagem</button>';
-    else bts=(r.over?'':'<button type="button" class="b2s prim" id="res-checkin">'+gi('carro-entrando')+'Fazer check-in</button>')+
+    else bts=(r.over&&!r.aut?'':'<button type="button" class="b2s prim" id="res-checkin">'+gi('carro-entrando')+'Fazer check-in</button>')+
       '<button type="button" class="b2c cinza" id="res-naousa">'+gi('ban')+'Não vai usar garagem</button>';
   }
-  showM('<div class="mt gs-det-cab"><span class="gs-det-tit">'+_vtEsc(gsJunta(r.apto?'Apto '+r.apto:'Sem apto definido',r.nome))+'</span></div>'+aviso+
-    '<div id="res-linhas" style="margin:8px 0 10px">'+lin('Reserva',/^(AUTO|MAN)/.test(r.nro)?'':r.nro)+lin('Situação',feito||r.hosp?'Hospedado':s[1])+lin('Veículo',_gsReservaTipo(r)+(r.tot>1?' · '+r.seq+' de '+r.tot:''))+
-    lin('Entrada',_fmtDataExibicao(r.e))+lin('Saída',_fmtDataExibicao(r.s))+lin('Origem',r.orig)+'</div>'+
-    '<div class="b2-acoes">'+bts+'</div><button type="button" class="b2-fechar" id="res-voltar">'+(voltar?'Voltar':'Fechar')+'</button>');
-  const eu=function(){ gsReservaAbrir(id,voltar); }, liga=function(i,fn){ const b=document.getElementById(i); if(b) b.onclick=fn; };
-  liga('res-voltar',function(){ if(voltar) voltar(); else closeOv(); });
+  const tit=chegou?'Hospedado':r.nu?'Não vai usar garagem':r.over?'Overbooking':r.st==='aguardando'?'Verificar garagem':'Garagem confirmada';
+  showM('<div class="mt gs-det-cab"><span class="gs-det-tit">'+_vtEsc(gsJunta(r.apto?'Apto '+gsAptoMostra(r.apto):'Sem apto definido',tit))+'</span></div>'+aviso+
+    '<div id="res-linhas" style="margin:8px 0 10px">'+lin('Hóspede',r.nome)+lin('Apartamento',gsJunta(gsAptoMostra(r.apto),inf.cat,inf.bloco?'Bloco '+inf.bloco:''))+lin('Entrada',_fmtDataExibicao(r.e))+lin('Saída',_fmtDataExibicao(r.s))+
+    lin('Veículo',r.tipo==='m'||r.grande||r.tot>1?_gsReservaTipo(r)+(r.tot>1?' · '+r.seq+' de '+r.tot:''):'')+lin('Reserva',/^(AUTO|MAN)/.test(r.nro)?'':r.nro)+lin('Origem',r.orig)+'</div>'+
+    '<div class="b2-acoes">'+bts+'</div><button type="button" class="b2-fechar" id="res-voltar">Fechar</button>');
+  const eu=function(){ gsReservaAbrir(id); }, liga=function(i,fn){ const b=document.getElementById(i); if(b) b.onclick=fn; };
+  liga('res-voltar',closeOv);
   liga('res-checkin',function(){ _gsDetAtras={voltar:eu}; novoCheckin(r); });
   liga('res-naousa',function(){ _gsReservaNaoUsa(r,eu); });
   liga('res-desfazer',function(){
     _gsDetAtras={voltar:eu};
     confirmarUsuario('marcando que vai usar garagem',function(u){ _gsReservaGravar(r,'gsDesfazerNaoUsa',[r.id,u?u.nome:'—'],'Voltou para as reservas de hoje','reserva_vai_usar',u,eu); });
   });
+}
+// recepção: autorizar (ou retirar) o check-in de uma reserva em overbooking; pede a pessoa e o PIN dela
+function gsReservaAutorizar(id, sim){
+  const r=_gsReservaPorId(id); if(!r){ showToast('Esta reserva não está mais no relatório',3500); return; }
+  const eu=function(){ closeOv(); }; _gsDetAtras={voltar:eu};
+  confirmarUsuario(sim?'autorizando o check-in':'retirando a autorização',function(u){
+    _gsReservaGravar(r,'gsAutorizar',[r.id,sim,u?u.nome:'—'],sim?'Check-in autorizado':'Autorização retirada',sim?'checkin_autorizado':'checkin_desautorizado',u,eu);
+  },'reservas');
 }
 function _gsReservaNaoUsa(r, eu){
   let mot='';
@@ -9076,7 +9451,7 @@ function _gsReservaNaoUsa(r, eu){
 }
 function _gsReservaGravar(r, fn, args, msg, acao, u, eu, motivo){
   gsReservasGarantir().then(function(w){ return w[fn].apply(w,args); }).then(function(){
-    addLogSistema('Reserva '+r.nro+' (apto '+(r.apto||'—')+'): '+(motivo?'não vai usar garagem — '+motivo:'voltou a usar garagem'),{aud:1,quem:u?u.nome:'—',acao:acao,alvo:'reserva '+r.nro});
+    addLogSistema('Reserva '+r.nro+' (apto '+(r.apto||'—')+'): '+({checkin_autorizado:'check-in autorizado em overbooking',checkin_desautorizado:'autorização de check-in retirada'}[acao]||(motivo?'não vai usar garagem — '+motivo:'voltou a usar garagem')),{aud:1,quem:u?u.nome:'—',acao:acao,alvo:'reserva '+r.nro});
     closeOv(); showToast('✅ '+msg,3000);
   }).catch(function(e){ console.warn('[reservas]',e&&e.message); eu(); showToast('⚠️ Não foi possível gravar agora. Tente de novo.',4500); });
 }
@@ -9085,19 +9460,19 @@ function _gsReservaVinculo(r){ return { id:r.id, nro:r.nro, idx:r.idx, nome:r.no
 function _nciReservaAplicar(r){
   const d=_nciD; if(!d || !r) return;
   d.reserva=_gsReservaVinculo(r);
-  if(!d.apt) d.apt=r.apto; if(!d.guest) d.guest=r.nome; if(!d.saida_prevista) d.saida_prevista=r.s;
+  if(!d.apt) d.apt=gsAptoMostra(r.apto); if(!d.guest) d.guest=r.nome; if(!d.saida_prevista) d.saida_prevista=r.s;
   [['campo-apt',d.apt],['campo-hospede',d.guest],['campo-saida',d.saida_prevista]].forEach(function(x){ const e=document.getElementById(x[0]); if(e) e.value=x[1]||''; });
 }
 function _nciReservaSugerida(){
   const d=_nciD; if(!d || d.reserva || d._modoNovaVistoria || !d.apt || !gsReservasLigado()) return null;
-  const x=gsReservasDoDia(); return x.conf.concat(x.aguard,x.over,x.ontem).find(function(r){ return r.apto===String(d.apt).trim() && (d._resNao||[]).indexOf(r.id)<0; })||null;
+  const x=gsReservasDoDia(); return x.conf.concat(x.aguard,x.over,x.ontem).find(function(r){ return gsAptoNorm(r.apto)===gsAptoNorm(d.apt) && (d._resNao||[]).indexOf(r.id)<0; })||null;
 }
 function _nciReservaMostrar(){
   const el=document.getElementById('nci-reserva'), d=_nciD; if(!el || !d) return;
   const v=d.reserva, sug=v?null:_nciReservaSugerida(), k=v?'v'+v.id:sug?'s'+sug.id:''; if(el.dataset.k===k) return; el.dataset.k=k;
   const r=v||sug; if(!r){ el.innerHTML=''; return; }
-  const tx='<div class="nci-res-tx"><strong>'+(v?'Reserva':'Há reserva para este apartamento')+(/^(AUTO|MAN)/.test(r.nro)?'':' '+_vtEsc(r.nro))+'</strong><span>'+_vtEsc(gsJunta(r.nome,_gsReservaTipo(r),_gsDM(r.e)+' a '+_gsDM(r.s)))+'</span>'+(sug&&sug.over?'<span class="nci-res-over">Em overbooking: fale com a recepção.</span>':'')+'</div>';
-  el.innerHTML='<div class="nci-res'+(v?' on':'')+'">'+gi(v?'circle-check':'calendar')+tx+'<div class="nci-res-bt">'+(v||sug.over?'':'<button type="button" class="b2s prim" id="nci-res-usar">Usar</button>')+'<button type="button" class="b2t" id="nci-res-nao">Não é esta</button></div></div>';
+  const tx='<div class="nci-res-tx"><strong>'+(v?'Reserva':'Há reserva para este apartamento')+(/^(AUTO|MAN)/.test(r.nro)?'':' '+_vtEsc(r.nro))+'</strong><span>'+_vtEsc(gsJunta(r.nome,_gsReservaTipo(r),_gsDM(r.e)+' a '+_gsDM(r.s)))+'</span>'+(sug&&sug.over&&!sug.aut?'<span class="nci-res-over">Em overbooking: verifique com a recepção.</span>':'')+'</div>';
+  el.innerHTML='<div class="nci-res'+(v?' on':'')+'">'+gi(v?'circle-check':'calendar')+tx+'<div class="nci-res-bt">'+(v||(sug.over&&!sug.aut)?'':'<button type="button" class="b2s prim" id="nci-res-usar">Usar</button>')+'<button type="button" class="b2t" id="nci-res-nao">Não é esta</button></div></div>';
   const u=document.getElementById('nci-res-usar'); if(u) u.onclick=function(){ _nciReservaAplicar(sug); _nciReservaMostrar(); _nciAtualizarProgresso(); _nciRascAgendar(); };
   document.getElementById('nci-res-nao').onclick=function(){ d._resNao=(d._resNao||[]).concat(r.id); d.reserva=null; _nciReservaMostrar(); _nciRascAgendar(); };
 }
@@ -10171,7 +10546,7 @@ function _restaurarModoDesignacao(){
 // ════════════════════════════════════════════════════════════════════════
 let _nciReservaPend=null;
 function novoCheckin(res){
-  _nciReservaPend=(res && res.id && res.nro)?res:null;   // v2.7.0.0: check-in a partir da reserva
+  _nciReservaPend=(res && (res.pre || (res.id && res.nro)))?res:null;   // v2.7.0.0: check-in a partir da reserva
   // Bug T v1.9.4.3.1: ignora se for clique fantasma logo após fechar o NCI
   if(_nciFechandoGuard){ console.log('[BUG T] novoCheckin bloqueado pelo escudo'); return; }
   try{
@@ -10198,6 +10573,7 @@ function novoCheckin(res){
     vagaInicialNCI=null;   // v2.5.2.0: check-in pelo Painel não tem vaga de origem
     _nciD = _nciNovoState(usuario);
     if(res && res.id && res.nro) _nciReservaAplicar(res);
+    else if(res && res.pre){ _nciD.apt=gsAptoMostra(res.pre.apto); _nciD.guest=res.pre.nome||''; _nciD.saida_prevista=res.pre.s||''; }   // v2.8.0.0: veio das comandas
     _nciAbrir();
   });
 }
@@ -12776,7 +13152,7 @@ function _nciCriarVistoria(p){
 }
 
 function _nciHighlightLivres(){
-  const livres=Object.entries(S).filter(function(e){return e[1].status==='free'&&!e[1].mergedSlave&&!e[1].overbook;});
+  const livres=Object.entries(S).filter(function(e){return e[1].status==='free'&&!e[1].mergedSlave&&!e[1].overbook&&!e[1].fora;});
   livres.forEach(function(e){ const td=getTd?getTd(e[0]):null; if(td){ td.style.outline='3px solid var(--cp)'; td.style.outlineOffset='2px'; } });
   if(livres.length===0){ showToast('Nenhuma vaga livre disponível',2500); return; }
   showToast(livres.length+' vaga'+(livres.length>1?'s':'')+' livre'+(livres.length>1?'s':'')+' destacada'+(livres.length>1?'s':''),3000);
@@ -12910,6 +13286,8 @@ const GS_LS_EXCLUIR = [
   'garagespot_reparo_vizinha',
   // v2.7.0.0: resumo das reservas do dia — derivado do PDF importado NESTE aparelho; refaz-se ao abrir a aba
   'garagespot_reservas_resumo',
+  // v2.8.0.0: estado do quadro das Reservas NESTE dispositivo (os dados vão em `garagespot_res_dados`)
+  'garagespot_res_novo', 'garagem_sinc_vistos', 'garagem_layout', 'garagem_upload_info', 'garagem_upload_info_hosp',
 ];
 
 // v1.9.4.15: config da Gestão que o Importar/Restaurar repõe (passo 8 de
@@ -12950,6 +13328,7 @@ function _recarregarConfigRestaurada(){
 
 function _gsSnapshotLocalStorage(){
   const out = {};
+  try{ if(_gsResT) _gsResPersistir(true); }catch(e){}   // v2.8.0.0: o que acabou de mudar nas Reservas também entra
   try {
     for(let i = 0; i < localStorage.length; i++){
       const k = localStorage.key(i);
@@ -15901,6 +16280,7 @@ async function _gsAplicarBackup(obj, origem){
         }catch(eK){}
       });
       if(res.config) _recarregarConfigRestaurada();
+      if(n.ls[GS_RES_LS]) _gsResDoBackup(n.ls[GS_RES_LS]);   // v2.8.0.0
     }
   } catch(e){ console.warn('[IMPORT] config:', e); }
 
@@ -21105,7 +21485,7 @@ function renderTelaRecarga(){
 
   // Fila
   function _renderFila(f,i){
-    const sub = 'Vaga '+f.vagaId+(f.ts_pedido?' · aguardando desde '+_fmtDHRc(f.ts_pedido):'');
+    const sub = gsVagaRotulo(f.vagaId)+(f.ts_pedido?' · aguardando desde '+_fmtDHRc(f.ts_pedido):'');
     return ''+
       '<div class="rcp-fila">' +
         '<div class="rcp-fila-pos">'+(i+1)+'</div>' +
@@ -21267,7 +21647,7 @@ function _rcRenderListaCarros(carros, vagasDoPonto, query){
       '<div class="rcp-carro-opcao '+destaque+'" data-idx="'+idx+'" onclick="_rcSelecionarCarro('+idx+')">' +
         '<div>' +
           '<div class="rcp-carro-info">Apt '+_vtEsc(c.apt||'—')+(veiculo?' · '+_vtEsc(veiculo):'')+'</div>' +
-          '<div class="rcp-carro-vaga">'+(c.guest?_vtEsc(c.guest)+' · ':'')+'Vaga '+c.vagaId+'</div>' +
+          '<div class="rcp-carro-vaga">'+(c.guest?_vtEsc(c.guest)+' · ':'')+gsVagaRotulo(c.vagaId)+'</div>' +
           tag +
         '</div>' +
         '<div class="rcp-carro-check"></div>' +
@@ -22628,7 +23008,7 @@ function buildRelMovimentacoesHTML(evts, deVal, ateVal){
   const periodo=deVal+(ateVal&&ateVal!==deVal?' a '+ateVal:'');
   const eventsHTML=evts.length===0?'<p style="color:#aaa;font-style:italic;padding:8px 0">Nenhuma movimentação no período.</p>':
     evts.slice(0,300).map(ev=>`<div style="border-radius:6px;padding:8px 12px;margin:5px 0;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:${tColor[ev.tipo]||'#888'};page-break-inside:avoid">
-      <div><div style="font-weight:700;font-size:12px">${tLabel[ev.tipo]||ev.tipo}</div>
+      <div><div style="font-weight:700;font-size:12px">${tLabel[ev.tipo]||_movLabel(ev.tipo)}</div>
       <div style="font-size:11px;opacity:.88;margin-top:2px">Apt. ${ev.apt}${ev.hospedagem?' · '+ev.hospedagem:''}${_gsEvQuem(ev)?' · '+_vtEsc(_gsEvQuem(ev)):''}</div>
       ${ev.extra?`<div style="font-size:10px;opacity:.75;margin-top:1px">${ev.extra}</div>`:''}</div>
       <div style="font-size:10px;opacity:.88;white-space:nowrap;text-align:right;flex-shrink:0">${fmtDt(ev.ts)}</div>
@@ -22814,7 +23194,7 @@ function showRelMovimentacoes(){
     const ed=evts.filter(e=>e.tipo==='edicao').length;
     const evtsHtml=evts.length===0?'<span style="color:#bbb;font-size:12px;padding:8px 0;display:block">Nenhuma movimentação no período</span>':
       evts.slice(0,150).map(ev=>`<div class="painel-event-row" style="font-size:11px">
-        <span class="painel-badge" style="background:${tColor[ev.tipo]||'#888'};font-size:9px">${tLabel[ev.tipo]||ev.tipo}</span>
+        <span class="painel-badge" style="background:${tColor[ev.tipo]||'#888'};font-size:9px">${tLabel[ev.tipo]||_movLabel(ev.tipo)}</span>
         <div style="flex:1;min-width:0">
           <div style="font-weight:700">Apt. ${ev.apt}${ev.hospedagem?' · '+ev.hospedagem:''}</div>
           <div style="color:#888;font-size:10px">${fmtDt(ev.ts)}${_gsEvQuem(ev)?' · '+_vtEsc(_gsEvQuem(ev)):''}</div>
@@ -22871,7 +23251,7 @@ function showRelOcupacao(){
   function render(){
     let occ=0,free=0,obOcc=0,obFree=0,passeioTotal=0;
     Object.entries(S).forEach(([id,d])=>{
-      if(d.mergedSlave) return;
+      if(d.mergedSlave || d.fora) return;
       if(d.overbook){d.status==='occupied'?obOcc++:obFree++;}
       else{d.status==='occupied'?occ++:free++;}
     });
@@ -23016,7 +23396,7 @@ function showRelTurno(){
       const co=evs.filter(e=>e.tipo==='checkout').length;
       const rows=evs.length===0?'<span style="color:#bbb;font-size:11px;padding:4px 0;display:block">Nenhuma movimentação</span>':
         evs.slice(0,100).map(ev=>`<div class="painel-event-row" style="font-size:11px">
-          <span class="painel-badge" style="background:${tColor[ev.tipo]||'#888'};font-size:9px">${tLabel[ev.tipo]||ev.tipo}</span>
+          <span class="painel-badge" style="background:${tColor[ev.tipo]||'#888'};font-size:9px">${tLabel[ev.tipo]||_movLabel(ev.tipo)}</span>
           <div style="flex:1;min-width:0">
             <div style="font-weight:700">Apt. ${ev.apt}${ev.hospedagem?' · '+ev.hospedagem:''}</div>
             <div style="color:#888;font-size:10px">${fmtDt(ev.ts)}${_gsEvQuem(ev)?' · '+_vtEsc(_gsEvQuem(ev)):''}</div>
@@ -23115,7 +23495,7 @@ function showRelProdutividade(){
     const cardsHtml=metricas.length===0?'<div style="color:#bbb;font-size:12px;text-align:center;padding:20px">Nenhuma ação no período</div>'
       :metricas.map(m=>{
         const pct=totalGeral>0?Math.round(m.total/totalGeral*100):0;
-        const acoesDetalhe=actionTypes.filter(t=>m.tipos[t]).map(t=>`<span style="background:#f0efea;border-radius:3px;padding:1px 5px;font-size:9px;margin:1px">${tLabel[t]||t}: ${m.tipos[t]}</span>`).join('');
+        const acoesDetalhe=actionTypes.filter(t=>m.tipos[t]).map(t=>`<span style="background:#f0efea;border-radius:3px;padding:1px 5px;font-size:9px;margin:1px">${tLabel[t]||_movLabel(t)}: ${m.tipos[t]}</span>`).join('');
         return `<div style="background:#fafafa;border:1px solid #eee;border-radius:8px;padding:10px 12px;margin-bottom:8px">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
             <div style="font-size:13px;font-weight:700;color:#111">${m.nome}</div>
@@ -23166,7 +23546,7 @@ function buildRelProdutividadeHTML(metricas, deVal, ateVal, usrFiltro){
     const cols=actionTypes.map(t=>`<td style="text-align:center;padding:5px 8px;border:1px solid #eee">${m.tipos[t]||0}</td>`).join('');
     return `<tr><td style="padding:5px 10px;border:1px solid #eee;font-weight:600">${m.nome}</td>${cols}<td style="text-align:center;padding:5px 8px;border:1px solid #eee;font-weight:700;color:#185FA5">${m.total}</td></tr>`;
   }).join('');
-  const headerCols=actionTypes.map(t=>`<th style="padding:5px 6px;font-size:10px;white-space:nowrap;border:1px solid #ccc;background:#f5f5f5">${tLabel[t]||t}</th>`).join('');
+  const headerCols=actionTypes.map(t=>`<th style="padding:5px 6px;font-size:10px;white-space:nowrap;border:1px solid #ccc;background:#f5f5f5">${tLabel[t]||_movLabel(t)}</th>`).join('');
   const subtit=(usrFiltro||'Todos os funcionários')+' · '+deVal+' a '+ateVal;
   return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Produtividade</title><style>body{font-family:Arial,sans-serif;color:#1a1a1a;background:#fff;font-size:12px}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #ddd;padding:6px 8px;font-size:11px}th{background:#f5f5f5;font-weight:700}.page{padding:20px 24px;max-width:900px;margin:0 auto}.rodape{margin-top:20px;font-size:10px;color:#bbb;text-align:center}</style></head>
   <body><div class="page">
@@ -23192,7 +23572,7 @@ function buildRelTurnoHTML(evts, deVal, ateVal, turnosSel){
     const ci=evs.filter(e=>e.tipo==='checkin').length, co=evs.filter(e=>e.tipo==='checkout').length;
     const rows=evs.length===0?'<tr><td colspan="4" style="text-align:center;color:#bbb;padding:8px">Nenhuma movimentação</td></tr>':
       evs.map(ev=>`<tr style="font-size:11px;border-bottom:1px solid #eee">
-        <td style="padding:4px 6px"><span style="background:${tColor[ev.tipo]||'#888'};color:#fff;border-radius:3px;padding:2px 5px;font-size:9px">${tLabel[ev.tipo]||ev.tipo}</span></td>
+        <td style="padding:4px 6px"><span style="background:${tColor[ev.tipo]||'#888'};color:#fff;border-radius:3px;padding:2px 5px;font-size:9px">${tLabel[ev.tipo]||_movLabel(ev.tipo)}</span></td>
         <td style="padding:4px 6px;font-weight:700">Apt. ${ev.apt}${ev.hospedagem?' · '+ev.hospedagem:''}</td>
         <td style="padding:4px 6px;color:#555">${fmtDt(ev.ts)}</td>
         <td style="padding:4px 6px;color:#888;font-size:10px">${_vtEsc(_gsEvQuem(ev))}</td>
@@ -23256,7 +23636,7 @@ function showHistoricoModal(apt, hospedagem, detId, detFp){
   const cards=hist.map(ev=>{
     const [ic,cor,fundo]=gsHistIcone(ev.tipo);
     const disp=ev.disp ? ev.disp + (ev.disp_nome ? ' (' + ev.disp_nome + ')' : '') : '';
-    const linha2=gsJunta(ev.vaga && ev.tipo!=='movimentacao_vaga' ? 'Vaga '+ev.vaga : '', ev.usuario, disp) || 'Não identificado';
+    const linha2=gsJunta(ev.vaga && ev.tipo!=='movimentacao_vaga' ? gsVagaRotulo(ev.vaga) : '', ev.usuario, disp) || 'Não identificado';
     return '<div class="gs-tl-it" data-tipo="'+_vtEsc(ev.tipo||'')+'">'+
       '<div class="gs-tl-ic" style="color:'+cor+';background:'+fundo+'">'+gi(ic)+'</div>'+
       '<div class="gs-tl-c"><div class="gs-tl-l1"><span class="gs-tl-tit" style="color:'+cor+'">'+_vtEsc(tituloDe(ev))+'</span><span class="gs-tl-dt">'+_vtEsc(gsDataCurta(ev.ts)||'—')+'</span></div>'+
@@ -23648,7 +24028,7 @@ function buildRegistroHTML(apt,dv,hist,anexos){
       : (hist||[]).map(ev=>`
         <div class="evento" style="background:${tColor[ev.tipo]||'#666'}">
           <div>
-            <div class="evento-tipo">${tLabel[ev.tipo]||ev.tipo}</div>
+            <div class="evento-tipo">${tLabel[ev.tipo]||_movLabel(ev.tipo)}</div>
             ${ev.vaga?`<div class="evento-vaga">Vaga: ${ev.vaga}</div>`:''}
             <div class="evento-vaga">Por: ${_vtEsc(_gsEvQuem(ev))||'Não identificado'}</div>
           </div>
@@ -24244,6 +24624,7 @@ const MOV_LABEL = {
   edicao:'Informação alterada', movimentacao_vaga:'Designação/mudança de vaga',
   vaga_alterada_sem_acao:'Mudança de vaga sem ação registrada',   // v2.4.7.4 (C)
   troca_apartamento:'Troca de apartamento',   // v1.9.6.8
+  conferencia_relatorio:'Conferência com o relatório do hotel',   // v2.8.0.0
   tornar_grande:'Vaga ampliada (carro grande)', tornar_pequeno:'Vaga reduzida (carro pequeno)',
   merge_lateral:'Mesclagem lateral', desfaz_merge_lateral:'Mesclagem desfeita',
   vistoria_criada:'Vistoria criada', vistoria_vinculada:'Vistoria vinculada',
@@ -27600,7 +27981,10 @@ function _gsSyncLocalEspelho(tab){
         o[String(u.id)] = JSON.parse(JSON.stringify(d));
       });
     }
-    else if(tab === 'config') Object.assign(o, _gsCfgLocal());
+    else if(tab === 'config'){
+      Object.assign(o, _gsCfgLocal());
+      if(gsReservasLigado()) Object.assign(o, _gsResDados());   // v2.8.0.0: só com o módulo ligado
+    }
   }catch(e){ console.warn('[SYNC] leitura de', tab, 'falhou:', e && e.message); }
   return o;
 }
@@ -27665,7 +28049,7 @@ function _gsSyncDiffEspelho(tab, ops){
   const loc = _gsSyncLocalEspelho(tab);
   const base = _gsSyncTab(_gsSync.base, tab), som = _gsSyncTab(_gsSync.sombra, tab), raw = _gsSyncTab(_gsSync.raw, tab);
   Object.keys(loc).forEach(function(k){
-    let r; try{ r = JSON.stringify(loc[k]); }catch(e){ return; }
+    let r; try{ r = typeof loc[k] === 'string' ? loc[k] : JSON.stringify(loc[k]); }catch(e){ return; }   // v2.8.0.0: dados do Reservas já vêm em texto
     if(raw[k] === r) return;                       // igual ao que já foi tratado
     const d = JSON.parse(r), ref = som[k] || base[k];
     if(!ref || ref.x){
@@ -27695,6 +28079,7 @@ function _gsSyncDiffEspelho(tab, ops){
   const vistos = {};
   Object.keys(base).concat(Object.keys(som)).forEach(function(k){
     if(vistos[k] || loc[k]) return; vistos[k] = 1;
+    if(tab === 'config' && k.indexOf('res|') === 0) return;   // v2.8.0.0: dado do Reservas nunca é excluído por faltar aqui
     const ref = som[k] || base[k];
     if(!ref || ref.x) return;
     ops.push({ tabela:tab, chave:k, op:'excluir', versao_base:base[k] ? base[k].v : null });
@@ -27991,7 +28376,7 @@ function _gsSyncAplicarRegistro(tab, k, rec, m){
     } else if(tab === 'config'){
       if(x) return;
       const mudouC = _gsCfgAplicarRecebido(k, d);
-      raw[k] = JSON.stringify(_gsCfgLocal()[k] || null);
+      raw[k] = k.indexOf('res|') === 0 ? (_gsResDados()[k] || null) : JSON.stringify(_gsCfgLocal()[k] || null);
       if(!mudouC) return;
       m.cfg = true;
     } else return;
@@ -30132,6 +30517,7 @@ function _gsCfgLocal(){
   return o;
 }
 function _gsCfgAplicarRecebido(k, d){
+  if(k.indexOf('res|') === 0) return gsReservasLigado() ? _gsResRecebido(k, d) : false;   // v2.8.0.0
   const atual = _gsCfgLocal()[k];
   if(atual && _gsSyncCanon(atual) === _gsSyncCanon(d)) return false;
   const v = d ? _gsSyncCopia(d.valor) : undefined;
@@ -30949,6 +31335,7 @@ function _gsPendAtualizarPainel(){
       if(b){
         const base = (parseInt((document.getElementById('pend-semvaga') || {}).textContent, 10) || 0) + (parseInt((document.getElementById('pend-semassin') || {}).textContent, 10) || 0) +
                      (parseInt((document.getElementById('pend-atrasados') || {}).textContent, 10) || 0) +   // v2.4.1.0
+                     (parseInt((document.getElementById('pend-dif') || {}).textContent, 10) || 0) +   // v2.8.0.0
                      (typeof gsVizinhaManuais === 'function' ? gsVizinhaManuais().length : 0);   // v2.4.2.2 (Bloco A)
         const tot = base + n;
         b.textContent = tot; b.style.display = tot > 0 ? 'flex' : 'none';
